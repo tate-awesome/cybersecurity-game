@@ -359,7 +359,7 @@ void restPost() {
   http.begin(REST_URL);
   http.addHeader("Content-Type", "application/json");
 
-  StaticJsonDocument<128> doc;
+  StaticJsonDocument<512> doc;
   doc["source"] = "client";
   doc["timestamp"] = (uint32_t)(millis() / 1000);
   doc["x"]         = state_x;
@@ -385,7 +385,7 @@ void restPost() {
   if (code == 200) {
     String body = http.getString();
 
-    StaticJsonDocument<128> resp;
+    StaticJsonDocument<1024> resp;
     if (!deserializeJson(resp, body)) {
         if (resp.containsKey("encryption_status")) {
             encrypt_status = resp["encryption_status"].as<bool>();
@@ -469,9 +469,14 @@ void runSubmarineCycle() {
       float speed_error = abs(last_speed - state_speed);
       float rudder_error = fabs(wrapToPi(last_rudder - state_rudder));
 
-      speed_anomaly_detected = speed_error > g_speed_error_threshold;
-      rudder_anomaly_detected = rudder_error > g_rudder_error_threshold;
-      
+      if(!AP_communication && g_submarine_filtering_on){
+        speed_anomaly_detected = speed_error > g_speed_error_threshold;
+        rudder_anomaly_detected = rudder_error > g_rudder_error_threshold;
+      } else{
+        speed_anomaly_detected = false;
+        rudder_anomaly_detected = false;
+      }
+
       if(AP_communication){
         speed_m_s *= 15.0f;
         rudder_deg *= 3.0f;
