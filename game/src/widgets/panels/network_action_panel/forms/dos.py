@@ -12,7 +12,8 @@ class DosForm(BaseForm):
 
         self.add_header()
 
-        label1, entry1 = self.add_labeled_entry("Target IP:Port")
-        label2, entry2 = self.add_labeled_entry("Target IP:Port")
+        labels = self.context.labels
+        label1, entry1 = self.add_labeled_entry(labels.get("network_action_forms_dos_target_1"))
+        label2, entry2 = self.add_labeled_entry(labels.get("network_action_forms_dos_target_2"))
         self.add_process_row(lambda: self.process.start([entry1.text(), entry2.text()]), self.process.stop,
                              self.process.is_running, lock_entries=True)

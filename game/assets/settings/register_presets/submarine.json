@@ -3,14 +3,14 @@
         "show": 1.0,
         "nickname": "Speed",
         "factor": 0.00122,
-        "units": "TODO",
+        "units": "d/t",
         "modify": 1
     },
     "hreg_4": {
         "show": 1.0,
         "nickname": "Rudder",
         "factor": 0.00122,
-        "units": "TODO",
+        "units": "angle",
         "modify": 1
     },
     "hreg_10": {

@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "game/assets/labels/_default.json": {
-    "mtime": 1794346136.5725307,
-    "seen": 1794346157.753296,
-    "ast_hash": "3ed7ce2e0946ad817dfeb8848c416565",
+    "mtime": 1796323744.2679234,
+    "seen": 1796323762.6238718,
+    "ast_hash": "5416d23765e8f5c5bd447919de4c040a",
     "semantic_hash": ""
   },
   "game/assets/labels/spanish.json": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "game/assets/pages/title/select_workspace/config.json": {
-    "mtime": 1792532882.1263375,
-    "seen": 1794346157.7533078,
-    "ast_hash": "ab9addca9a2191a6c26fd741ab2019d9",
+    "mtime": 1794864290.7659056,
+    "seen": 1796323762.6243231,
+    "ast_hash": "79c2939ce1bf24b64f65321cf49ef152",
     "semantic_hash": ""
   },
   "game/assets/pages/workspaces/arp_spoofing/config.json": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "game/assets/pages/workspaces/internet_traffic/config.json": {
-    "mtime": 1794345559.326246,
-    "seen": 1794346157.7533216,
-    "ast_hash": "58f3939a2d37573820c30e4fe21fd499",
+    "mtime": 1794864290.7659056,
+    "seen": 1796323762.6248584,
+    "ast_hash": "57c8e7488f0bb1440dc381ed1ce61d0b",
     "semantic_hash": ""
   },
   "game/assets/pages/workspaces/modbus_hvac/config.json": {
@@ -300,21 +300,21 @@
     "semantic_hash": ""
   },
   "game/assets/pages/workspaces/modbus_submarine/config.json": {
-    "mtime": 1794345559.3302643,
-    "seen": 1794346157.7533262,
-    "ast_hash": "d84331110dd212bf18095ebda4bd389d",
+    "mtime": 1796323216.691584,
+    "seen": 1796323762.6249902,
+    "ast_hash": "45f002d8edc5854dff3f5db7a2d58df4",
     "semantic_hash": ""
   },
   "game/assets/pages/workspaces/network_recon/config.json": {
-    "mtime": 1794345559.3302643,
-    "seen": 1794346157.7533274,
-    "ast_hash": "10aa9be6e5d7af79c324d842f769acaa",
+    "mtime": 1794864290.7659056,
+    "seen": 1796323762.6249914,
+    "ast_hash": "e934a24df66791fc418b38da88b8083a",
     "semantic_hash": ""
   },
   "game/assets/pages/workspaces/start_here/config.json": {
-    "mtime": 1794345559.3302643,
-    "seen": 1794346157.7533286,
-    "ast_hash": "e759096bb4b079348d62543baa759649",
+    "mtime": 1794864290.7659056,
+    "seen": 1796323762.624993,
+    "ast_hash": "ecab38f82d88140a7dde09188fc07b88",
     "semantic_hash": ""
   },
   "game/assets/schemas/page_config.schema.json": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "game/assets/settings/register_presets/submarine.json": {
-    "mtime": 1791430594.282624,
-    "seen": 1794346157.7533352,
-    "ast_hash": "7ca9791871981489e7c56da7c8bd1da7",
+    "mtime": 1796323235.074832,
+    "seen": 1796323762.6251957,
+    "ast_hash": "83b58e9f4ab25313c6bbfb2c88b00c17",
     "semantic_hash": ""
   },
   "game/assets/themes/acrylic.json": {
@@ -390,9 +390,9 @@
     "semantic_hash": ""
   },
   "game/main.py": {
-    "mtime": 1792435957.8309102,
-    "seen": 1794346157.7533505,
-    "ast_hash": "61453bf3f7d1b226a609d98f37cc82a7",
+    "mtime": 1794864783.7584283,
+    "seen": 1796323762.6257133,
+    "ast_hash": "07f9ae35299e6b2e67ffcad7b82a1c5a",
     "semantic_hash": ""
   },
   "game/src/__init__.py": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/app.py": {
-    "mtime": 1794345559.3302643,
-    "seen": 1794346157.753353,
-    "ast_hash": "51ab29537879d21a94d0b4824ad62e92",
+    "mtime": 1794864645.8423972,
+    "seen": 1796323762.6257885,
+    "ast_hash": "8fae85ed3b9b7fd8b9907e8328e5d57a",
     "semantic_hash": ""
   },
   "game/src/app_core/context/animation_manager.py": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "game/src/pages/generic/workspace_select.py": {
-    "mtime": 1794345559.3383014,
-    "seen": 1794346157.753432,
-    "ast_hash": "f2df912106c7cad30f47828e49b88441",
+    "mtime": 1794864160.2056043,
+    "seen": 1796323762.6291387,
+    "ast_hash": "12fcafcd6af381647aca19f971db4168",
     "semantic_hash": ""
   },
   "game/src/pages/material_editor.py": {
@@ -1656,15 +1656,15 @@
     "semantic_hash": ""
   },
   "game/src/widgets/panels/network_action_panel/forms/arp.py": {
-    "mtime": 1794345559.3463383,
-    "seen": 1794346157.7535586,
-    "ast_hash": "12b76275aaad079962e3ddfee4cc81cc",
+    "mtime": 1796323751.0597792,
+    "seen": 1796323762.6349983,
+    "ast_hash": "c5b59940c7a8107dcdd7a73f2cafbcb6",
     "semantic_hash": ""
   },
   "game/src/widgets/panels/network_action_panel/forms/dos.py": {
-    "mtime": 1794345559.3463383,
-    "seen": 1794346157.7535594,
-    "ast_hash": "87690c08e024f5c1fac285da6d5e1573",
+    "mtime": 1796323747.72385,
+    "seen": 1796323762.6349998,
+    "ast_hash": "34aa2815b134b12e6c86ded8d8741a2b",
     "semantic_hash": ""
   },
   "game/src/widgets/panels/network_action_panel/forms/encryption.py": {
@@ -1980,9 +1980,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1794345559.3222275,
-    "seen": 1794346157.7535844,
-    "ast_hash": "6605abf2312429d1ce6ff63ed7351924",
+    "mtime": 1794864586.2957644,
+    "seen": 1796323762.6361537,
+    "ast_hash": "a766e49ffd3c6b67e9567edc98de42dd",
     "semantic_hash": ""
   },
   "game/assets/icons/app.png": {
@@ -2127,6 +2127,18 @@
     "mtime": 1794345559.3222275,
     "seen": 1794346157.7536032,
     "ast_hash": "ef6e012f20d0cdc668334d7e5477ecbc",
+    "semantic_hash": ""
+  },
+  "game/assets/pages/workspaces/combined_suite/config.json": {
+    "mtime": 1794865199.0602229,
+    "seen": 1796323762.6244166,
+    "ast_hash": "936b8ecd6385357845a12b8560899099",
+    "semantic_hash": ""
+  },
+  ".github/workflows/build-exe.yml": {
+    "mtime": 1794864160.2056043,
+    "seen": 1796323762.6360857,
+    "ast_hash": "480e786c1297ba5a8d3de5aeaecbf00b",
     "semantic_hash": ""
   }
 }

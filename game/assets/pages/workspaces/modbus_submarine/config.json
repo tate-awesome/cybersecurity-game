@@ -34,8 +34,8 @@
             "modbus_model_panel_1": {"available": {"sniffed_hvac_house": 0, "sniffed_hvac_chart": 0, "ap_polled_submarine_map": 0, "ap_polled_hvac_chart": 0}}
         },
         "modbus_registers": {
-            "hreg_3": {"show": 1.0, "nickname": "Speed", "factor": 0.00122, "units": "TODO", "modify": 1},
-            "hreg_4": {"show": 1.0, "nickname": "Rudder", "factor": 0.00122, "units": "TODO", "modify": 1},
+            "hreg_3": {"show": 1.0, "nickname": "Speed", "factor": 0.00122, "units": "d/t", "modify": 1},
+            "hreg_4": {"show": 1.0, "nickname": "Rudder", "factor": 0.00122, "units": "angle", "modify": 1},
             "hreg_10": {"show": 1.0, "nickname": "X Position", "factor": 0.01, "units": "Meters", "modify": 1},
             "hreg_11": {"show": 1.0, "nickname": "Y Position", "factor": 0.01, "units": "Meters", "modify": 1},
             "hreg_12": {
