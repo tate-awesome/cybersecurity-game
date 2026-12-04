@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 PRESET_INFO: dict[str, dict] = {"blue": {"label": "Blue", "kind": "original"}}
 # The default themes - the hand-picked families the theme selector offers
 # everyone. The first is the theme a fresh start, and Reset Theme, use.
-CURATED_THEMES: list[str] = ["acrylic", "glassmorphism", "opal", "hacker", "tinker", "metro", "chrome", "paper", "swatch"]
+CURATED_THEMES: list[str] = ["acrylic", "glass", "opal", "hacker", "tinker", "metro", "chrome", "paper", "swatch"]
 
 # How widgets are styled: each one names its material (see themes.MATERIALS)
 # in a "material" property (see Style.set_material), and the app's one
