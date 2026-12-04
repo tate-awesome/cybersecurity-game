@@ -16,7 +16,7 @@ from ..app_core.context.style import (BACKGROUND_FPS_RANGE, DEFAULT_BACKGROUND_A
                                       NO_BACKGROUND)
 from ..widgets import MenuBar
 from ..widgets.visuals import background_choices
-from ..widgets.frame_widgets.important_buttons import (DeleteAllUserData, DeleteAllWorkspaceSavedData, ImportThemes, LinkToPage,
+from ..widgets.frame_widgets.important_buttons import (DeleteAllUserData, DeleteAllWorkspaceSavedData, ImportThemes,
                                                        LoadLocalizationLabelsFile, OpenAccessPointConfigInBrowser,
                                                        OpenWorkspaceEditor,
                                                        ToggleLightDarkMode,
@@ -161,14 +161,9 @@ class SettingsPage(Page):
 
         background = self.section(tab, "background")
         choices = background_choices(self.context)
-        current = style.background_visual
-        # One hidden from the pickers (on the visuals demo page) still shows by name while it plays
-        shown = choices if current in choices else {**choices, current: self.labels.get(f"visual_names_{current}")}
         background.row("settings_labels_background_visual", self.dropdown(
-            shown, current, self.set_background_visual,
-            {key: self.labels.get(f"visual_descriptions_{key}") for key in shown}), "settings_tooltips_background_visual")
-        background.row("settings_page_rows_visuals_demo", LinkToPage(self.context, "demo/visuals"),
-                       "settings_page_row_notes_visuals_demo")
+            choices, style.background_visual, self.set_background_visual,
+            {key: self.labels.get(f"visual_descriptions_{key}") for key in choices}), "settings_tooltips_background_visual")
 
         window = self.section(tab, "window_effects")
         window.row("settings_page_rows_fade_in",

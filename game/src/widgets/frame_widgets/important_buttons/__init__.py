@@ -44,7 +44,6 @@ from .select_color_theme import SelectColorTheme
 from .import_themes import ImportThemes
 from .select_background import SelectBackground
 from .save_toast_position_as_default import SaveToastPositionAsDefault
-from .settings_overlays.edit_background_choices import EditBackgroundChoices
 from .settings_overlays.edit_model_style import EditModelStyle
 from .settings_overlays.edit_strip_chart_style import EditStripChartStyle
 

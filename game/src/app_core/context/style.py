@@ -66,8 +66,7 @@ LINE_SLOTS = 8
 # key, "cycle", or NO_BACKGROUND), whether it moves, whether it's detailed
 # in workspaces (the network's packets - title and lesson select pages
 # always are; off by default since it's distracting behind panels), its
-# frame rate, which visuals the background pickers leave out (chosen on
-# the visuals demo page - "cycle" skips them too), and whether workspaces
+# frame rate, and whether workspaces
 # hold it still (on by default - it only shows through the gaps between
 # panels, and every frame repaints the panels above) or leave it out
 NO_BACKGROUND = "none"
@@ -75,7 +74,6 @@ DEFAULT_BACKGROUND_VISUAL = "network_mesh"
 DEFAULT_BACKGROUND_ANIMATE = True
 DEFAULT_BACKGROUND_DETAILED = False
 DEFAULT_BACKGROUND_FPS = 30
-DEFAULT_BACKGROUND_HIDDEN: tuple[str, ...] = ()
 DEFAULT_BACKGROUND_WORKSPACE_FROZEN = True
 DEFAULT_BACKGROUND_WORKSPACE_DISABLED = False
 BACKGROUND_FPS_RANGE = (1, 120)
@@ -291,7 +289,6 @@ class Style:
         self.background_animate: bool = DEFAULT_BACKGROUND_ANIMATE
         self.background_detailed: bool = DEFAULT_BACKGROUND_DETAILED
         self.background_fps: int = DEFAULT_BACKGROUND_FPS
-        self.background_hidden: list[str] = list(DEFAULT_BACKGROUND_HIDDEN)
         self.background_workspace_frozen: bool = DEFAULT_BACKGROUND_WORKSPACE_FROZEN
         self.background_workspace_disabled: bool = DEFAULT_BACKGROUND_WORKSPACE_DISABLED
 
@@ -1410,7 +1407,6 @@ class Style:
         "background_animate": ("background_animate", bool),
         "background_detailed": ("background_detailed", bool),
         "background_fps": ("background_fps", int),
-        "background_hidden": ("background_hidden", list),
         "background_workspace_frozen": ("background_workspace_frozen", bool),
         "background_workspace_disabled": ("background_workspace_disabled", bool),
     }
@@ -1424,7 +1420,10 @@ class Style:
             if isinstance(value, kind) and not (kind is str and not value):
                 setattr(self, attribute, value)
         self.background_fps = min(BACKGROUND_FPS_RANGE[1], max(BACKGROUND_FPS_RANGE[0], self.background_fps))
-        self.background_hidden = [key for key in self.background_hidden if isinstance(key, str)]
+        # A visual since removed from the app (see widgets.visuals.VISUALS) falls back to the default
+        from ...widgets.visuals import VISUALS
+        if self.background_visual not in (*VISUALS, "cycle", NO_BACKGROUND):
+            self.background_visual = DEFAULT_BACKGROUND_VISUAL
         self.apply_background()
 
     def load_default_background(self):
@@ -1433,13 +1432,12 @@ class Style:
         self.background_animate = DEFAULT_BACKGROUND_ANIMATE
         self.background_detailed = DEFAULT_BACKGROUND_DETAILED
         self.background_fps = DEFAULT_BACKGROUND_FPS
-        self.background_hidden = list(DEFAULT_BACKGROUND_HIDDEN)
         self.background_workspace_frozen = DEFAULT_BACKGROUND_WORKSPACE_FROZEN
         self.background_workspace_disabled = DEFAULT_BACKGROUND_WORKSPACE_DISABLED
         self.apply_background()
 
     def set_background(self, visual: str | None = None, animate: bool | None = None, detailed: bool | None = None,
-                       fps: int | None = None, hidden: list[str] | None = None,
+                       fps: int | None = None,
                        workspace_frozen: bool | None = None, workspace_disabled: bool | None = None):
         '''Changes background settings - applied to the page on screen at once, and saved.'''
         if visual is not None:
@@ -1450,8 +1448,6 @@ class Style:
             self.background_detailed = detailed
         if fps is not None:
             self.background_fps = min(BACKGROUND_FPS_RANGE[1], max(BACKGROUND_FPS_RANGE[0], int(fps)))
-        if hidden is not None:
-            self.background_hidden = list(hidden)
         if workspace_frozen is not None:
             self.background_workspace_frozen = workspace_frozen
         if workspace_disabled is not None:

@@ -8,7 +8,6 @@ from .transitions import FadeOut, PageTransition
 from ..pages.demo.sprites import Sprites
 from ..pages.demo.boat_motion import BoatMotion
 from ..pages.demo.triangle import Triangle
-from ..pages.demo.visuals import Visuals
 from ..pages.demo.config_editor import ConfigEditor
 from ..pages.demo.workspace_sorter import WorkspaceSorter
 
@@ -39,7 +38,6 @@ PAGES: dict[str, type] = {
         "demo/sprites": Sprites,
         "demo/boat_motion": BoatMotion,
         "demo/triangle": Triangle,
-        "demo/visuals": Visuals,
         "demo/config_editor": ConfigEditor,
         "demo/workspace_sorter": WorkspaceSorter,
         "settings": SettingsPage,

@@ -224,11 +224,3 @@ class Visual:
     def paint(self, painter: QPainter, palette: VisualPalette):
         raise NotImplementedError
 
-    # Helpers
-    def area_count(self, per_megapixel: float, minimum: int, maximum: int) -> int:
-        '''
-        How many of something to spawn for the current size, so a visual
-        looks equally busy in a small demo pane and a fullscreen title page.
-        '''
-        count = int(self.width * self.height / 1_000_000 * per_megapixel)
-        return max(minimum, min(maximum, count))

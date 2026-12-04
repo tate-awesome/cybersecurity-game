@@ -164,7 +164,7 @@ class VisualBackground(QWidget):
 
     Two placement modes:
       in_layout=True  - adds itself to master's layout with stretch 1, like
-                        a Canvas (the visuals demo page).
+                        a Canvas.
       in_layout=False - floats behind master's other children, always
                         resized to fill master and transparent to the mouse,
                         so it can sit under a TitleMenu as page background.
@@ -297,27 +297,11 @@ class VisualBackground(QWidget):
         self.sync_size()
         self.invalidate()
 
-    def replay_intro(self):
-        '''
-        Starts the visual on screen over from scratch, with its startup
-        intro unlocked again (see Visual.claim_intro) - for the visuals
-        demo's "Replay Startup" button. In "cycle" mode it replays whichever
-        visual is showing, without moving the cycle on.
-        '''
-        current = self.visual
-        if current is None:
-            return
-        Visual.intros_played.discard(current.KEY)
-        self.visual = type(current)()
-        self.sync_size()
-        self.invalidate()
-
     def follow_preferences(self, page_animate: bool = True, page_detailed: bool = True, menu: bool = False,
                            workspace: bool = False):
         '''
         Makes this background follow the user's background preferences
-        (Style.background_*) from now on - a page background, as opposed to
-        e.g. the visuals demo's preview. page_animate is whether the page
+        (Style.background_*) from now on - a page background. page_animate is whether the page
         allows animation at all (the preference can still turn it off).
         page_detailed=True makes the page always detailed (title and lesson
         select pages); False leaves it to the "Detailed Background"
@@ -373,9 +357,8 @@ class VisualBackground(QWidget):
         self.invalidate()
 
     def cycle_keys(self) -> list[str]:
-        '''The visuals "cycle" takes turns with - all but those hidden from the background pickers (all, if that's every one).'''
-        keys = [key for key in VISUALS if key not in self.style.background_hidden]
-        return keys or list(VISUALS)
+        '''The visuals "cycle" takes turns with - every one.'''
+        return list(VISUALS)
 
     def next_visual(self):
         keys = self.cycle_keys()
@@ -460,7 +443,7 @@ class VisualBackground(QWidget):
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, performance.antialiasing)
             self.visual.paint(painter, palette)
             painter.end()
-        # Only page backgrounds - the visuals demo's preview would otherwise mix in
+        # Only page backgrounds
         if performance.measuring and self.follows_preferences:
             performance.record("background", started)
         return image

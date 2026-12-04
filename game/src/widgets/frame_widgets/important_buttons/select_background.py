@@ -6,8 +6,8 @@ from .settings_overlays.settings_overlay_button import SettingsOverlayButton
 class SelectBackground(SettingsOverlayButton):
     '''
     Opens the background selector, like the theme selector (see
-    SelectColorTheme): No Background, then each visual the pickers offer
-    (see visuals.background_choices) - picking one plays it behind every page.
+    SelectColorTheme): No Background, then each visual (see
+    visuals.background_choices) - picking one plays it behind every page.
     '''
     LABEL = "menu_bar_buttons_select_background_button"
     TOOLTIP = "menu_bar_tooltips_select_background_button"

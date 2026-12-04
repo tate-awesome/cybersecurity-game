@@ -64,9 +64,6 @@
                         "visual": {
                             "enum": [
                                 "network_mesh",
-                                "kernel",
-                                "telemetry",
-                                "kalman",
                                 "cycle"
                             ]
                         },
