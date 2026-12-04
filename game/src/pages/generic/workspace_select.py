@@ -389,17 +389,14 @@ class WorkspaceSelectPage(Page):
     A _note can be one string or a list of markdown blocks, joined with
     blank lines between them.
 
-    key is the page to build (the router's current page, by default);
-    preview builds it to show inside another page (see ThemeEditorPage) -
-    without the menu bar, which is the window's title bar, and with a
-    background of its own.
+    key is the page to build (the router's current page, by default).
     '''
 
     SIDEBAR_WIDTH = 380
     # The preference holding the workspace whose description was read last
     LAST_READ = "workspace_description"
 
-    def __init__(self, context: Context, key: str | None = None, preview: bool = False):
+    def __init__(self, context: Context, key: str | None = None):
         super().__init__(context)
         self.labels = context.labels
 
@@ -410,10 +407,9 @@ class WorkspaceSelectPage(Page):
         self.buttons: dict[str, tuple[WorkspaceButton, QPushButton | None]] = {}
         self.workspaces = context.pages.pages_in(config.get("link_folder", "workspaces"))
 
-        self.add_background(config, menu=True, shared=not preview)
+        self.add_background(config, menu=True)
 
-        if not preview:
-            self.build_menu_bar(config.get("title", "_default"), config.get("menu_bar", []))
+        self.build_menu_bar(config.get("title", "_default"), config.get("menu_bar", []))
 
         body = QHBoxLayout()
         body.setSpacing(self.style.igap)

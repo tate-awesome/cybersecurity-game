@@ -1,21 +1,103 @@
+from collections.abc import Callable
 from typing import ClassVar
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QColorDialog, QDialog, QHBoxLayout, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from ..app_core import Context
+from ..app_core.context.themes import BUTTON_KINDS, DATA_MATERIALS, INK_MATERIALS, MATERIALS, MAX_BUTTON_RADIUS
 from ..widgets.modal import PopupWindow
 from .settings import SettingsPage
-from .theme_editor import MaterialEditor
+
+
+class MaterialEditor:
+    '''
+    The material editor's rows: each material's color, and its opacity if
+    the theme allows transparency, for the mode being edited. Mixed into
+    something that has style, slider, new_tab and section like a
+    SettingsPage's (see MaterialEditorPopup).
+    '''
+
+    def build_materials_tab(self):
+        '''
+        Every material for the mode being edited: surfaces with their
+        opacity (if the theme allows transparency), each kind of button -
+        its corners and its own materials - then text and lines.
+        '''
+        style = self.style
+        editable = style.is_editable()
+        tab = self.new_tab("materials")
+        kinds = {kind: [kind, f"{kind}_hover", f"{kind}_border", f"{kind}_text", f"{kind}_hover_text"] for kind in BUTTON_KINDS}
+        in_kinds = {name for names in kinds.values() for name in names}
+        self.material_rows(self.section(tab, "materials"), [name for name in MATERIALS if name not in INK_MATERIALS and name not in in_kinds])
+        for kind, names in kinds.items():
+            section = self.section(tab, f"{kind}s")
+            radius = self.slider(style.button_radius(kind), 0, MAX_BUTTON_RADIUS, "px",
+                                 lambda value, kind=kind: style.set_button_radius(kind, value))
+            radius.setEnabled(editable)
+            section.row("material_editor_rows_button_radius", radius, "material_editor_row_notes_button_radius")
+            self.material_rows(section, names)
+        self.material_rows(self.section(tab, "ink_materials"),
+                           [name for name in INK_MATERIALS if name not in in_kinds and name not in DATA_MATERIALS])
+        self.material_rows(self.section(tab, "data_materials"), list(DATA_MATERIALS))
+
+    def material_rows(self, section: "SettingsSection", names: list[str]):
+        '''A row in section for each named material, in the mode being edited.'''
+        style = self.style
+        mode = style.current_theme.partition("_")[0]
+        for name in names:
+            with_opacity = style.allows_transparency() and name not in INK_MATERIALS
+            control = self.material_control(name, style.theme_materials()[name][mode], with_opacity)
+            control.setEnabled(style.is_editable())
+            section.row(f"theme_materials_{name}", control, f"theme_materials_notes_{name}")
+
+    def material_control(self, name: str, entry: dict, with_opacity: bool) -> QWidget:
+        '''A material's color - click it to pick another - and, with_opacity, how solid it is.'''
+        row = QWidget()
+        layout = QHBoxLayout(row)
+        layout.setContentsMargins(0, 0, 0, 0)
+        swatch = QPushButton()
+        swatch.setFont(self.style.get_font("mono"))
+        swatch.setObjectName(f"_swatch_{id(swatch)}")
+        self.paint_swatch(swatch, entry["color"])
+        swatch.clicked.connect(lambda checked=False: self.pick_color(swatch, lambda color: self.style.set_material_value(name, color=color)))
+        layout.addWidget(swatch, 1)
+        if with_opacity:
+            layout.addWidget(self.slider(round(entry["opacity"] * 100), 0, 100, "%",
+                                         lambda value: self.style.set_material_value(name, opacity=value / 100)), 1)
+        return row
+
+    @staticmethod
+    def paint_swatch(swatch: QPushButton, color: str):
+        '''The button showing a material's color: filled with it, its hex code on it in black or white, whichever reads.'''
+        text = "#000000" if QColor(color).lightnessF() > 0.55 else "#ffffff"
+        swatch.setText(color)
+        swatch.setStyleSheet(f"QPushButton#{swatch.objectName()} {{ background-color: {color}; color: {text};"
+                             f" border: 1px solid {text}; }}")
+
+    def pick_color(self, swatch: QPushButton, apply: Callable[[str], None]):
+        '''Picks another color for swatch - applied ("#rrggbb") as it's picked, so it shows everywhere, and put back if cancelled.'''
+        original = swatch.text()
+        dialog = QColorDialog(QColor(original), self)
+
+        def preview(color: QColor):
+            apply(color.name())
+            self.paint_swatch(swatch, color.name())
+        dialog.currentColorChanged.connect(preview)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            preview(dialog.selectedColor())
+        else:
+            preview(QColor(original))
 
 
 class MaterialEditorPopup(MaterialEditor, PopupWindow):
     '''
-    Developers: the theme editor's Materials tab in a popup window over
+    Developers: every material of the current theme in a popup window over
     whatever page is open, so materials can be tuned against the real
     thing. Not modal - the app stays usable behind it. Edits show at once,
-    everywhere; Save writes them to the theme's file, like the theme
-    editor's. Only one is open at a time (see show_for).
+    everywhere; Save writes them to the theme's file. Only one is open at a
+    time (see show_for).
     '''
 
     # What MaterialEditor's rows need from a SettingsPage (see SettingsSection)
@@ -50,8 +132,8 @@ class MaterialEditorPopup(MaterialEditor, PopupWindow):
         self.body.addWidget(self.scroll, 1)
         self.build()
 
-        self.save_button = self.add_button(self.labels.get("menu_bar_buttons_theme_editor_save"), self.style.save_theme)
-        self.save_button.setToolTip(self.labels.get("menu_bar_tooltips_theme_editor_save"))
+        self.save_button = self.add_button(self.labels.get("material_editor_save"), self.style.save_theme)
+        self.save_button.setToolTip(self.labels.get("material_editor_tooltips_save"))
         self.add_button(self.labels.get("material_editor_close"), self.close)
         self.style.signals.edited.connect(self.refresh_save)
         self.refresh_save()

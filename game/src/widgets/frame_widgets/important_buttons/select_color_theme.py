@@ -6,8 +6,7 @@ class SelectColorTheme(SettingsOverlayButton):
     '''
     Opens the theme selector: the default themes (see style.CURATED_THEMES)
     and any imported ones (see ImportThemes), one button each - picking one
-    applies it in the current mode. Everything finer (accents, hierarchies,
-    every other preset, surfaces) is on the theme editor page.
+    applies it in the current mode.
     '''
     LABEL = "menu_bar_buttons_theme_button"
     TOOLTIP = "menu_bar_tooltips_theme_button"

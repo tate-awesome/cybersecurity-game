@@ -1,7 +1,6 @@
 import copy
 import json
 import random
-import re
 import zlib
 from collections.abc import Callable
 from pathlib import Path
@@ -26,14 +25,11 @@ if TYPE_CHECKING:
 # named "blue" replaces it. Every theme is drawn exactly as its file says.
 PRESET_INFO: dict[str, dict] = {"blue": {"label": "Blue", "kind": "original"}}
 # The default themes - the hand-picked families the theme selector offers
-# everyone (most combinations of the theme editor's settings don't look
-# good, so these are the ones that do). The first is the theme a fresh
-# start, and Reset Theme, use. Imported themes (see IMPORTED_PREFIX) join
-# them in the selector; every other preset is only in the theme editor.
+# everyone. The first is the theme a fresh start, and Reset Theme, use.
+# Imported themes (see IMPORTED_PREFIX) join them in the selector.
 CURATED_THEMES: list[str] = ["acrylic", "glassmorphism", "opal", "hacker", "tinker", "metro", "chrome", "paper", "swatch"]
 # The user's own themes - <family>.json files in user_data/themes, the same
-# shape as assets/themes' (imported, or made in the theme editor - see
-# Style.new_theme) - are named "imported.<file name>", so one can never
+# shape as assets/themes' (see ImportThemes) - are named "imported.<file name>", so one can never
 # replace a bundled preset of the same name. Only these can be edited.
 IMPORTED_PREFIX = "imported."
 
@@ -95,7 +91,7 @@ class StyleSignals(QObject):
     # The theme or button style changed - everything is already
     # restyled; anything that shows those settings can catch up
     changed = Signal()
-    # One of the user's themes was edited, saved or discarded (see Style.unsaved)
+    # One of the user's themes was edited or saved (see Style.unsaved)
     edited = Signal()
 
 
@@ -1304,14 +1300,6 @@ class Style:
         '''One of themes.STYLE_DEFAULTS for a theme (the current one, by default), in the current mode.'''
         return style_setting(self.theme_info(family), key)
 
-    def set_setting(self, key: str, value):
-        '''Changes one of the current theme's look settings (see themes.STYLE_DEFAULTS) - restyled at once.'''
-        if not self.is_editable() or value == self.setting(key):
-            return
-        self._settings_home(key)[key] = value
-        self._edited(self.theme_family(), notify=True)
-        self.apply_background()
-
     @property
     def PANEL_RADIUS(self) -> int:
         '''Panels' corner radius in px, from the theme ("panel_radius").'''
@@ -1563,73 +1551,13 @@ class Style:
             return self.context.paths.user_themes / f"{family[len(IMPORTED_PREFIX):]}.json"
         return self.context.paths.themes / f"{family}.json"
 
-    def editor_themes(self) -> tuple[dict[str, str], dict[str, str]]:
-        '''Every theme the theme editor offers, family -> shown name: (built-in ones, the user's own).'''
-        self.load_imported_themes()
-        names = self.preset_names()
-        built_in = {family: name for family, name in names.items() if not self.is_user_theme(family)}
-        own = {family: name for family, name in names.items() if self.is_user_theme(family)}
-        return built_in, own
-
-    @staticmethod
-    def _file_stem(name: str) -> str:
-        '''A file name for a theme called name - e.g. "Blue (soft light) copy" -> "blue_soft_light_copy".'''
-        return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "theme"
-
-    def new_theme(self, source: str) -> str:
-        '''
-        Copies a theme - its materials, description and transparency - into a new file of the user's own, named after it
-        ("<name> copy"), and switches to it. Returns its family.
-        '''
-        folder = self.context.paths.user_themes
-        self.context.paths.generate_path(folder)
-        label = self.context.labels.get("theme_editor_copy_name").replace("{name}", self.preset_info[source].get("label", source))
-        stem, number = self._file_stem(label), 1
-        while (folder / f"{stem}.json").exists() or IMPORTED_PREFIX + stem in self.materials:
-            number += 1
-            stem = f"{self._file_stem(label)}_{number}"
-        info = {"label": label if number == 1 else f"{label} {number}"}
-        for key in ("note", "transparency", "modes", "button_radius", "menu_button_radius", "mode_settings", *STYLE_DEFAULTS):
-            if key in self.preset_info[source]:
-                info[key] = copy.deepcopy(self.preset_info[source][key])
-        self._write_theme(folder / f"{stem}.json", {"info": info, "materials": copy.deepcopy(self.materials[source])})
-        self.load_imported_themes()
-        family = IMPORTED_PREFIX + stem
-        self.set_family(family)
-        return family
-
-    def _edited(self, family: str, notify: bool = False):
-        '''After any edit to family: it's unsaved, and shows - restyled shortly, or at once and announced with notify.'''
+    def _edited(self, family: str):
+        '''After any edit to family: it's unsaved, and shows - restyled shortly.'''
         self.unsaved.add(family)
         if family == self.theme_family():
             self._resolve_colors()
-            if notify:
-                self.restyle()
-            else:
-                self._restyle_timer.start()
+            self._restyle_timer.start()
         self.signals.edited.emit()
-
-    def set_theme_info(self, label: str | None = None, note: str | None = None):
-        '''The current theme's name and/or description.'''
-        if not self.is_editable():
-            return
-        info = self.preset_info[self.theme_family()]
-        changed = False
-        if label is not None and label.strip() and label.strip() != info.get("label"):
-            info["label"] = label.strip()
-            changed = True
-        if note is not None and note != info.get("note", ""):
-            info["note"] = note
-            changed = True
-        if changed:
-            self._edited(self.theme_family())
-
-    def set_transparency(self, on: bool):
-        '''Whether the current theme allows see-through surfaces at all (see allows_transparency).'''
-        if not self.is_editable() or on == self.allows_transparency():
-            return
-        self._settings_home("transparency")["transparency"] = on
-        self._edited(self.theme_family(), notify=True)
 
     def set_material_value(self, name: str, color: str | None = None, opacity: float | None = None):
         '''
@@ -1647,13 +1575,11 @@ class Style:
             entry["opacity"] = min(1.0, max(0.0, float(opacity)))
         self._edited(family)
 
-    def _theme_contents(self, family: str, kind: str | None = None) -> dict:
+    def _theme_contents(self, family: str) -> dict:
         info = dict(self.preset_info[family])
         if self.is_user_theme(family):
             # "kind" is "imported" for every theme read from user_data (see load_imported_themes) - not part of the file
             info.pop("kind", None)
-        if kind is not None:
-            info = {"label": info.pop("label", family), "kind": kind, **info}
         return {"info": info, "materials": self.materials[family]}
 
     def save_theme(self, family: str | None = None):
@@ -1664,41 +1590,6 @@ class Style:
         if self._write_theme(self.theme_path(family), self._theme_contents(family)):
             self.unsaved.discard(family)
             self.signals.edited.emit()
-
-    def discard_changes(self, family: str):
-        '''Forgets a theme's unsaved edits, reading it back from its file.'''
-        if family not in self.unsaved:
-            return
-        self.unsaved.discard(family)
-        if self.is_user_theme(family):
-            self.load_imported_themes()
-        elif self.theme_path(family).is_file():
-            self._load_preset(self.theme_path(family), family)
-        else:  # built-in blue, which only has a file once it's been saved
-            self.materials[family] = resolve_materials(None)
-            self.preset_info[family] = dict(PRESET_INFO.get(family, {}))
-        if family == self.theme_family():
-            self.apply_theme(self.current_theme if family in self.materials else self.default_theme(self.current_theme.partition("_")[0]))
-        self.signals.edited.emit()
-
-    def built_in_path(self, family: str) -> Path:
-        '''Where make_built_in puts one of the user's themes: assets/themes, named after it.'''
-        return self.context.paths.themes / f"{self._file_stem(self.preset_info[family].get('label', family))}.json"
-
-    def make_built_in(self, family: str) -> Path | None:
-        '''
-        Saves one of the user's themes as a built-in one, in assets/themes
-        (see built_in_path) - for developers, to ship it. Its own file is
-        saved too. Returns where it went, or None if it couldn't be written.
-        '''
-        if not self.is_user_theme(family):
-            return None
-        self.save_theme(family)
-        path = self.built_in_path(family)
-        if not self._write_theme(path, self._theme_contents(family, kind="original")):
-            return None
-        self._load_preset(path, path.stem)
-        return path
 
     def _write_theme(self, path: Path, theme: dict) -> bool:
         try:

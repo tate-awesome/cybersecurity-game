@@ -41,7 +41,6 @@ from .packet_columns.choose_shown_packet_console_columns import ChooseShownPacke
 # Style
 from .toggle_light_dark_mode import ToggleLightDarkMode
 from .select_color_theme import SelectColorTheme
-from .open_theme_editor import OpenThemeEditor
 from .import_themes import ImportThemes
 from .select_background import SelectBackground
 from .save_toast_position_as_default import SaveToastPositionAsDefault

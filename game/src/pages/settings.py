@@ -18,7 +18,7 @@ from ..widgets import MenuBar
 from ..widgets.visuals import background_choices
 from ..widgets.frame_widgets.important_buttons import (DeleteAllUserData, DeleteAllWorkspaceSavedData, ImportThemes, LinkToPage,
                                                        LoadLocalizationLabelsFile, OpenAccessPointConfigInBrowser,
-                                                       OpenThemeEditor, OpenWorkspaceEditor,
+                                                       OpenWorkspaceEditor,
                                                        ToggleLightDarkMode,
                                                        developer_text)
 from .page import Page
@@ -55,8 +55,7 @@ class SettingsPage(Page):
     # The menu bar's title ("menu_bar_titles_<TITLE>")
     TITLE = "settings"
 
-    # Kept on the class so it survives the rebuilds some settings trigger
-    # (a subclass keeps its own - see remember_tab)
+    # Kept on the class so it survives the rebuilds some settings trigger (see remember_tab)
     selected_tab: ClassVar[int] = 0
 
     def __init__(self, context: Context):
@@ -65,12 +64,11 @@ class SettingsPage(Page):
         # The page's own background, so appearance changes preview live behind the settings
         self.add_background({"background": {"blur": 6}})
 
-        menu_bar = MenuBar(self, context, self.TITLE)
-        self.add_menu_bar_entries(menu_bar)
+        MenuBar(self, context, self.TITLE)
 
         self.tabs = QTabWidget()
         self.tabs.setFont(self.style.get_font("default"))
-        self.place_tabs()
+        self.layout().addWidget(self.tabs, 1)
         self.build_tabs()
 
         self.tabs.setCurrentIndex(min(type(self).selected_tab, self.tabs.count() - 1))
@@ -102,13 +100,6 @@ class SettingsPage(Page):
             for i, value in enumerate(scrolled[:self.tabs.count()]):
                 self.tabs.widget(i).verticalScrollBar().setValue(value)
         QTimer.singleShot(0, self.tabs, scroll_back)
-
-    def add_menu_bar_entries(self, menu_bar: MenuBar):
-        '''Anything a subclass's menu bar has in its center (see ThemeEditorPage).'''
-
-    def place_tabs(self):
-        '''Puts self.tabs on the page - filling it, below the menu bar.'''
-        self.layout().addWidget(self.tabs, 1)
 
     def build_tabs(self):
         # Most-wanted first - General is where the page opens (selected_tab's default)
@@ -160,7 +151,7 @@ class SettingsPage(Page):
     def build_appearance_tab(self):
         '''
         How the app looks: the theme settings almost everyone needs (see
-        theme_rows - everything finer is on the theme editor page), the
+        theme_rows), the
         background's picture, and the window's fades. How smoothly it's all
         drawn is on the Graphics tab.
         '''
@@ -194,14 +185,13 @@ class SettingsPage(Page):
         '''
         Light or dark, the theme selector (the default themes and imported
         ones - see Style.theme_choices), the imported themes folder and
-        inverted buttons. Quick Settings has the first two too. The theme
-        editor is on the Advanced tab.
+        inverted buttons. Quick Settings has the first two too.
         '''
         style, context = self.style, self.context
         family = style.theme_family()
         theme.row("settings_page_rows_dark_mode", ToggleLightDarkMode(context), "settings_page_row_notes_dark_mode")
         choices = style.theme_choices()
-        # A theme made in the theme editor isn't one of the choices - shown as such, so any pick switches back
+        # A theme that isn't one of the choices (e.g. a preset the preferences still name) - shown as such, so any pick switches back
         custom = {} if family in choices else {family: self.labels.get("settings_page_custom_theme")}
         theme.row("settings_page_rows_theme", self.dropdown(
             {**choices, **custom}, family, lambda value: value in choices and style.set_family(value),
@@ -305,9 +295,6 @@ class SettingsPage(Page):
         helper.row("settings_page_rows_network_helper",
                    self.checkbox(context.helper.enabled, context.helper.set_enabled),
                    "settings_page_row_notes_network_helper")
-
-        editor = self.section(tab, "theme_editor")
-        editor.row("settings_page_rows_theme_editor", OpenThemeEditor(context), "settings_page_row_notes_theme_editor")
 
         hardware = self.section(tab, "access_point")
         hardware.row("settings_page_rows_ap_config", OpenAccessPointConfigInBrowser(context), "settings_page_row_notes_ap_config")
