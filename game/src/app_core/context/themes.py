@@ -1,6 +1,5 @@
 '''
-Theme files - assets/themes/<family>.json, and the user's own in
-user_data/themes. A theme is a list of materials: what each kind of
+Theme files - assets/themes/<family>.json. A theme is a list of materials: what each kind of
 widget is made of, in each mode -
 
     "materials": {"panel": {"dark": {"color": "#151a24", "opacity": 0.5},

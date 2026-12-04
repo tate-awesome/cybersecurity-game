@@ -13,9 +13,6 @@ status toasts (see widgets/frame_widgets/toasts.py):
 The bundling is the producer's job, never the toasts': an action that
 has a report builds one and puts it once, so nothing downstream has to
 guess which lines belong together.
-
-Plain python, no scapy or Qt - the privileged helper sends these too (see
-helper/server.py's _BufferShim), as to_dict()'s plain dicts.
 '''
 
 
@@ -119,7 +116,7 @@ class Notice:
         return cls("report", summary, title=report.title, markdown=report.markdown())
 
     def to_dict(self) -> dict:
-        '''Its fields as plain data - for the helper's pipe and the session recording.'''
+        '''Its fields as plain data - for the session recording.'''
         fields = {"kind": self.kind, "fix": self.fix, "title": self.title, "report": self.markdown}
         return {key: value for key, value in fields.items() if value is not None}
 

@@ -16,7 +16,7 @@ from ..app_core.context.style import (BACKGROUND_FPS_RANGE, DEFAULT_BACKGROUND_A
                                       NO_BACKGROUND)
 from ..widgets import MenuBar
 from ..widgets.visuals import background_choices
-from ..widgets.frame_widgets.important_buttons import (DeleteAllUserData, DeleteAllWorkspaceSavedData, ImportThemes,
+from ..widgets.frame_widgets.important_buttons import (DeleteAllUserData, DeleteAllWorkspaceSavedData,
                                                        LoadLocalizationLabelsFile, OpenAccessPointConfigInBrowser,
                                                        OpenWorkspaceEditor,
                                                        ToggleLightDarkMode,
@@ -178,9 +178,8 @@ class SettingsPage(Page):
 
     def theme_rows(self, theme: "SettingsSection"):
         '''
-        Light or dark, the theme selector (the default themes and imported
-        ones - see Style.theme_choices), the imported themes folder and
-        inverted buttons. Quick Settings has the first two too.
+        Light or dark, and the theme selector (the default themes - see
+        Style.theme_choices). Quick Settings has both too.
         '''
         style, context = self.style, self.context
         family = style.theme_family()
@@ -191,9 +190,6 @@ class SettingsPage(Page):
         theme.row("settings_page_rows_theme", self.dropdown(
             {**choices, **custom}, family, lambda value: value in choices and style.set_family(value),
             {name: style.preset_info[name].get("note", "") for name in choices}), "settings_page_row_notes_theme")
-        theme.row("settings_page_rows_import_themes", ImportThemes(context), "settings_page_row_notes_import_themes")
-        theme.row("settings_labels_surface_invert_buttons",
-                  self.checkbox(style.invert_buttons, style.set_invert_buttons), "settings_tooltips_surface_invert_buttons")
 
     def build_graphics_tab(self):
         '''
@@ -285,11 +281,6 @@ class SettingsPage(Page):
         '''Settings that can break things if misused, or that need to know how the app works inside.'''
         context = self.context
         tab = self.new_tab("advanced")
-
-        helper = self.section(tab, "network_helper")
-        helper.row("settings_page_rows_network_helper",
-                   self.checkbox(context.helper.enabled, context.helper.set_enabled),
-                   "settings_page_row_notes_network_helper")
 
         hardware = self.section(tab, "access_point")
         hardware.row("settings_page_rows_ap_config", OpenAccessPointConfigInBrowser(context), "settings_page_row_notes_ap_config")

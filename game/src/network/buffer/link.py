@@ -1,7 +1,6 @@
 '''
 A packet's link layer - what it was framed in on the wire - so a packet
-can travel as raw bytes (to and from the privileged helper, into and out
-of a recording) and come back as the same scapy packet, and so its
+can travel as raw bytes (into and out of a recording) and come back as the same scapy packet, and so its
 hardware addresses can be read whatever the framing.
 
   - "ether": Ethernet II, and IEEE 802.3 frames (a length where Ethernet

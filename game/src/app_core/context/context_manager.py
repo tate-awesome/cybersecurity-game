@@ -59,15 +59,10 @@ class ContextManager:
         self.states: InputManager = InputManager(self)
         self.labels: LocalizationManager = LocalizationManager(self)
         self.buffer: Buffer = Buffer(self)
-        # Starts the elevated capture helper now if its preference is on
-        # (see network/helper). Created after the buffer, which it feeds.
-        from ...network.helper import PrivilegedHelper
-        self.helper: PrivilegedHelper = PrivilegedHelper(self)
         # Shows every status the buffer gets as a toast, under each page's
         # bell - over the window, outliving pages (see widgets/frame_widgets/toasts.py)
         from ...widgets.frame_widgets.toasts import Toasts
         self.toasts: Toasts = Toasts(self)
-        self.style.load_preferred_surfaces()
         self.style.load_preferred_background()
         self.style.load_preferred_theme()
 
@@ -81,8 +76,6 @@ class ContextManager:
         to its default rather than keeping its old value.
         '''
         style = self.style
-        style.load_default_surfaces()
-        style.load_preferred_surfaces()
         style.load_default_background()
         style.load_preferred_background()
         style.load_preferred_theme()
@@ -92,10 +85,6 @@ class ContextManager:
         self.labels.reset()
         self.keybinds.load()
         self.keybinds.set_fullscreen(self.preferences.is_fullscreen())
-        if self.helper.enabled:
-            self.helper.start()
-        else:
-            self.helper.stop()
 
     def reset_session(self):
         '''
@@ -104,7 +93,6 @@ class ContextManager:
         self.pages.reload()
         self.states.reset()
         self.labels.reset()
-        self.style.load_default_surfaces()
         self.style.load_default_background()
         self.style.load_default_theme()
 

@@ -306,13 +306,10 @@ class Footer(QFrame):
         name = style.preset_name(family) if family in style.preset_info else family
         set_text(self.theme, f"{mode} {name.lower()}")
 
-        def on_off(on: bool) -> str:
-            return self.label("on" if on else "off")
         lines = [
             self.label("tooltips_theme"),
             f"{self.label('theme_mode')}: {mode}",
             f"{self.label('theme_name')}: {name}",
-            f"{self.label('theme_invert')}: {on_off(style.invert_buttons)}",
         ]
         self.theme.setToolTip(tooltip(lines))
 

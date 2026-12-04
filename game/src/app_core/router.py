@@ -243,10 +243,6 @@ class Router:
         self.context.reset_page()
         self.context.process_manager.return_wifi_home()
         self.context.reset_build()
-        # Stop the privileged helper last, so it restores any system state
-        # and exits with the app rather than being orphaned.
-        if hasattr(self.context, "helper"):
-            self.context.helper.stop()
         root = self.context.root
         if self.context.preferences.is_fade_out() and root.isVisible() and not root.isMinimized():
             # Kept referenced - a window with no parent and no reference is deleted by Python mid-fade

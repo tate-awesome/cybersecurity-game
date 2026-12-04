@@ -12,11 +12,6 @@ if TYPE_CHECKING:
 # MenuBar.add_config_buttons). 1 or 0 in preferences.json.
 DEFAULT_IS_DEVELOPER = 1
 
-# Privileged network helper: whether network capture runs in a separate
-# elevated process (see network/helper). Off keeps everything in-process.
-# Toggled on the settings page's Performance tab.
-DEFAULT_NETWORK_HELPER = False
-
 # Fullscreen: whether the window starts fullscreen. Saved whenever it's
 # switched (the keybind or the settings page's checkbox, see KeyBinds).
 DEFAULT_FULLSCREEN = True
@@ -42,7 +37,6 @@ class PreferencesData(TypedDict, total=False):
     '''
     theme: str
     is_developer: int
-    invert_buttons: bool
     background_visual: str
     background_animate: bool
     background_detailed: bool
@@ -55,7 +49,6 @@ class PreferencesData(TypedDict, total=False):
     smooth_scrolling: bool
     performance_overlay: bool
     performance_log: bool
-    network_helper: bool
     labels_file: str
     page: str
     workspace_description: str
@@ -199,7 +192,6 @@ class Preferences:
         self.data = {
             "theme": "",            # autosaved in Style
             "is_developer": DEFAULT_IS_DEVELOPER,  # set by hand in the file - 1 adds the debug tools to menu bars
-            "invert_buttons": False,  # toggled on the Appearance tab (see Style.set_invert_buttons)
             # Set in quick settings and on the settings page (see Style.set_background)
             "background_visual": DEFAULT_BACKGROUND_VISUAL,
             "background_animate": DEFAULT_BACKGROUND_ANIMATE,
@@ -214,7 +206,6 @@ class Preferences:
             "smooth_scrolling": DEFAULT_SMOOTH_SCROLLING,
             "performance_overlay": DEFAULT_PERFORMANCE_OVERLAY,  # also F3 (see KeyBinds)
             "performance_log": DEFAULT_PERFORMANCE_LOG,
-            "network_helper": DEFAULT_NETWORK_HELPER,  # toggled on the Performance tab (see PrivilegedHelper)
             "labels_file": "",      # autosaved in LocalizationManager
             "page": "",             # manual saved in menu bar/router
             # The workspace whose description was read last - the select page opens on it,

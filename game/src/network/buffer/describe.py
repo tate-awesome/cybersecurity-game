@@ -12,8 +12,7 @@ explains a single packet in plain words, and Wireshark's own Info text
 (through tshark/pyshark) would need Wireshark installed and a tshark
 process per capture. The ModBus words are built from MetaPacket's fields
 alone (modbus_info/modbus_summary), since a response's registers are only
-filled in later, by the TransactionManager, on packets that may not have a
-scapy packet dissected at all (see MetaPacket.from_payload).
+filled in later, by the TransactionManager.
 
 Beyond IP, it reads what a capture picks up from the link layer itself:
 802.3 frames (spanning tree, CDP, other LLC traffic), LLDP, the Wi-Fi

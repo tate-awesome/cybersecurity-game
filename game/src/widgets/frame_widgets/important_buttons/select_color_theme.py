@@ -4,8 +4,8 @@ from .settings_overlays.settings_overlay_button import SettingsOverlayButton
 
 class SelectColorTheme(SettingsOverlayButton):
     '''
-    Opens the theme selector: the default themes (see style.CURATED_THEMES)
-    and any imported ones (see ImportThemes), one button each - picking one
+    Opens the theme selector: the default themes (see style.CURATED_THEMES),
+    one button each - picking one
     applies it in the current mode.
     '''
     LABEL = "menu_bar_buttons_theme_button"

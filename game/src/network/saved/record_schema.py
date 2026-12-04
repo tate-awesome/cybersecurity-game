@@ -33,8 +33,7 @@ Kinds and their own fields:
 Files saved before v1 (no "v": {"packet","purpose","producer","time",
 "direction"}) still load - see decode().
 
-Deliberately free of scapy and Qt imports, so the privileged helper can
-write records itself (see network/helper).
+Deliberately free of scapy and Qt imports.
 '''
 import base64
 import json
@@ -68,23 +67,13 @@ def packet(raw: bytes, t: float, src: str, purpose: str, direction: str | None,
 
 
 def packet_from_meta(mpkt, snaplen: int | None = None) -> dict | None:
-    '''
-    A pkt record from a MetaPacket - live (scapy packet inside) or rebuilt
-    from a helper payload (raw bytes inside, see MetaPacket.from_payload).
-    '''
-    raw = getattr(mpkt, "_raw", None)
-    link = getattr(mpkt, "_link", None)
-    t = getattr(mpkt, "_abs_time", None)
-    if raw is None:
-        from ..buffer.link import link_of  # here - this module stays free of scapy
-        pkt = mpkt.get("pkt")
-        if pkt is None:
-            return None
-        raw = bytes(pkt)
-        t = float(pkt.time)
-        link = link_of(pkt)
-    return packet(raw, t, mpkt.get("hack"), mpkt.get("purpose"), mpkt.get("direction"),
-                  link or "ether", bool(mpkt.get("is_modbus")), snaplen)
+    '''A pkt record from a MetaPacket.'''
+    from ..buffer.link import link_of  # here - this module stays free of scapy
+    pkt = mpkt.get("pkt")
+    if pkt is None:
+        return None
+    return packet(bytes(pkt), float(pkt.time), mpkt.get("hack"), mpkt.get("purpose"), mpkt.get("direction"),
+                  link_of(pkt), bool(mpkt.get("is_modbus")), snaplen)
 
 
 def poll(data: dict, t: float | None = None) -> dict:

@@ -16,10 +16,6 @@ max_bytes - including segments left behind by earlier sessions.
 Callers only enqueue; JSON/base64 encoding and disk writes happen on the
 writer thread. If the queue fills (disk slower than capture), records are
 dropped and counted rather than stalling the capture thread.
-
-Free of scapy and Qt imports, so the privileged helper can own one of these
-for its own packets if the GUI-side writer can't keep up (see
-network/helper/server.py).
 '''
 import os
 import queue

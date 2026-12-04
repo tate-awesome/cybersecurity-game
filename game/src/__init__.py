@@ -4,8 +4,7 @@ STARTED = time.perf_counter()
 
 
 def __getattr__(name):
-    # Lazy so importing a submodule (e.g. the privileged helper's server)
-    # doesn't pull in App and Qt. `from src import App` still works.
+    # Lazy so importing a submodule doesn't pull in App and Qt. `from src import App` still works.
     if name == "App":
         from .app_core.app import App
         return App

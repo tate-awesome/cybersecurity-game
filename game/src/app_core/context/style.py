@@ -26,12 +26,7 @@ if TYPE_CHECKING:
 PRESET_INFO: dict[str, dict] = {"blue": {"label": "Blue", "kind": "original"}}
 # The default themes - the hand-picked families the theme selector offers
 # everyone. The first is the theme a fresh start, and Reset Theme, use.
-# Imported themes (see IMPORTED_PREFIX) join them in the selector.
 CURATED_THEMES: list[str] = ["acrylic", "glassmorphism", "opal", "hacker", "tinker", "metro", "chrome", "paper", "swatch"]
-# The user's own themes - <family>.json files in user_data/themes, the same
-# shape as assets/themes' (see ImportThemes) - are named "imported.<file name>", so one can never
-# replace a bundled preset of the same name. Only these can be edited.
-IMPORTED_PREFIX = "imported."
 
 # How widgets are styled: each one names its material (see themes.MATERIALS)
 # in a "material" property (see Style.set_material), and the app's one
@@ -78,9 +73,6 @@ DEFAULT_BACKGROUND_WORKSPACE_FROZEN = True
 DEFAULT_BACKGROUND_WORKSPACE_DISABLED = False
 BACKGROUND_FPS_RANGE = (1, 120)
 
-# Inverted buttons: text-colored labels on a background between panel and
-# root, with a clear border - instead of accent_text on solid accent
-DEFAULT_INVERT_BUTTONS = False
 
 
 
@@ -280,9 +272,6 @@ class Style:
         # The user's themes with edits not yet saved to their files (see save_theme)
         self.unsaved: set[str] = set()
 
-        # Surface settings (see materials) - load_preferred_surfaces()
-        # replaces these defaults once preferences exist
-        self.invert_buttons: bool = DEFAULT_INVERT_BUTTONS
         # Background settings - load_preferred_background() replaces these
         # defaults once preferences exist
         self.background_visual: str = DEFAULT_BACKGROUND_VISUAL
@@ -723,29 +712,7 @@ class Style:
             '''A material lightened (amount > 0) or darkened, keeping its opacity.'''
             return self.css(material, amount)
 
-        def at_opacity(color: str, material: str) -> str:
-            '''A theme color (see color) or hex code at a material's opacity.'''
-            qcolor = QColor(c.get(color, color))
-            qcolor.setAlpha(self.material(material).alpha())
-            return self._css(qcolor)
-
-        if self.invert_buttons:
-            # Text-colored, on a background between panel and root, with a
-            # border drawn toward the text color so each button stays
-            # clearly outlined against whatever it sits on
-            button_bg = at_opacity(self._mix(c["panel"], c["root"], 0.5), "button")
-            buttons = f'''
-            QPushButton {{
-                background-color: {button_bg};
-                color: {c["text"]};
-                border: 1px solid {self._mix(c["panel"], c["text"], 0.4)};
-                border-radius: 4px;
-                padding: 5px 11px;
-            }}
-            QPushButton:hover {{ background-color: {at_opacity("widget", "button")}; border-color: {c["accent"]}; }}
-            QPushButton:pressed {{ background-color: {at_opacity("root", "button")}; border-color: {c["accent"]}; }}'''
-        else:
-            buttons = "".join(self._button_rules(kind, shaded) for kind in BUTTON_KINDS) + self._line_rules()
+        buttons = "".join(self._button_rules(kind, shaded) for kind in BUTTON_KINDS) + self._line_rules()
         # Disabled buttons of every kind look alike, whatever the theme: no
         # face of their own, just a dashed outline - still a button, plainly
         # not one to press - and text dimmed only as far as it still reads (see disabled_text).
@@ -754,11 +721,8 @@ class Style:
         # button's accent bar - margin and padding take up the difference,
         # so disabling a button never changes its size or moves its text
         disabled = self.disabled_text()
-        if self.invert_buttons:
-            width, depth = 1, 0
-        else:
-            width = 2 if self.setting("bevel") else self.setting("line_width")
-            depth = 0 if self.setting("bevel") else self.setting("button_shadow")
+        width = 2 if self.setting("bevel") else self.setting("line_width")
+        depth = 0 if self.setting("bevel") else self.setting("button_shadow")
         # As specific as the rules they override - a checked menu button's would otherwise win
         menu = 'QPushButton[button_kind="menu"]'
         buttons += f'''
@@ -1388,18 +1352,6 @@ class Style:
         '''Whether a theme (the current one, by default) lets surfaces be see-through at all ("transparency" - see themes.py).'''
         return self.theme_info(family).get("transparency", True) is not False
 
-    # Surfaces
-    def load_preferred_surfaces(self):
-        '''Reads the saved surface settings, keeping the default for anything missing or invalid.'''
-        if isinstance(self.context.preferences.get("invert_buttons"), bool):
-            self.invert_buttons = self.context.preferences.get("invert_buttons")
-        self.restyle()
-
-    def load_default_surfaces(self):
-        '''Back to the default surface settings, without saving - like load_default_theme.'''
-        self.invert_buttons = DEFAULT_INVERT_BUTTONS
-        self.restyle()
-
     # Background
     BACKGROUND_PREFERENCES = {
         # attribute: (preference key, type)
@@ -1467,31 +1419,15 @@ class Style:
             if apply is not None and getattr(widget, "follows_preferences", False):
                 apply()
 
-    def set_invert_buttons(self, invert: bool):
-        '''Switches inverted buttons (see DEFAULT_INVERT_BUTTONS) on or off - restyled in place, and saved.'''
-        self.invert_buttons = invert
-        self.restyle()
-        self.save_surfaces()
-
-    def reset_surfaces(self):
-        '''Back to the defaults, saved.'''
-        self.load_default_surfaces()
-        self.save_surfaces()
-
-    def save_surfaces(self):
-        self.context.preferences.set("invert_buttons", self.invert_buttons)
-
     def _load_theme_files(self):
         '''
-        Reads every assets/themes/<family>.json preset (see themes.py), then
-        the user's own. Anything unreadable or without materials
-        is skipped.
+        Reads every assets/themes/<family>.json preset (see themes.py).
+        Anything unreadable or without materials is skipped.
         '''
         for path in sorted(self.context.paths.themes.glob("*.json")):
             self._load_preset(path, path.stem)
-        self.load_imported_themes()
 
-    def _load_preset(self, path, family: str, kind: str | None = None) -> bool:
+    def _load_preset(self, path, family: str) -> bool:
         '''Reads one theme file (see themes.py) in as family - False (and nothing added) if it's unreadable or incomplete.'''
         try:
             with open(path, encoding="utf-8") as file:
@@ -1500,51 +1436,24 @@ class Style:
                 print(f"Err: theme {path} has no materials - skipped.")
                 return False
             self.materials[family] = theme["materials"]
-            info = theme["info"]
-            if kind is not None:
-                info["kind"] = kind
-            self.preset_info[family] = info
+            self.preset_info[family] = theme["info"]
             return True
         except Exception as e:
             print(f"Err: [{e}] while loading theme {path}.")
             return False
 
-    def load_imported_themes(self):
-        '''
-        (Re)reads user_data/themes (see IMPORTED_PREFIX) - so themes dropped
-        in while the app is open show up the next time the selector opens,
-        and deleted ones disappear. Themes with unsaved edits are kept as
-        they are (see unsaved).
-        '''
-        for family in [name for name in self.materials if name.startswith(IMPORTED_PREFIX) and name not in self.unsaved]:
-            del self.materials[family]
-            del self.preset_info[family]
-        for path in sorted(self.context.paths.user_themes.glob("*.json")):
-            family = IMPORTED_PREFIX + path.stem
-            if family in self.unsaved:
-                continue
-            if self._load_preset(path, family, "imported"):
-                self.preset_info[family].setdefault("label", path.stem.replace("_", " ").title())
-
-    # Editing themes - the user's own (see IMPORTED_PREFIX), and in developer
-    # mode the built-in ones too. Edits show at once; save_theme writes them
-    # to the theme's file.
-    @staticmethod
-    def is_user_theme(family: str) -> bool:
-        return family.startswith(IMPORTED_PREFIX)
-
+    # Editing themes - developers only (see MaterialEditorPopup). Edits show
+    # at once; save_theme writes them to the theme's file in assets/themes.
     def can_edit(self, family: str) -> bool:
-        '''Whether a theme can be changed: the user's own always, built-in ones in developer mode.'''
-        return self.is_user_theme(family) or self.context.preferences.is_developer()
+        '''Whether a theme can be changed: in developer mode.'''
+        return self.context.preferences.is_developer()
 
     def is_editable(self) -> bool:
         '''Whether the current theme can be changed (see can_edit).'''
         return self.can_edit(self.theme_family())
 
     def theme_path(self, family: str) -> Path:
-        '''Where a theme is saved: the user's own in user_data/themes, built-in ones in assets/themes.'''
-        if self.is_user_theme(family):
-            return self.context.paths.user_themes / f"{family[len(IMPORTED_PREFIX):]}.json"
+        '''Where a theme is saved: assets/themes.'''
         return self.context.paths.themes / f"{family}.json"
 
     def _edited(self, family: str):
@@ -1572,11 +1481,7 @@ class Style:
         self._edited(family)
 
     def _theme_contents(self, family: str) -> dict:
-        info = dict(self.preset_info[family])
-        if self.is_user_theme(family):
-            # "kind" is "imported" for every theme read from user_data (see load_imported_themes) - not part of the file
-            info.pop("kind", None)
-        return {"info": info, "materials": self.materials[family]}
+        return {"info": dict(self.preset_info[family]), "materials": self.materials[family]}
 
     def save_theme(self, family: str | None = None):
         '''Writes a theme (the current one, by default) to its file (see theme_path) - if it can be edited at all.'''
@@ -1604,7 +1509,7 @@ class Style:
         return mode in THEME_MODES and family in self.materials
 
     def theme_family(self) -> str:
-        '''The current theme's family - its file's name (see IMPORTED_PREFIX for the user's own).'''
+        '''The current theme's family - its file's name.'''
         return self.current_theme.partition("_")[2]
 
     def theme_modes(self, family: str | None = None) -> tuple[str, ...]:
@@ -1620,17 +1525,9 @@ class Style:
             label += self.context.labels.get("theme_picker_derived").replace("{sides}", ", ".join(derived))
         return label
 
-    def preset_names(self) -> dict[str, str]:
-        '''Every preset family -> its shown name: originals first, then copied ones, then imported ones.'''
-        return {name: self.preset_name(name) for kind in ("original", "copied", "imported")
-                for name, info in self.preset_info.items() if info.get("kind", "original") == kind}
-
     def theme_choices(self) -> dict[str, str]:
-        '''What the theme selector offers - the default themes (see CURATED_THEMES), then imported ones - family -> shown name.'''
-        self.load_imported_themes()
-        curated = [name for name in CURATED_THEMES if name in self.materials]
-        imported = [name for name in self.materials if name.startswith(IMPORTED_PREFIX)]
-        return {name: self.preset_name(name) for name in curated + imported}
+        '''What the theme selector offers - the default themes (see CURATED_THEMES) - family -> shown name.'''
+        return {name: self.preset_name(name) for name in CURATED_THEMES if name in self.materials}
 
     def default_theme(self, mode: str | None = None) -> str:
         '''The first default theme (or built-in blue, if assets/themes is missing it) - in mode, or the system's.'''
@@ -1651,10 +1548,9 @@ class Style:
 
     def reset_theme(self):
         '''
-        Back to the first default theme, in the system's light or dark mode,
-        and the default surface settings - saved, and restyled in place.
+        Back to the first default theme, in the system's light or dark mode -
+        saved, and restyled in place.
         '''
-        self.reset_surfaces()
         self.set_theme(self.default_theme())
 
     def set_theme(self, theme_name: str):
