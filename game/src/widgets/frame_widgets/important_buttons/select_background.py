@@ -1,25 +1,25 @@
 from ...visuals import background_choices
-from ..overlay import Overlay
-from .settings_overlays.settings_overlay_button import SettingsOverlayButton
+from .quick_choice import QuickChoice
 
 
-class SelectBackground(SettingsOverlayButton):
+class SelectBackground(QuickChoice):
     '''
-    Opens the background selector, like the theme selector (see
+    The background selector, like the theme selector (see
     SelectColorTheme): No Background, then each visual (see
-    visuals.background_choices) - picking one plays it behind every page.
+    visuals.background_choices) in a combo box - picking one plays it
+    behind every page. Quick Settings stays open, to try another.
     '''
     LABEL = "menu_bar_buttons_select_background_button"
     TOOLTIP = "menu_bar_tooltips_select_background_button"
 
-    def populate(self, overlay: Overlay):
-        style, labels = self.context.style, self.context.labels
-        backgrounds = self.section("backgrounds")
-        for key, name in background_choices(self.context).items():
-            button = backgrounds.button(name, lambda key=key: self.apply(overlay, key),
-                                        labels.get(f"visual_descriptions_{key}"))
-            style.mark_choice(button, key == style.background_visual)
+    def choices(self) -> dict[str, str]:
+        return background_choices(self.context)
 
-    def apply(self, overlay: Overlay, key: str):
-        overlay.close_chain()
-        self.context.style.set_background(visual=key)
+    def current(self) -> str:
+        return self.context.style.background_visual
+
+    def tip(self, value: str) -> str | None:
+        return self.context.labels.get(f"visual_descriptions_{value}")
+
+    def pick(self, value: str):
+        self.context.style.set_background(visual=value)

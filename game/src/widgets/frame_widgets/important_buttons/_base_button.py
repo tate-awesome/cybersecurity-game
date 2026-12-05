@@ -63,6 +63,8 @@ class ImportantButton(WindowBarButton):
 
     def __init__(self, context: Context, label_key: str | None = None):
         super().__init__(context.labels.get(label_key or self.LABEL))
+        # Which button this is, with its class - how an overlay it opens is found again after a rebuild (see overlay.open_overlays)
+        self.label_key = label_key or self.LABEL
         self.developer_only = False
         # (inactive, active) icon names while shown as a symbol - see show_icon
         self.icons: tuple[str, str] | None = None

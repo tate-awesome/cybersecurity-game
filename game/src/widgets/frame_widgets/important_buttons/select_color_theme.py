@@ -1,25 +1,28 @@
-from ..overlay import Overlay
-from .settings_overlays.settings_overlay_button import SettingsOverlayButton
+from .quick_choice import QuickChoice
 
 
-class SelectColorTheme(SettingsOverlayButton):
+class SelectColorTheme(QuickChoice):
     '''
-    Opens the theme selector: the default themes (see style.CURATED_THEMES),
-    one button each - picking one
-    applies it in the current mode.
+    The theme selector: the default themes (see style.CURATED_THEMES) in a
+    combo box - picking one applies it in the current mode.
     '''
     LABEL = "menu_bar_buttons_theme_button"
     TOOLTIP = "menu_bar_tooltips_theme_button"
 
-    def populate(self, overlay: Overlay):
-        style = self.context.style
-        themes = self.section("themes")
-        for family, name in style.theme_choices().items():
-            button = themes.button(name, lambda family=family: self.apply(overlay, family),
-                                   style.preset_info[family].get("note"))
-            style.mark_choice(button, family == style.theme_family())
+    def choices(self) -> dict[str, str]:
+        return self.context.style.theme_choices()
 
-    def apply(self, overlay: Overlay, family: str):
-        # Close first - the theme change rebuilds the page (see Style.set_theme), overlay and all
-        overlay.close_chain()
-        self.context.style.set_family(family)
+    def current(self) -> str:
+        return self.context.style.theme_family()
+
+    def unlisted_text(self, value: str) -> str:
+        return self.context.labels.get("settings_page_custom_theme")
+
+    def tip(self, value: str) -> str | None:
+        return self.context.style.preset_info.get(value, {}).get("note")
+
+    def pick(self, value: str):
+        if value not in self.context.style.theme_choices():
+            return  # the custom theme it was on - nothing to switch to
+        # Rebuilds the page (see Style.set_theme) - the overlays open now come back open (see Router.refresh)
+        self.context.style.set_family(value)

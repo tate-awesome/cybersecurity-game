@@ -593,3 +593,59 @@ class Overlay(QWidget):
             )
 
         return QPoint(int(x) - room_left, int(y) - room_top)
+
+
+# Reopening across a page rebuild (see Router.refresh)
+def _reopen_key(button: QWidget | None) -> tuple[str, str] | None:
+    '''
+    What finds a trigger button's stand-in on the rebuilt page: its class and
+    label key (see ImportantButton.label_key). None for any other trigger (a combo
+    box's list, say) - not worth reopening.
+    '''
+    label = getattr(button, "label_key", None)
+    return None if label is None else (type(button).__qualname__, label)
+
+
+def _shown_triggers(root: QWidget, key: tuple[str, str]) -> list[QPushButton]:
+    '''The shown buttons with this key, in widget order - which one of several (one per panel, say) is its place in this list.'''
+    return [button for button in root.findChildren(QPushButton) if button.isVisible() and _reopen_key(button) == key]
+
+
+def take_open_overlays(root: QWidget) -> list[tuple[tuple[str, str], int]]:
+    '''
+    Closes the open overlays, ahead of a page rebuild, and returns them,
+    outermost first, as where their trigger buttons are - for
+    reopen_overlays to open the same ones again on the rebuilt page. Stops
+    at one whose trigger it can't find again.
+    '''
+    shown = [overlay for overlay in root.findChildren(Overlay) if overlay.isVisible()]
+    if not shown:
+        return []
+    innermost = max(shown, key=lambda overlay: len(overlay._chain()))
+    places = []
+    for overlay in reversed(innermost._chain()):
+        key = _reopen_key(overlay.button)
+        if key is None:
+            break
+        triggers = _shown_triggers(root, key)
+        if overlay.button not in triggers:
+            break  # squashed into the menu bar's overflow, say
+        places.append((key, triggers.index(overlay.button)))
+    # Closed now rather than left to go with their buttons, whenever those
+    # are deleted - so no stale one is mistaken for its stand-in
+    for overlay in shown:
+        overlay.hide()
+    return places
+
+
+def reopen_overlays(root: QWidget, places: list[tuple[tuple[str, str], int]]):
+    '''Opens the overlays take_open_overlays found again, outermost first - each from inside the one before, as they were.'''
+    for key, index in places:
+        triggers = _shown_triggers(root, key)
+        if index >= len(triggers):
+            return
+        trigger = triggers[index]
+        overlay = next((overlay for overlay in root.findChildren(Overlay) if overlay.button is trigger), None)
+        if overlay is None:
+            return
+        overlay.click_open()

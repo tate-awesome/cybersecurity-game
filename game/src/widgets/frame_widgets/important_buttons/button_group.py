@@ -2,13 +2,14 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel
 from ....app_core import Context
 from ..overlay import Overlay
 from ._base_button import ImportantButton
+from .quick_choice import QuickChoice, align_labels
 
 # Qt's "no maximum" widget size (QWIDGETSIZE_MAX, which PySide6 doesn't export)
 QWIDGETSIZE_MAX = (1 << 24) - 1
 
 # One titled block of a group: (header key - "menu_bar_headers_<key>", or None - , its buttons in order,
-# a tuple of them being one row of buttons side by side)
-Section = tuple[str | None, list[type[ImportantButton] | tuple[type[ImportantButton], ...]]]
+# a tuple of them being one row of buttons side by side). A QuickChoice is a labeled combo box in its place
+Section = tuple[str | None, list[type[ImportantButton | QuickChoice] | tuple[type[ImportantButton], ...]]]
 
 
 def offered_sections(context: Context, sections: list[Section]) -> list[Section]:
@@ -62,10 +63,12 @@ class ButtonGroup(ImportantButton):
                     overlay.layout().addLayout(row)
                 else:
                     overlay.layout().addWidget(self.make_button(overlay, entry))
+        align_labels(overlay.findChildren(QuickChoice))
 
-    def make_button(self, overlay: Overlay, button_class: type[ImportantButton]) -> ImportantButton:
+    def make_button(self, overlay: Overlay, button_class: type[ImportantButton | QuickChoice]) -> ImportantButton | QuickChoice:
         button = button_class(self.context)
-        if not button.property("opens_overlay"):
+        # A QuickChoice's combo box decides for itself whether a pick closes the overlay
+        if isinstance(button, ImportantButton) and not button.property("opens_overlay"):
             # Close first, then act - an action that opens a dialog or
             # rebuilds the page shouldn't do it under an open popup
             button.clicked.disconnect()

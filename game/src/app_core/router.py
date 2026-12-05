@@ -1,3 +1,4 @@
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget
 
 from . import Context
@@ -25,6 +26,7 @@ from ..widgets.frame_widgets.footer import Footer
 # The window controls for pages without a menu bar - outlive every page too
 from ..widgets.frame_widgets.window_chrome import CornerControls
 from ..widgets.frame_widgets.scanlines import Scanlines
+from ..widgets.frame_widgets.overlay import reopen_overlays, take_open_overlays
 # What Esc opens on a page with a menu bar
 from ..widgets.frame_widgets.pause_menu import PauseMenu
 
@@ -219,9 +221,16 @@ class Router:
         '''
         if save:
             self.context.save_page()
+        # Whatever overlays are open (Quick Settings, after picking a theme
+        # in it, say) go down with the old page - and open again on the new one
+        root = self.context.root
+        places = take_open_overlays(root)
         self.context.reset_build()
         self.context.start_build()
         self.show(self.navigation_stack[-1], direction=0)
+        if places:
+            # Once the new page is laid out, so each lands by its button
+            QTimer.singleShot(0, lambda: reopen_overlays(root, places))
 
     def quit(self) -> bool:
         '''
