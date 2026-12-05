@@ -118,6 +118,14 @@ MENU_BAR_BUTTONS: dict[str, type[ImportantButton]] = {
     "register_preset_button": SelectRegisterPreset,
 }
 
+# The developer's tools, in the footer's DEV modal (see Footer.fill_developer) -
+# only in developer mode, each only where it's available (see ImportantButton.is_available)
+DEBUG_TOOLS: list[type[ImportantButton]] = [
+    OpenWorkspaceEditor, ConfigureThisWorkspace,
+    SaveLayoutShapeAsDefault, SaveLayoutWeightsAsDefault, SavePacketColumnsAsDefault, ToggleDebugLabels,
+    DeleteAllWorkspaceSavedData, DeleteAllUserData,
+]
+
 # The names a title page config's {"action": ...} buttons use
 TITLE_ACTIONS: dict[str, type[ImportantButton]] = {
     "back": GoBackToPreviousPage,

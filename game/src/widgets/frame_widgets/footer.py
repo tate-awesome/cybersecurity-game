@@ -5,7 +5,7 @@ import time
 from collections.abc import Callable
 
 from PySide6.QtCore import QEvent, QObject, QPoint, Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QKeySequence
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QKeySequence
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFrame, QGridLayout, QHBoxLayout, QHeaderView, QLabel,
                                QLayout, QLineEdit, QMainWindow, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
                                QWidget)
@@ -15,7 +15,7 @@ from ...app_core.context.keybinds import DEFAULT_KEYBINDS, DEVELOPER_KEYBINDS
 from ...app_core.version import BuildInfo
 from ...network.hardware import Wifi
 from ..modal import ButtonModal
-from .important_buttons import DEVELOPER_MARK, OpenProjectRepository, ReportAnIssue
+from .important_buttons import DEBUG_TOOLS, DEVELOPER_MARK, ImportantButton, OpenProjectRepository, ReportAnIssue
 
 # Seconds between the footer's updates, and how many updates apart the
 # slower readings are taken
@@ -85,6 +85,12 @@ class FooterModal(ButtonModal):
         # Cards a step apart; inside a card, rows half that (see card)
         self.body.setSpacing(self.style.igap)
         self.fill_func(self)
+
+    def show(self):
+        super().show()
+        # Again once it's styled - a theme's button rules (bold text, say)
+        # only reach its buttons as it shows, and can make them wider
+        QTimer.singleShot(0, self, lambda: self.shrink_to_contents(self.middle()))
 
     def refill(self, middle: QPoint | None = None):
         '''
@@ -308,15 +314,14 @@ class Footer(QFrame):
         self.ip = self._item("address_title", self.fill_address)
         self.running = self._item("running_title", self.fill_running)
         self.row.addStretch()
+        self.developer = self._item("developer_title", self.fill_developer)
         self.keybinds = self._item("keybinds_title", self.fill_keybinds)
         self.zoom = self._item("zoom_title", self.fill_zoom)
         self.fullscreen = self._item("fullscreen_title", self.fill_fullscreen)
         self.session = self._item("session_title", self.fill_session)
-        self.developer = QLabel()
-        self.developer.setTextFormat(Qt.TextFormat.PlainText)
-        self.row.addWidget(self.developer)
         self.version = self._item(None, self.fill_version)
-        self.developer.setProperty("badge", True)
+        # The debug tool running now, from the DEV modal (see run_tool)
+        self.tool: ImportantButton | None = None
 
         self.timer = QTimer(self)
         self.timer.setInterval(TICK_MS)
@@ -402,8 +407,8 @@ class Footer(QFrame):
             self.style_item(button)
 
     def style_item(self, button: QPushButton):
-        button.setStyleSheet(self.button_sheet(accent=button is self.running and self.anything_running,
-                                               first=button is self.location))
+        accent = (button is self.running and self.anything_running) or button is self.developer
+        button.setStyleSheet(self.button_sheet(accent=accent, first=button is self.location))
 
     def faint(self) -> str:
         '''The line between items: the text color, mostly see-through.'''
@@ -419,8 +424,7 @@ class Footer(QFrame):
         background = f"background-color: {style.css('footer')}; border-top: 1px solid {faint};"
         return (f"QFrame#{name} {{ {background} }}"
                 f" QFrame#{name} QLabel {{ color: {text}; background: transparent;"
-                f" padding: 2px {style.igap}px; border: none; border-left: 1px solid {faint}; }}"
-                f" QFrame#{name} QLabel[badge=\"true\"] {{ color: {style.color('accent')}; font-weight: bold; }}")
+                f" padding: 2px {style.igap}px; border: none; border-left: 1px solid {faint}; }}")
 
     def button_sheet(self, accent: bool = False, first: bool = False) -> str:
         '''
@@ -803,19 +807,64 @@ class Footer(QFrame):
     # Developer mode
     def update_developer(self):
         '''DEV while developer mode is on, and Label Keys while debug labels are - hidden while neither is.'''
-        developer = self.context.preferences.is_developer()
-        debug_labels = self.labels.is_debug()
         parts = []
-        lines = []
-        if developer:
+        if self.context.preferences.is_developer():
             parts.append(f"{DEVELOPER_MARK} {self.label('developer')}")
-            lines.append(self.label("tooltips_developer"))
-        if debug_labels:
+        if self.labels.is_debug():
             parts.append(self.label("debug_labels"))
-            lines.append(self.label("tooltips_debug_labels"))
         set_text(self.developer, " · ".join(parts))
-        self.developer.setToolTip(tooltip(lines))
         self.developer.setVisible(bool(parts))
+
+    def fill_developer(self, modal: FooterModal):
+        '''
+        Developer mode and debug labels, as they are - and the debug tools
+        (see DEBUG_TOOLS) available here, two to a row. Debug labels on
+        outside developer mode only offer turning them off.
+        '''
+        developer = self.context.preferences.is_developer()
+        mode = modal.card(self.label("developer_mode"), dot="good" if developer else "muted")
+        mode.addWidget(modal.entry(self.label("developer_mode_on" if developer else "developer_mode_off")))
+        if self.labels.is_debug():
+            modal.note(self.label("tooltips_debug_labels"))
+
+        tools = [tool for tool in DEBUG_TOOLS if (developer or tool.__name__ == "ToggleDebugLabels") and tool.is_available(self.context)]
+        if not tools:
+            return
+        column = modal.card(self.label("developer_tools"))
+        grid = QGridLayout()
+        grid.setSpacing(modal.style.igap)
+        for index, tool in enumerate(tools):
+            button = tool(self.context)
+            button.setFont(modal.font())
+            # Room for its text even in a theme with bold buttons, whose size hints don't count the bold
+            bold = QFontMetrics(modal.font(bold=True))
+            button.setMinimumWidth(bold.horizontalAdvance(button.text()) + modal.style.igap * 4)
+            if not button.property("opens_overlay"):
+                # Run with the modal closed - see run_tool
+                button.clicked.disconnect()
+                button.clicked.connect(lambda checked=False, tool=tool: self.run_tool(modal, tool))
+            grid.addWidget(button, index // 2, index % 2)
+        column.addLayout(grid)
+        modal.note(self.label("tooltips_developer"))
+
+    def run_tool(self, modal: FooterModal, tool: type[ImportantButton]):
+        '''
+        Closes modal, then runs a debug tool - from a hidden button of the
+        footer's, which outlives the modal: a tool's own dialogs are
+        parented to its button's window, and a page change or rebuild
+        shouldn't happen under the modal.
+        '''
+        modal.accept()
+
+        def run():
+            if self.tool is not None:
+                self.tool.deleteLater()
+            self.tool = tool(self.context)
+            self.tool.setParent(self)
+            self.tool.hide()
+            self.tool.on_click()
+            self.update_developer()
+        QTimer.singleShot(0, run)
 
     # Version
     def update_version(self):

@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "game/assets/labels/_default.json": {
-    "mtime": 1796450059.8392465,
-    "seen": 1796450086.5890765,
-    "ast_hash": "af4a32326d6cf6b34e27ef71afb6200c",
+    "mtime": 1796451930.8205707,
+    "seen": 1796451963.6857972,
+    "ast_hash": "b5fcfd4b626bc10f59fe06b184374619",
     "semantic_hash": ""
   },
   "game/assets/pages/404.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/footer.py": {
-    "mtime": 1796451031.7603762,
-    "seen": 1796451047.218942,
-    "ast_hash": "926ff99fc8c476c246e091e0477cc408",
+    "mtime": 1796451946.1974905,
+    "seen": 1796451963.7095883,
+    "ast_hash": "e0aa52684f0fb5fb34c5bbb417de175b",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/__init__.py": {

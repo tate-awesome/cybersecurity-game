@@ -3,12 +3,9 @@ from ...app_core.context.style import Style
 from PySide6.QtCore import QEvent, QObject, QSize, Qt, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QWidget
-from .important_buttons import (ButtonGroup, ConfigureThisWorkspace, DeleteAllUserData, DeleteAllWorkspaceSavedData,
-                                EditWorkspaceAvailability, ImportantButton, MENU_BAR_BUTTONS,
-                                OpenAccessPointConfigInBrowser, OpenMaterialEditor, OpenSettingsPage, OpenWorkspaceEditor,
-                                RefreshCurrentPage, SaveLayoutShapeAsDefault, SaveToastPositionAsDefault, SaveLayoutWeightsAsDefault,
-                                SavePacketColumnsAsDefault, SelectBackground, SelectColorTheme, ToggleDebugLabels,
-                                ToggleFullscreen, ToggleLightDarkMode)
+from .important_buttons import (ButtonGroup, ImportantButton, MENU_BAR_BUTTONS, OpenAccessPointConfigInBrowser,
+                                OpenSettingsPage, RefreshCurrentPage, SaveToastPositionAsDefault, SelectBackground,
+                                SelectColorTheme, ToggleFullscreen, ToggleLightDarkMode)
 from .important_buttons.button_group import offered_sections
 from .overlay import Overlay
 from .toasts import StatusBell
@@ -59,16 +56,13 @@ assert sorted(MENU_BAR_BUTTON_ORDER) == sorted(MENU_BAR_BUTTONS), "every menu ba
 
 # The right zone's dropdowns, the same on every page, each shown as just its
 # icon. Quick Settings has what's changed most often - everything else is
-# on the settings page it links to - and, in developer mode
-# (preferences.json "is_developer"), the debug tools (see DEVELOPER_SECTIONS)
+# on the settings page it links to. The debug tools are the footer's, in
+# developer mode (see important_buttons.DEBUG_TOOLS)
 RIGHT_ZONE_GROUPS: dict[str, list[tuple[str | None, list[type[ImportantButton]]]]] = {
     "quick_settings_button_group": [
         ("general", [ToggleFullscreen]),
         ("appearance", [ToggleLightDarkMode, SelectColorTheme, SelectBackground, SaveToastPositionAsDefault]),
         ("navigation", [OpenAccessPointConfigInBrowser, OpenSettingsPage]),
-        ("debug_tools", [DeleteAllUserData, DeleteAllWorkspaceSavedData, OpenWorkspaceEditor, OpenMaterialEditor,
-                         ConfigureThisWorkspace, SaveLayoutShapeAsDefault, SaveLayoutWeightsAsDefault,
-                         SavePacketColumnsAsDefault, EditWorkspaceAvailability, ToggleDebugLabels]),
     ],
 }
 RIGHT_ZONE_ICONS: dict[str, str] = {
