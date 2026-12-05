@@ -9,18 +9,9 @@ class LocalizationManager:
     def __init__(self, context: "Context"):
         self.context: Context = context
         self.default_path = self.context.paths.labels / "_default.json"
-        self.data: dict = self.get_preferred()
+        self.data: dict = self.get_default()
 
     # Startup
-    def get_preferred(self) -> dict:
-        '''
-        Loads the default file, then merges the saved preference on top.
-        '''
-        labels = self.get_default()
-        if self.context.preferences.has("labels_file"):
-            self.context.json.merge_from_file(labels, self.context.preferences.get("labels_file"))
-        return labels
-
     def get_default(self) -> dict:
         '''
         Loads the default JSON file.
@@ -30,27 +21,6 @@ class LocalizationManager:
     # Reset
     def reset(self):
         self.data = self.get_default()
-
-    # Select
-    def select(self):
-        '''
-        Opens a dialog for the user to select a JSON file to merge in.
-        '''
-        file_path = self.context.paths.select_path(self.context.paths.labels, "Select a Localization File")
-        if file_path is None:
-            return
-        self.load(file_path)
-        self.context.router.refresh()
-
-    def load(self, file_path: str):
-        '''
-        Merges the given JSON file on top of the current data, and saves
-        the file path to preferences
-        '''
-        self.context.json.merge_from_file(self.data, file_path)
-        self.context.preferences.set("labels_file", file_path)
-        print("set file path")
-        print(file_path)
 
     # Debug mode
     def is_debug(self) -> bool:

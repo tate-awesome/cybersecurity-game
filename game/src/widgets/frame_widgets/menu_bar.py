@@ -4,7 +4,7 @@ from PySide6.QtCore import QEvent, QObject, QSize, Qt, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QWidget
 from .important_buttons import (ButtonGroup, ConfigureThisWorkspace, DeleteAllUserData, DeleteAllWorkspaceSavedData,
-                                EditWorkspaceAvailability, ImportantButton, LoadLocalizationLabelsFile, MENU_BAR_BUTTONS,
+                                EditWorkspaceAvailability, ImportantButton, MENU_BAR_BUTTONS,
                                 OpenAccessPointConfigInBrowser, OpenMaterialEditor, OpenSettingsPage, OpenWorkspaceEditor,
                                 RefreshCurrentPage, SaveLayoutShapeAsDefault, SaveToastPositionAsDefault, SaveLayoutWeightsAsDefault,
                                 SavePacketColumnsAsDefault, SelectBackground, SelectColorTheme, ToggleDebugLabels,
@@ -63,7 +63,7 @@ assert sorted(MENU_BAR_BUTTON_ORDER) == sorted(MENU_BAR_BUTTONS), "every menu ba
 # (preferences.json "is_developer"), the debug tools (see DEVELOPER_SECTIONS)
 RIGHT_ZONE_GROUPS: dict[str, list[tuple[str | None, list[type[ImportantButton]]]]] = {
     "quick_settings_button_group": [
-        ("general", [ToggleFullscreen, LoadLocalizationLabelsFile]),
+        ("general", [ToggleFullscreen]),
         ("appearance", [ToggleLightDarkMode, SelectColorTheme, SelectBackground, SaveToastPositionAsDefault]),
         ("navigation", [OpenAccessPointConfigInBrowser, OpenSettingsPage]),
         ("debug_tools", [DeleteAllUserData, DeleteAllWorkspaceSavedData, OpenWorkspaceEditor, OpenMaterialEditor,

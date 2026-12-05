@@ -1,6 +1,6 @@
 '''
-Pure 2D point-list geometry functions shared by drawing/transformations.py,
-widgets/canvases/core/transforms.py, and widgets/canvases/time_core/transforms.py.
+Pure 2D point-list geometry functions shared by
+widgets/canvases/core/transforms.py and widgets/canvases/time_core/transforms.py.
 No canvas/camera coupling - safe to use from any coordinate system.
 '''
 
@@ -154,7 +154,7 @@ def apply_scale_about(scale: float, offset: tuple[float, float], focus: tuple[fl
     '''
     Computes the new (scale, offset) that result from zooming by factor k about
     a focus point (e.g. the mouse position), keeping that point fixed on screen.
-    Shared by widgets/map.py's Map and widgets/canvases/core/camera.py's Camera.
+    Used by widgets/canvases/core/camera.py's Camera.
     '''
     cx, cy = focus
     tx, ty = offset

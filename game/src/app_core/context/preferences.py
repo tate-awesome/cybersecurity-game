@@ -49,7 +49,6 @@ class PreferencesData(TypedDict, total=False):
     smooth_scrolling: bool
     performance_overlay: bool
     performance_log: bool
-    labels_file: str
     page: str
     workspace_description: str
     fullscreen: bool
@@ -206,7 +205,6 @@ class Preferences:
             "smooth_scrolling": DEFAULT_SMOOTH_SCROLLING,
             "performance_overlay": DEFAULT_PERFORMANCE_OVERLAY,  # also F3 (see KeyBinds)
             "performance_log": DEFAULT_PERFORMANCE_LOG,
-            "labels_file": "",      # autosaved in LocalizationManager
             "page": "",             # manual saved in menu bar/router
             # The workspace whose description was read last - the select page opens on it,
             # or on the first in its list with none (see WorkspaceSelectPage)

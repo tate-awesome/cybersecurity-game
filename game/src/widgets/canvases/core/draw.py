@@ -37,40 +37,6 @@ class Draw:
         o = 3
         self._draw_rect((0, 0, w - o / 2, h - o / 2), outline="black", width=o)
 
-    def test_triangle(self):
-        '''
-        Visualize the transformations
-        '''
-
-        # Gridlines
-        for i in range(-5, 6):
-            h_line = [ (-1, i), (1, i) ]
-            h_line = t.scale(h_line, 5)
-            v_line = t.rotate(h_line, math.pi/2, (0, 0))
-
-            h_line = self.camera.world_to_canvas(h_line)
-            v_line = self.camera.world_to_canvas(v_line)
-            color = "black"
-            if i == 0:
-                color = "red"
-
-            self._draw_line(h_line, color, 2)
-            self._draw_line(v_line, color, 2)
-
-        # Triangle
-        triangle = [ (-1,0), (0,2), (1,0) ]          #   /.\  centered on a 10x10 plane with origin at 0
-        triangle = t.scale(triangle, 2.0, (0,0))
-        angle = (time.time() % 20.0) * math.pi / 10.0
-        triangle = t.rotate(triangle, angle, (0,0))  #   <.
-        triangle = self.camera.world_to_canvas(triangle)
-        self._draw_polygon(triangle, fill="green", outline="blue", width=5)
-
-        # Inscribed circle
-        circle_box = [ (-2,-2), (2,2) ]
-        circle_box = t.scale(circle_box, 2.0, (0,0))
-        circle_box = self.camera.world_to_canvas(circle_box)
-        self._draw_oval(t.flatten(circle_box), outline="blue", width=3)
-
     # ------------------------------------------------------------------
     # QPainter primitives - the direct replacements for pooled_item()
     # ------------------------------------------------------------------

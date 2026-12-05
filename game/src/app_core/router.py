@@ -5,9 +5,6 @@ from .transitions import FadeOut, PageTransition
 
 # Import page builder objects here
 # /demo
-from ..pages.demo.sprites import Sprites
-from ..pages.demo.boat_motion import BoatMotion
-from ..pages.demo.triangle import Triangle
 from ..pages.demo.config_editor import ConfigEditor
 from ..pages.demo.workspace_sorter import WorkspaceSorter
 
@@ -15,7 +12,7 @@ from ..pages.demo.workspace_sorter import WorkspaceSorter
 from ..pages.settings import SettingsPage
 
 # /generic (data-driven pages, dispatched by each page's own config "build_type").
-# start and title/select_demo are build_type "title" pages
+# start is a build_type "title" page
 # and title/select_workspace is "workspace_select", all discovered below - no
 # hand-written entries needed for them.
 from ..pages.generic import WorkspacePage, TitlePage, WorkspaceSelectPage
@@ -35,9 +32,6 @@ from ..widgets.frame_widgets.pause_menu import PauseMenu
 # Add new pages here to make them accessible by the router.
 # All page builder functions should take a Context object as an argument and build the page as the root window's central widget.
 PAGES: dict[str, type] = {
-        "demo/sprites": Sprites,
-        "demo/boat_motion": BoatMotion,
-        "demo/triangle": Triangle,
         "demo/config_editor": ConfigEditor,
         "demo/workspace_sorter": WorkspaceSorter,
         "settings": SettingsPage,

@@ -9,7 +9,6 @@ from .button_group import ButtonGroup
 
 # Help
 from .show_help_message import ShowHelpMessage
-from .load_localization_labels_file import LoadLocalizationLabelsFile
 
 # Navigation
 from .set_current_page_as_favorite import SetCurrentPageAsFavorite, ToggleBookmark

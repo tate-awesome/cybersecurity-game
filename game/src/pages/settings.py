@@ -17,7 +17,7 @@ from ..app_core.context.style import (BACKGROUND_FPS_RANGE, DEFAULT_BACKGROUND_A
 from ..widgets import MenuBar
 from ..widgets.visuals import background_choices
 from ..widgets.frame_widgets.important_buttons import (DeleteAllUserData, DeleteAllWorkspaceSavedData,
-                                                       LoadLocalizationLabelsFile, OpenAccessPointConfigInBrowser,
+                                                       OpenAccessPointConfigInBrowser,
                                                        OpenWorkspaceEditor,
                                                        ToggleLightDarkMode,
                                                        developer_text)
@@ -31,13 +31,13 @@ class SettingsPage(Page):
     one setting per row - its name, its control, and what it does.
 
     It unpacks the important buttons and dropdowns that don't belong to a
-    workspace or panel (Quick Settings, the labels file, the favorite page,
+    workspace or panel (Quick Settings, the favorite page,
     the data and debug tools) into plain rows, and adds the preferences that had no button at all (fullscreen,
     keybinds, developer mode). Tabs run from what anyone would look for
     (General) to what only some should touch (Advanced, then Developer -
     only in developer mode). Everything applies as soon as it's changed and is
     saved like any other preference - there's no Save button. Changes that
-    need the page rebuilt (theme, language, developer mode) rebuild it in
+    need the page rebuilt (theme, developer mode) rebuild it in
     place, on the same tab.
 
     Text comes from labels: tabs "settings_page_tabs_<tab>", sections
@@ -128,16 +128,6 @@ class SettingsPage(Page):
         context.root.fullscreen_changed.connect(fullscreen.setChecked)
         display.row("settings_page_rows_fullscreen", fullscreen, "settings_page_row_notes_fullscreen")
 
-        language = self.section(tab, "language")
-        current = preferences.get("labels_file") if preferences.has("labels_file") else None
-        file_name = QLabel(str(current).replace("\\", "/").rsplit("/", 1)[-1] if current
-                           else self.labels.get("settings_page_default_labels"))
-        file_name.setFont(self.style.get_font())
-        language.row("settings_page_rows_labels_file", file_name, "settings_page_row_notes_labels_file")
-        language.row("settings_page_rows_load_labels", LoadLocalizationLabelsFile(context), "settings_page_row_notes_load_labels")
-        if current:
-            language.row("settings_page_rows_default_labels", self.default_labels_button(), "settings_page_row_notes_default_labels")
-
         navigation = self.section(tab, "navigation")
         pages = context.pages
         workspaces = sorted((key for key, kind in pages.build_types.items() if kind == "workspace"),
@@ -172,9 +162,6 @@ class SettingsPage(Page):
         window.row("settings_page_rows_fade_out",
                    self.checkbox(preferences.is_fade_out(), lambda on: preferences.set("fade_out", on)),
                    "settings_page_row_notes_fade_out")
-
-        reset = self.section(tab, "appearance_reset")
-        reset.row("settings_page_rows_reset_appearance", self.reset_appearance_button(), "settings_page_row_notes_reset_appearance")
 
     def theme_rows(self, theme: "SettingsSection"):
         '''
@@ -240,33 +227,27 @@ class SettingsPage(Page):
                       self.checkbox(style.background_detailed, lambda on: style.set_background(detailed=on)),
                       "settings_tooltips_background_detailed")
 
-        reset = self.section(tab, "performance_reset")
-        reset.row("settings_page_rows_reset_performance", self.reset_performance_button(),
-                  "settings_page_row_notes_reset_performance")
-
     def build_keybinds_tab(self):
         tab = self.new_tab("keybinds")
         keybinds = self.section(tab, "keybinds")
         for action in DEFAULT_KEYBINDS:
             keybinds.row(f"settings_page_rows_keybind_{action}", self.keybind(action), f"settings_page_row_notes_keybind_{action}")
-        keybinds.row("settings_page_rows_reset_keybinds", self.reset_keybinds_button(), "settings_page_row_notes_reset_keybinds")
 
     def build_troubleshooting_tab(self):
         '''
         Safe ways out when something looks or acts wrong: each group of
-        settings back to its defaults (the same resets as on their own tabs),
-        workspace data cleared, and the performance overlay.
+        settings back to its defaults, workspace data cleared, and the performance overlay.
         '''
         context = self.context
         tab = self.new_tab("troubleshooting")
 
         reset = self.section(tab, "reset_settings")
-        reset.row("settings_page_rows_reset_appearance", self.reset_appearance_button(), "settings_page_row_notes_reset_appearance")
-        reset.row("settings_page_rows_reset_performance", self.reset_performance_button(),
+        reset.row("settings_page_rows_reset_appearance", self.button("settings_page_buttons_reset", self.reset_appearance),
+                  "settings_page_row_notes_reset_appearance")
+        reset.row("settings_page_rows_reset_performance", self.button("settings_page_buttons_reset", self.reset_performance),
                   "settings_page_row_notes_reset_performance")
-        reset.row("settings_page_rows_reset_keybinds", self.reset_keybinds_button(), "settings_page_row_notes_reset_keybinds")
-        if context.preferences.has("labels_file") and context.preferences.get("labels_file"):
-            reset.row("settings_page_rows_default_labels", self.default_labels_button(), "settings_page_row_notes_default_labels")
+        reset.row("settings_page_rows_reset_keybinds", self.button("settings_page_buttons_reset", self.reset_keybinds),
+                  "settings_page_row_notes_reset_keybinds")
 
         data = self.section(tab, "saved_data")
         data.row("settings_page_rows_delete_workspace_data", DeleteAllWorkspaceSavedData(context),
@@ -310,19 +291,6 @@ class SettingsPage(Page):
         editor.mark_developer_only()
         tools.row("settings_page_rows_workspace_editor", editor, "settings_page_row_notes_workspace_editor")
 
-    # Buttons shown on more than one tab - each placement needs its own widget
-    def reset_appearance_button(self) -> QPushButton:
-        return self.button("settings_page_buttons_reset", self.reset_appearance)
-
-    def reset_performance_button(self) -> QPushButton:
-        return self.button("settings_page_buttons_reset", self.reset_performance)
-
-    def reset_keybinds_button(self) -> QPushButton:
-        return self.button("settings_page_buttons_reset", self.reset_keybinds)
-
-    def default_labels_button(self) -> QPushButton:
-        return self.button("settings_page_buttons_default_labels", self.use_default_labels)
-
     # Actions
     def reset_appearance(self):
         '''Everything on the Appearance tab back to its default - the background's motion is Graphics' (see reset_performance).'''
@@ -361,11 +329,6 @@ class SettingsPage(Page):
 
     def reset_keybinds(self):
         self.context.keybinds.reset()
-        self.router.refresh()
-
-    def use_default_labels(self):
-        self.context.preferences.set("labels_file", "")
-        self.labels.reset()
         self.router.refresh()
 
     def set_developer(self, on: bool):

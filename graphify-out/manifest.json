@@ -126,21 +126,9 @@
     "semantic_hash": ""
   },
   "game/assets/labels/_default.json": {
-    "mtime": 1796423666.1279943,
-    "seen": 1796423716.1842117,
-    "ast_hash": "0c296a4a15689b2c0160283fe24993aa",
-    "semantic_hash": ""
-  },
-  "game/assets/labels/spanish.json": {
-    "mtime": 1796344839.5392356,
-    "seen": 1796422314.0181057,
-    "ast_hash": "1d356e81e334b8de3b8530d486c820ef",
-    "semantic_hash": ""
-  },
-  "game/assets/labels/test.json": {
-    "mtime": 1793383689.5511644,
-    "seen": 1796422314.0181072,
-    "ast_hash": "bcce1cffa800b5fb9bbf0767b0689b62",
+    "mtime": 1796429799.4303575,
+    "seen": 1796429858.8610754,
+    "ast_hash": "6c0c64507336f853fc861177705b3d4b",
     "semantic_hash": ""
   },
   "game/assets/pages/404.json": {
@@ -149,28 +137,10 @@
     "ast_hash": "663112d7b788a671a8a459c69fcf1237",
     "semantic_hash": ""
   },
-  "game/assets/pages/demo/boat_motion.json": {
-    "mtime": 1791144581.766957,
-    "seen": 1796422314.0181093,
-    "ast_hash": "9b883ab81e88028dd55a89e85582fa45",
-    "semantic_hash": ""
-  },
   "game/assets/pages/demo/config_editor.json": {
     "mtime": 1791144581.766957,
     "seen": 1796422314.018111,
     "ast_hash": "065ac544406bd69b997eb71f8f479000",
-    "semantic_hash": ""
-  },
-  "game/assets/pages/demo/sprites.json": {
-    "mtime": 1791144581.766957,
-    "seen": 1796422314.0181124,
-    "ast_hash": "1a7e8738a0388988bcd3ee318d7bdf35",
-    "semantic_hash": ""
-  },
-  "game/assets/pages/demo/triangle.json": {
-    "mtime": 1791144581.766957,
-    "seen": 1796422314.0181139,
-    "ast_hash": "efe390d82f59523961e1939986eb41ac",
     "semantic_hash": ""
   },
   "game/assets/pages/demo/workspace_sorter.json": {
@@ -183,12 +153,6 @@
     "mtime": 1793761004.401043,
     "seen": 1796422314.0181177,
     "ast_hash": "eddf4dd239b30a44f04cda71c4aad527",
-    "semantic_hash": ""
-  },
-  "game/assets/pages/title/select_demo/config.json": {
-    "mtime": 1796422818.5352542,
-    "seen": 1796422882.4053135,
-    "ast_hash": "c4af9d390e5b2384667db34f340bc1f7",
     "semantic_hash": ""
   },
   "game/assets/pages/title/select_workspace/config.json": {
@@ -366,9 +330,9 @@
     "semantic_hash": ""
   },
   "game/assets/themes/glass.json": {
-    "mtime": 1792676148.7517748,
-    "seen": 1796422314.0181623,
-    "ast_hash": "3e35c9972ad1d308c92cb4c4b1776218",
+    "mtime": 1796424316.8062055,
+    "seen": 1796429858.8696046,
+    "ast_hash": "7221272dbb6fcf80ce6bd245a18a8b6f",
     "semantic_hash": ""
   },
   "game/dist.py": {
@@ -450,9 +414,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/context/localization_manager.py": {
-    "mtime": 1792671575.8663716,
-    "seen": 1796422314.0181885,
-    "ast_hash": "c32ef4cc6ce8cf48716260cd3426c8b6",
+    "mtime": 1796429778.959679,
+    "seen": 1796429858.8741238,
+    "ast_hash": "3e7b98792085088efbcd00e56bb2b6d3",
     "semantic_hash": ""
   },
   "game/src/app_core/context/page_manager.py": {
@@ -480,9 +444,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/context/preferences.py": {
-    "mtime": 1796423647.1043813,
-    "seen": 1796423716.1944506,
-    "ast_hash": "2f3355c9fc715891bfa99e66dfc8fe14",
+    "mtime": 1796429778.959679,
+    "seen": 1796429858.8748188,
+    "ast_hash": "96cd5e47bb9ecc24a88162be1453dcdf",
     "semantic_hash": ""
   },
   "game/src/app_core/context/shift_wheel.py": {
@@ -492,9 +456,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/context/style.py": {
-    "mtime": 1796423655.7103252,
-    "seen": 1796423716.1947687,
-    "ast_hash": "60f729a1a458073958d32d6a92599c0e",
+    "mtime": 1796424329.432562,
+    "seen": 1796429858.8751788,
+    "ast_hash": "e81953101065af0cc693d4283f48dba8",
     "semantic_hash": ""
   },
   "game/src/app_core/context/themes.py": {
@@ -504,9 +468,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/router.py": {
-    "mtime": 1796423601.0483153,
-    "seen": 1796423716.1947725,
-    "ast_hash": "d284b6edc332e154ac795896082302d3",
+    "mtime": 1796429748.3416798,
+    "seen": 1796429858.875352,
+    "ast_hash": "61db5ad212f6b751bf2711b1a65d3e83",
     "semantic_hash": ""
   },
   "game/src/app_core/transitions.py": {
@@ -521,28 +485,10 @@
     "ast_hash": "34ebfae8ac8c3a8a47b7cf5bb23c86b2",
     "semantic_hash": ""
   },
-  "game/src/drawing/sprites.py": {
-    "mtime": 1770415868.2083223,
-    "seen": 1796422314.018204,
-    "ast_hash": "733635397fc2994d7b4ca3924aee87b6",
-    "semantic_hash": ""
-  },
-  "game/src/drawing/transformations.py": {
-    "mtime": 1791876696.1570976,
-    "seen": 1796422314.0182052,
-    "ast_hash": "d7692a9da05403d1a572ddf327c9af8d",
-    "semantic_hash": ""
-  },
-  "game/src/drawing/viewport.py": {
-    "mtime": 1792646855.4082215,
-    "seen": 1796422314.0182064,
-    "ast_hash": "27bf78de218caea80cf834099695f689",
-    "semantic_hash": ""
-  },
   "game/src/geometry.py": {
-    "mtime": 1790610350.0764682,
-    "seen": 1796422314.0182078,
-    "ast_hash": "088333078fcf4c037afa54fdbeb5589d",
+    "mtime": 1796429748.3441906,
+    "seen": 1796429858.875762,
+    "ast_hash": "e51eb168fb3b3217b5894b4cbc3d5001",
     "semantic_hash": ""
   },
   "game/src/network/buffer/__init__.py": {
@@ -803,12 +749,6 @@
     "ast_hash": "f251d41fadca3b862dea93c9bda238ec",
     "semantic_hash": ""
   },
-  "game/src/pages/demo/boat_motion.py": {
-    "mtime": 1792646855.428256,
-    "seen": 1796422314.0182667,
-    "ast_hash": "be18644893552fd81b10104de4747ee3",
-    "semantic_hash": ""
-  },
   "game/src/pages/demo/config_editor.py": {
     "mtime": 1793220868.1410692,
     "seen": 1796422314.0182676,
@@ -819,18 +759,6 @@
     "mtime": 1792671575.8762178,
     "seen": 1796422314.0182686,
     "ast_hash": "74ed6e530538d7b6d46989780512d27a",
-    "semantic_hash": ""
-  },
-  "game/src/pages/demo/sprites.py": {
-    "mtime": 1792646855.428256,
-    "seen": 1796422314.0182698,
-    "ast_hash": "49bdf65f38763a2989b8e89dfc307b2a",
-    "semantic_hash": ""
-  },
-  "game/src/pages/demo/triangle.py": {
-    "mtime": 1792646855.428256,
-    "seen": 1796422314.018271,
-    "ast_hash": "f17cd21c5739eecd37e95c7decf0b5b0",
     "semantic_hash": ""
   },
   "game/src/pages/demo/workspace_sorter.py": {
@@ -882,15 +810,15 @@
     "semantic_hash": ""
   },
   "game/src/pages/settings.py": {
-    "mtime": 1796423655.7112782,
-    "seen": 1796423716.2034795,
-    "ast_hash": "8a3f444708c2b459edf9889977c3df5f",
+    "mtime": 1796429804.563797,
+    "seen": 1796429858.890514,
+    "ast_hash": "ffd68d49645bcf62120f87a812926419",
     "semantic_hash": ""
   },
   "game/src/widgets/__init__.py": {
-    "mtime": 1793383709.8680174,
-    "seen": 1796422314.0182838,
-    "ast_hash": "50474922ff68270de4707145d3cdac16",
+    "mtime": 1796429748.3416798,
+    "seen": 1796429858.89052,
+    "ast_hash": "5aeefdd50be34f92547130404fdd782a",
     "semantic_hash": ""
   },
   "game/src/widgets/canvases/core/camera.py": {
@@ -906,9 +834,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/canvases/core/draw.py": {
-    "mtime": 1793220868.1450732,
-    "seen": 1796422314.0182872,
-    "ast_hash": "faeca71ac39b395e67bdac922c2d8ecd",
+    "mtime": 1796429761.1470056,
+    "seen": 1796429858.8911588,
+    "ast_hash": "24a1d1ffda1591145d92d5ac8ddf98e5",
     "semantic_hash": ""
   },
   "game/src/widgets/canvases/core/transforms.py": {
@@ -969,12 +897,6 @@
     "mtime": 1792678436.5828512,
     "seen": 1796422314.018299,
     "ast_hash": "524423368d43b5e0a691c037de2757ec",
-    "semantic_hash": ""
-  },
-  "game/src/widgets/canvases/test_triangle.py": {
-    "mtime": 1790610350.1077218,
-    "seen": 1796422314.0183,
-    "ast_hash": "307678d4b4962051be6685774dc47f0c",
     "semantic_hash": ""
   },
   "game/src/widgets/canvases/time_core/camera.py": {
@@ -1038,9 +960,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/__init__.py": {
-    "mtime": 1796423647.1043813,
-    "seen": 1796423716.207458,
-    "ast_hash": "eee2c09658d4dbbfa5fb4f12e26aa8cb",
+    "mtime": 1796429748.3451903,
+    "seen": 1796429858.8967695,
+    "ast_hash": "cab685152d0e1aa07a75ae146fcda25d",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/_base_button.py": {
@@ -1191,12 +1113,6 @@
     "mtime": 1792646855.4582965,
     "seen": 1796422314.0183473,
     "ast_hash": "97461d24a4ae6497d252c7c854021598",
-    "semantic_hash": ""
-  },
-  "game/src/widgets/frame_widgets/important_buttons/load_localization_labels_file.py": {
-    "mtime": 1792646855.4582965,
-    "seen": 1796422314.0183485,
-    "ast_hash": "b8d80ff037751ac230e8a99ff68228e8",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/load_mcap_into_packet_buffer.py": {
@@ -1434,9 +1350,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/menu_bar.py": {
-    "mtime": 1793761004.4050453,
-    "seen": 1796422314.0183973,
-    "ast_hash": "3215bd34509658156e4ed58394f8169c",
+    "mtime": 1796429758.17914,
+    "seen": 1796429858.911742,
+    "ast_hash": "d4bed822c680b1395256b026e634f496",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/overlay.py": {
@@ -1485,12 +1401,6 @@
     "mtime": 1793761004.4060447,
     "seen": 1796422314.01841,
     "ast_hash": "c01c9690be233493a3692193c823d9c8",
-    "semantic_hash": ""
-  },
-  "game/src/widgets/map.py": {
-    "mtime": 1792646855.4782336,
-    "seen": 1796422314.0184112,
-    "ast_hash": "f72dcdf35aedb52721133f7a9b783dfe",
     "semantic_hash": ""
   },
   "game/src/widgets/panels/base_form.py": {
