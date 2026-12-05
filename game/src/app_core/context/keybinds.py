@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 DEFAULT_KEYBINDS = {
     "pause_menu": "Esc",
     "help": "F1",
+    "screenshot": "F2",
     "performance_overlay": "F3",
     "refresh": "F5",
     "fullscreen": "F11",
@@ -59,6 +60,7 @@ class KeyBinds:
             "zoom_out": self.zoom_out,
             "zoom_reset": self.zoom_reset,
             "fullscreen": self.toggle_fullscreen,
+            "screenshot": self.save_screenshot,
             "performance_overlay": context.performance.toggle_overlay,
             "developer_mode": self.toggle_developer_mode,
         }
@@ -145,6 +147,12 @@ class KeyBinds:
         find_bar = getattr(self.root.centralWidget(), "find_bar", None)
         if find_bar is not None:
             find_bar.open_bar()
+
+    # Screenshot
+    def save_screenshot(self):
+        '''A picture of the window, saved to user_data/screenshots (see screenshot.py).'''
+        from ...widgets.frame_widgets.screenshot import save_screenshot
+        save_screenshot(self.context)
 
     # Fullscreen
     def set_fullscreen(self, enabled: bool, save: bool = False):

@@ -64,8 +64,10 @@ class Paths:
         self.user_pages: Path = self.user_data / "page_data"
         # Files the app makes for itself and can make again (e.g. Style.texture_image)
         self.user_cache: Path = self.user_data / "cache"
+        # Saved by the Screenshot keybind (see screenshot.py)
+        self.user_screenshots: Path = self.user_data / "screenshots"
         self._user_dirs: tuple[Path, ...] = (self.user_data, self.user_mcaptures, self.user_pcaptures, self.user_pages,
-                                             self.user_cache)
+                                             self.user_cache, self.user_screenshots)
         self.create_user_dirs()
 
     #     self.page_folder_names: list[str] = [f.name for f in self.pages.iterdir() if f.is_dir()]

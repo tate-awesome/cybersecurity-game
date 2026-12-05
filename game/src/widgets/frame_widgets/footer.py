@@ -551,28 +551,33 @@ class Footer(QFrame):
         connected = modal.card(self.label("wifi_current"), dot="good" if self.ssid else "muted")
         connected.addWidget(modal.entry(self.ssid or self.label("wifi_none")))
 
-        if home is None:
-            reason = self.label("tooltips_wifi_home_unset")
-        elif Wifi._equal_ci(self.ssid, home):
-            reason = self.label("tooltips_wifi_already_home")
-        elif self.busy_wifi():
-            reason = self.label("tooltips_wifi_busy")
-        else:
-            reason = None
-        connect = modal.action(self.label("wifi_connect_home"), lambda: self.connect_home(modal), reason is None, reason)
+        reason = self.home_unavailable_reason()
+        connect = modal.action(self.label("wifi_connect_home"), lambda: (modal.accept(), self.connect_home()),
+                               reason is None, reason)
         modal.card(self.label("wifi_home_network"), action=connect).addWidget(modal.entry(home or unset))
         modal.card(self.label("wifi_device_name")).addWidget(modal.entry(device or unset))
 
-    def connect_home(self, modal: FooterModal):
+    def home_unavailable_reason(self) -> str | None:
+        '''Why Connect to Home Network can't be done right now - None if it can.'''
+        home, _ = self.wifi_roles()
+        if home is None:
+            return self.label("tooltips_wifi_home_unset")
+        if Wifi._equal_ci(self.ssid, home):
+            return self.label("tooltips_wifi_already_home")
+        if self.busy_wifi():
+            return self.label("tooltips_wifi_busy")
+        return None
+
+    def connect_home(self):
         '''
         Switches to the home network: through the page's Wi-Fi form, if it
         has one on the device (so the form shows it), or else the footer's
-        own Wifi, on a thread of its own - switching can take a while.
+        own Wifi, on a thread of its own - switching can take a while. Also
+        Quick Settings' (see ConnectToHomeNetwork).
         '''
-        modal.accept()
-        home, _ = self.wifi_roles()
-        if home is None or self.busy_wifi():
+        if self.home_unavailable_reason() is not None:
             return
+        home, _ = self.wifi_roles()
         page_wifi = self.page_wifi()
         if page_wifi is not None and page_wifi.is_running():
             page_wifi.stop()

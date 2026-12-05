@@ -79,6 +79,9 @@ from .toggle_debug_labels import ToggleDebugLabels
 from .toggle_strip_chart_auto_fit import ToggleStripChartAutoFit
 from .toggle_network_graph_ring_view import ToggleNetworkGraphRingView
 from .abort_all_network_actions import AbortAllNetworkActions
+from .zoom_buttons import ResetZoom, ZoomIn, ZoomOut
+from .connect_to_home_network import ConnectToHomeNetwork
+from .copy_screenshot import CopyScreenshot
 from .pause_packet_console import PausePacketConsole
 from .filter_packet_console.filter_packet_console import FilterPacketConsole
 

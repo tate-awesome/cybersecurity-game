@@ -3,9 +3,10 @@ from ...app_core.context.style import Style
 from PySide6.QtCore import QEvent, QObject, QSize, Qt, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QWidget
-from .important_buttons import (ButtonGroup, ImportantButton, MENU_BAR_BUTTONS, OpenAccessPointConfigInBrowser,
-                                OpenSettingsPage, RefreshCurrentPage, SaveToastPositionAsDefault, SelectBackground,
-                                SelectColorTheme, ToggleFullscreen, ToggleLightDarkMode)
+from .important_buttons import (AbortAllNetworkActions, ButtonGroup, ConnectToHomeNetwork, CopyScreenshot, ImportantButton,
+                                MENU_BAR_BUTTONS, OpenAccessPointConfigInBrowser, OpenSettingsPage, RefreshCurrentPage,
+                                ReportAnIssue, ResetZoom, SelectBackground, SelectColorTheme, ToggleFullscreen,
+                                ToggleLightDarkMode, ZoomIn, ZoomOut)
 from .important_buttons.button_group import offered_sections
 from .overlay import Overlay
 from .toasts import StatusBell
@@ -55,14 +56,16 @@ MENU_BAR_BUTTON_ORDER: list[str] = [name for sections in MENU_BAR_GROUPS.values(
 assert sorted(MENU_BAR_BUTTON_ORDER) == sorted(MENU_BAR_BUTTONS), "every menu bar button needs exactly one place in MENU_BAR_GROUPS"
 
 # The right zone's dropdowns, the same on every page, each shown as just its
-# icon. Quick Settings has what's changed most often - everything else is
-# on the settings page it links to. The debug tools are the footer's, in
-# developer mode (see important_buttons.DEBUG_TOOLS)
+# icon. Quick Settings has what anyone might want right away, without
+# looking for it - everything else is on the settings page it links to. A
+# tuple in a section is one row of buttons side by side (the zoom). The
+# debug tools are the footer's, in developer mode (see important_buttons.DEBUG_TOOLS)
 RIGHT_ZONE_GROUPS: dict[str, list[tuple[str | None, list[type[ImportantButton]]]]] = {
     "quick_settings_button_group": [
-        ("general", [ToggleFullscreen]),
-        ("appearance", [ToggleLightDarkMode, SelectColorTheme, SelectBackground, SaveToastPositionAsDefault]),
-        ("navigation", [OpenAccessPointConfigInBrowser, OpenSettingsPage]),
+        ("display", [ToggleFullscreen, (ZoomOut, ResetZoom, ZoomIn), ToggleLightDarkMode, SelectColorTheme,
+                     SelectBackground]),
+        ("network", [ConnectToHomeNetwork, AbortAllNetworkActions, OpenAccessPointConfigInBrowser]),
+        ("app", [OpenSettingsPage, CopyScreenshot, ReportAnIssue]),
     ],
 }
 RIGHT_ZONE_ICONS: dict[str, str] = {
