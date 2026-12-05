@@ -1,5 +1,5 @@
 from PySide6.QtCore import QEvent, QPoint, QRect, Qt
-from PySide6.QtGui import QKeySequence, QShortcut, QTextCursor
+from PySide6.QtGui import QTextCursor
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit,
                                QPushButton, QScrollArea, QStackedWidget, QTabWidget, QTextBrowser, QTreeWidget, QWidget)
 import shiboken6
@@ -36,12 +36,14 @@ class FindField(QLineEdit):
 
 class FindBar(QFrame):
     '''
-    Ctrl+F search across every tab of a QTabWidget, like a browser's find
+    Search across every tab of a QTabWidget, like a browser's find
     bar: type to jump to the first match, Enter / Shift+Enter (or Next /
     Previous) to step through them, Escape to close. Matches text in labels,
     checkboxes, text boxes (every occurrence), dropdowns and tree items that
     are showing - not buttons. Going to a match switches to its tab, scrolls
     it into view and outlines it (selecting the text, inside a text box).
+    Opened by the Find keybind (Ctrl+F by default, see KeyBinds), on a page
+    that keeps it as its find_bar.
     '''
 
     def __init__(self, page: QWidget, context: Context, tabs: QTabWidget):
@@ -74,10 +76,6 @@ class FindBar(QFrame):
             button.clicked.connect(lambda checked=False, handler=handler: handler())
             layout.addWidget(button)
         self.hide()
-
-        shortcut = QShortcut(QKeySequence(QKeySequence.StandardKey.Find), page)
-        shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        shortcut.activated.connect(self.open_bar)
 
     # Showing and hiding
     def open_bar(self):

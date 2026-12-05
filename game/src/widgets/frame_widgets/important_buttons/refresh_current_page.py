@@ -18,14 +18,20 @@ class RefreshCurrentPage(ImportantButton):
                          "Your inputs and everything running are kept.")
 
     def on_click(self):
-        if ResetSavedWorkspaceLayout.is_available(self.context):
-            confirm_dialog(self.window(), self.context, self.WORKSPACE_MESSAGE, "Yes, refresh", "No, cancel",
-                           self.reset_layout)
-        else:
-            confirm_dialog(self.window(), self.context, self.MESSAGE, "Yes, refresh", "No, cancel", self.context.router.refresh)
+        self.ask(self.context, self.window())
 
-    def reset_layout(self):
-        key = self.context.router.current_page
-        self.context.save_page()
-        self.context.pages.delete_saved_page_part(key, ResetSavedWorkspaceLayout.PART)
-        self.context.router.refresh(save=False)
+    @classmethod
+    def ask(cls, context, parent):
+        '''The confirm dialog over parent, then the refresh. (The Refresh keybind skips both, see KeyBinds.)'''
+        if ResetSavedWorkspaceLayout.is_available(context):
+            confirm_dialog(parent, context, cls.WORKSPACE_MESSAGE, "Yes, refresh", "No, cancel",
+                           lambda: cls.reset_layout(context))
+        else:
+            confirm_dialog(parent, context, cls.MESSAGE, "Yes, refresh", "No, cancel", context.router.refresh)
+
+    @staticmethod
+    def reset_layout(context):
+        key = context.router.current_page
+        context.save_page()
+        context.pages.delete_saved_page_part(key, ResetSavedWorkspaceLayout.PART)
+        context.router.refresh(save=False)

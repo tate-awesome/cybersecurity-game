@@ -10,8 +10,14 @@ class ShowHelpMessage(ImportantButton):
     OPENS = "modal"
 
     def on_click(self):
-        message(self.window(), self.context, self.help_message())
+        self.show_help(self.context, self.window())
 
-    def help_message(self) -> str:
+    @classmethod
+    def show_help(cls, context, parent):
+        '''The help modal over parent - also the Help keybind's (F1 by default, see KeyBinds).'''
+        message(parent, context, cls.help_message(context))
+
+    @staticmethod
+    def help_message(context) -> str:
         # TODO get help from progress and current page
         return "You need to do something"

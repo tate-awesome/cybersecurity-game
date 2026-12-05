@@ -20,6 +20,6 @@ class SelectColorTheme(SettingsOverlayButton):
             style.mark_choice(button, family == style.theme_family())
 
     def apply(self, overlay: Overlay, family: str):
-        # Close first - the theme change rebuilds the page, overlay and all
+        # Close first - the theme change rebuilds the page (see Style.set_theme), overlay and all
         overlay.close_chain()
         self.context.style.set_family(family)

@@ -298,8 +298,7 @@ class SettingsPage(Page):
         preferences.set("fade_in", DEFAULT_FADE_IN)
         preferences.set("fade_out", DEFAULT_FADE_OUT)
         self.style.set_background(visual=DEFAULT_BACKGROUND_VISUAL)
-        self.style.reset_theme()
-        self.router.refresh()
+        self.style.reset_theme()  # rebuilds the page
 
     def set_background_visual(self, key: str):
         self.style.set_background(visual=key)

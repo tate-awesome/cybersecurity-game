@@ -269,6 +269,13 @@ class Style:
         self._restyle_timer.setSingleShot(True)
         self._restyle_timer.setInterval(30)
         self._restyle_timer.timeout.connect(lambda: self.restyle(notify=False))
+        # A theme change rebuilds the page once it's restyled (see set_theme) -
+        # on a timer, as the control that changed it is still in its signal,
+        # and so several changes at once rebuild it only once
+        self._rebuild_timer = QTimer()
+        self._rebuild_timer.setSingleShot(True)
+        self._rebuild_timer.setInterval(0)
+        self._rebuild_timer.timeout.connect(lambda: self.context.router.refresh())
         # The user's themes with edits not yet saved to their files (see save_theme)
         self.unsaved: set[str] = set()
 
@@ -470,7 +477,7 @@ class Style:
     def apply_theme(self, theme_name: str):
         '''
         Applies a theme ("<mode>_<family>") to every widget, in place (see
-        restyle) - nothing needs rebuilding. A theme with only one mode (see
+        restyle). A theme with only one mode (see
         theme_modes) is always in that one, whichever mode was asked for.
         '''
         mode, _, family = theme_name.partition("_")
@@ -1549,14 +1556,19 @@ class Style:
     def reset_theme(self):
         '''
         Back to the first default theme, in the system's light or dark mode -
-        saved, and restyled in place.
+        saved, and the page rebuilt (see set_theme).
         '''
         self.set_theme(self.default_theme())
 
     def set_theme(self, theme_name: str):
-        '''Applies a theme ("<mode>_<family>", e.g. "dark_teal") in place, and saves it.'''
+        '''
+        Applies a theme ("<mode>_<family>", e.g. "dark_teal"), saves it, and
+        rebuilds the page - restyled in place, some widgets keep sizes worked
+        out for the old theme (fonts, padding, corners).
+        '''
         self.apply_theme(theme_name)
         self.context.preferences.set("theme", self.current_theme)
+        self._rebuild_timer.start()
 
     def toggle_mode(self):
         '''

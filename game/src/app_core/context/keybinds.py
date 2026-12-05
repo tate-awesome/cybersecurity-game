@@ -5,13 +5,19 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .. import Context
 
-# Rebindable actions -> their default key sequence ("" = unbound). Set on the
-# settings page's Keybinds tab, saved in preferences.json as "keybinds".
+# Every keyboard shortcut the app has -> its default key sequence ("" =
+# unbound), in the order the settings page's Keybinds tab lists them. All
+# rebindable there, saved in preferences.json as "keybinds".
 DEFAULT_KEYBINDS = {
+    "help": "F1",
+    "refresh": "F5",
+    "pause_menu": "Esc",
+    "find": "Ctrl+F",
     "zoom_in": "Ctrl++",
     "zoom_out": "Ctrl+-",
     "zoom_reset": "",
     "fullscreen": "F11",
+    "performance_overlay": "F3",
     "developer_mode": "F12",
 }
 
@@ -22,10 +28,8 @@ ALIASES = {"Ctrl++": ["Ctrl+="]}
 
 class KeyBinds:
     '''
-    Adds global keybinds and event handlers to the app.
-    Includes the rebindable zoom controls and fullscreen and developer mode
-    toggles (see DEFAULT_KEYBINDS), and the performance overlay (F3).
-    Also runs Router.quit() when the window is closed.
+    Adds the app's keyboard shortcuts - every one rebindable (see
+    DEFAULT_KEYBINDS) - and runs Router.quit() when the window is closed.
 
     Kept on the context (context.keybinds) - PySide drops a connection to a
     bound method once its object is garbage collected, so an unreferenced
@@ -41,21 +45,22 @@ class KeyBinds:
         self.refresh = context.router.refresh
         self.quit = context.router.quit
 
+        # context.router's pause menu, since deleting user data replaces the
+        # context's other parts but not the router
         self.handlers = {
+            "help": self.show_help,
+            "refresh": self.refresh,
+            "pause_menu": lambda: context.router.pause_menu.toggle(),
+            "find": self.open_find_bar,
             "zoom_in": self.zoom_in,
             "zoom_out": self.zoom_out,
             "zoom_reset": self.zoom_reset,
             "fullscreen": self.toggle_fullscreen,
+            "performance_overlay": context.performance.toggle_overlay,
             "developer_mode": self.toggle_developer_mode,
         }
         self.shortcuts: dict[str, list[QShortcut]] = {action: [] for action in DEFAULT_KEYBINDS}
         self.load()
-
-        # Performance overlay (see Performance)
-        self._shortcut("F3", context.performance.toggle_overlay)
-        # The pause menu (see PauseMenu) - context.router's, since deleting
-        # user data replaces the context's other parts but not the router
-        self._shortcut("Esc", lambda: context.router.pause_menu.toggle())
 
         # On close event - MainWindow (see app.py) calls root.on_close
         # instead of exposing a Qt virtual method to override here.
@@ -102,10 +107,15 @@ class KeyBinds:
     def load(self):
         '''Binds every action to its saved keys - its default where none are saved.'''
         saved = self.context.preferences.get("keybinds")
-        saved = saved if isinstance(saved, dict) else {}
+        saved = {action: sequence for action, sequence in saved.items()
+                 if action in DEFAULT_KEYBINDS and isinstance(sequence, str)} if isinstance(saved, dict) else {}
+        taken = {QKeySequence(sequence).toString() for sequence in saved.values()}
         for action, default in DEFAULT_KEYBINDS.items():
-            sequence = saved.get(action, default)
-            self.bind(action, sequence if isinstance(sequence, str) else default)
+            if action in saved:
+                self.bind(action, saved[action])
+            else:
+                # An action added since the keys were saved - unbound if they already gave its default to another
+                self.bind(action, "" if QKeySequence(default).toString() in taken else default)
 
     def reset(self):
         for action, default in DEFAULT_KEYBINDS.items():
@@ -116,10 +126,22 @@ class KeyBinds:
         self.context.preferences.set("keybinds", {action: self.sequence(action) for action in DEFAULT_KEYBINDS})
 
     def describe(self) -> list[tuple[str, str]]:
-        '''(keys as shown to the player, action) for every bound action, then F3.'''
-        bound = [(QKeySequence(self.sequence(action)).toString(QKeySequence.SequenceFormat.NativeText), action)
-                 for action in DEFAULT_KEYBINDS if self.sequence(action)]
-        return [*bound, ("F3", "performance")]
+        '''(keys as shown to the player, action) for every bound action.'''
+        return [(QKeySequence(self.sequence(action)).toString(QKeySequence.SequenceFormat.NativeText), action)
+                for action in DEFAULT_KEYBINDS if self.sequence(action)]
+
+    # Help and find - the same as their buttons. Refresh (above) is the
+    # router's, straight away - the Refresh button asks first, and resets a
+    # workspace's layout too (see RefreshCurrentPage)
+    def show_help(self):
+        from ...widgets.frame_widgets.important_buttons import ShowHelpMessage
+        ShowHelpMessage.show_help(self.context, self.root)
+
+    def open_find_bar(self):
+        '''Opens the current page's find bar, on a page that has one (see FindBar).'''
+        find_bar = getattr(self.root.centralWidget(), "find_bar", None)
+        if find_bar is not None:
+            find_bar.open_bar()
 
     # Fullscreen
     def set_fullscreen(self, enabled: bool, save: bool = False):
