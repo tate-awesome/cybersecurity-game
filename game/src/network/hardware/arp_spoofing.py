@@ -89,6 +89,9 @@ class ArpSpoofer(Process):
         self.timer.start()
 
 
+    def shown_targets(self) -> list[str]:
+        return [ip for ip in (self.target_ip, self.host_ip) if ip]
+
     def start(self, target_ip, host_ip):
 
         if self.running:

@@ -29,6 +29,9 @@ class Denier(Process):
 		'''
 
 
+	def shown_targets(self) -> list[str]:
+		return list(self.targets)
+
 	def is_running(self, target: str|None=None):
 		'''
 		Return if any dos is running, or if the targeted ip is running

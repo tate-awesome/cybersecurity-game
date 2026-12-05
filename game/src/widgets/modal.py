@@ -11,7 +11,9 @@ class Scrim(QWidget):
     '''
     A dim veil over a whole window while a ModalWindow is open over it - so
     the modal stands out on any theme, however much its panel looks like
-    the ones behind it. Follows the window's size. strength fades it in
+    the ones behind it. Follows the window's size, and stays on top of it
+    - a page rebuilt behind the modal (a zoom from inside it, say) comes in
+    over everything, and would otherwise cover it. strength fades it in
     (0 to 1), along with its modal (see ModalWindow.reveal).
     '''
     COLOR = QColor(0, 0, 0, 110)
@@ -28,6 +30,8 @@ class Scrim(QWidget):
     def eventFilter(self, watched, event):
         if event.type() == QEvent.Type.Resize:
             self.setGeometry(watched.rect())
+        elif event.type() == QEvent.Type.ChildAdded and event.child() is not self:
+            QTimer.singleShot(0, self, self.raise_)  # once the new child's placed
         return False
 
     def set_strength(self, strength: float):
@@ -197,6 +201,11 @@ class ModalWindow(PopupWindow):
         self.setWindowOpacity(value)
         if self._scrim is not None:
             self._scrim.set_strength(value)
+
+    def keep_dimming(self):
+        '''Puts its dimming back on top of the window - after something there raised itself over it (the footer, on a rebuild).'''
+        if self._scrim is not None:
+            self._scrim.raise_()
 
     def hideEvent(self, event):
         if self._reveal is not None:

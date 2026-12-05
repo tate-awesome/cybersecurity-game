@@ -47,6 +47,10 @@ class APPoller(Process):
     def is_running(self) -> bool:
         return self.running
 
+    def shown_targets(self) -> list[str]:
+        address = self.url.removeprefix("http://").removeprefix("https://").rstrip("/")
+        return [address] if address else []
+
     def is_starting(self) -> bool:
         '''Polling, but no response from the AP yet - waiting to connect.'''
         return self.running and not self.connected

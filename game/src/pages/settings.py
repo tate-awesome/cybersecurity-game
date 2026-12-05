@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxL
                                QPushButton, QScrollArea, QSlider, QTabWidget, QVBoxLayout, QWidget)
 
 from ..app_core import Context
-from ..app_core.context.keybinds import DEFAULT_KEYBINDS
+from ..app_core.context.keybinds import DEFAULT_KEYBINDS, DEVELOPER_KEYBINDS
 from ..app_core.context.performance import QUALITY_PRESETS, UI_FPS_RANGE
 from ..app_core.context.preferences import DEFAULT_FADE_IN, DEFAULT_FADE_OUT
 from ..app_core.context.style import (BACKGROUND_FPS_RANGE, DEFAULT_BACKGROUND_ANIMATE, DEFAULT_BACKGROUND_DETAILED,
@@ -100,6 +100,18 @@ class SettingsPage(Page):
             for i, value in enumerate(scrolled[:self.tabs.count()]):
                 self.tabs.widget(i).verticalScrollBar().setValue(value)
         QTimer.singleShot(0, self.tabs, scroll_back)
+
+    # Every tab's name, in order (see build_tabs) - for open_tab
+    TABS = ("general", "appearance", "graphics", "keybinds", "troubleshooting", "advanced", "developer")
+
+    @classmethod
+    def open_tab(cls, context: Context, name: str):
+        '''Shows the settings page on one of its tabs (see TABS) - rebuilt on it if it's open already.'''
+        cls.selected_tab = cls.TABS.index(name)
+        if context.router.current_page == "settings":
+            context.router.refresh()
+        else:
+            context.router.show("settings")
 
     def build_tabs(self):
         # Most-wanted first - General is where the page opens (selected_tab's default)
@@ -230,7 +242,10 @@ class SettingsPage(Page):
     def build_keybinds_tab(self):
         tab = self.new_tab("keybinds")
         keybinds = self.section(tab, "keybinds")
+        developer = self.context.preferences.is_developer()
         for action in DEFAULT_KEYBINDS:
+            if action in DEVELOPER_KEYBINDS and not developer:
+                continue
             keybinds.row(f"settings_page_rows_keybind_{action}", self.keybind(action), f"settings_page_row_notes_keybind_{action}")
 
     def build_troubleshooting_tab(self):

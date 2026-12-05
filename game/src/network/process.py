@@ -40,3 +40,15 @@ class Process:
 
     def stop(self):
         pass
+
+    def can_stop(self) -> bool:
+        '''Whether stop() does anything - a one-shot action with nothing to interrupt doesn't override it.'''
+        return type(self).stop is not Process.stop
+
+    def shown_targets(self) -> list[str]:
+        '''
+        What it's running on, for a list of what's running (see the footer)
+        - e.g. ["192.168.4.2", "192.168.4.1"] - or none, with nothing to
+        name. Subclasses with targets override.
+        '''
+        return []

@@ -9,17 +9,20 @@ if TYPE_CHECKING:
 # unbound), in the order the settings page's Keybinds tab lists them. All
 # rebindable there, saved in preferences.json as "keybinds".
 DEFAULT_KEYBINDS = {
-    "help": "F1",
-    "refresh": "F5",
     "pause_menu": "Esc",
-    "find": "Ctrl+F",
+    "help": "F1",
+    "performance_overlay": "F3",
+    "refresh": "F5",
+    "fullscreen": "F11",
     "zoom_in": "Ctrl++",
     "zoom_out": "Ctrl+-",
     "zoom_reset": "",
-    "fullscreen": "F11",
-    "performance_overlay": "F3",
+    "find": "Ctrl+F",
     "developer_mode": "F12",
 }
+# Keybinds only developers are shown (on the Keybinds tab, and in the
+# footer's list) - for tools a student never needs. They still work for anyone
+DEVELOPER_KEYBINDS = ("find", "developer_mode")
 
 # Extra sequences bound alongside one - Ctrl + is Shift = on most keyboards,
 # so Ctrl = (no Shift) works too

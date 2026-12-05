@@ -285,6 +285,21 @@ class Router:
             return  # nowhere to go forward to
         self.show(self.forward_stack.pop(), forward=True)
 
+    def go_forward_to(self, key: str):
+        '''
+        Navigates forward to the nearest time key is in the forward history,
+        as if Forward were pressed until it showed - the pages passed over
+        join the page history, so Back returns through them.
+        '''
+        stack = self.forward_stack
+        if key not in stack:
+            return
+        index = len(stack) - 1 - stack[::-1].index(key)
+        passed = stack[index + 1:]
+        del stack[index:]
+        self.show(key, forward=True)
+        self.navigation_stack[-1:-1] = reversed(passed)
+
     def page_moved(self, key: str, new_key: str | None):
         '''A page's key changed (or, with None, it was deleted) - its history entries follow it, or go.'''
         for stack in (self.navigation_stack, self.forward_stack):
