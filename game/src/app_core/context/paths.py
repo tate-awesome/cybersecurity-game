@@ -54,6 +54,8 @@ class Paths:
         self.icons: Path = self.assets / "icons"
         # What to do about each error a status toast shows (see network/buffer/notice.py)
         self.fixes: Path = self.assets / "fixes"
+        # The in-app guide's chapters and sections (see widgets/guide.py)
+        self.guide: Path = self.assets / "guide"
 
         # Dynamically generated, read & write. _user_dirs is the single
         # source of truth for the user_data tree so DeleteAllUserData's

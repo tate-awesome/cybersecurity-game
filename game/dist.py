@@ -7,7 +7,8 @@ BUILDS A PORTABLE RELEASE INTO game/dist
     python dist.py
 
 Produces dist/CyberGame_<platform> (see build_name) with assets/
-copied next to it. user_data/ is left out - the game creates it on
+copied next to it, and a README.md of the guide's Setup chapter (see
+write_readme). user_data/ is left out - the game creates it on
 first run. PyInstaller can't cross-compile, so run this on each OS
 you want a build for, from the venv that has PyInstaller installed.
 '''
@@ -66,6 +67,27 @@ def write_build_info(path: Path):
     path.write_text(json.dumps(info, indent=4) + "\n", encoding="utf-8")
 
 
+def write_readme(path: Path):
+    '''
+    A README.md next to the executable - the first thing someone opens
+    after unzipping - holding the guide's first chapter (Setup, see
+    assets/guide/guide.json), its sections in order under one title.
+    Each section's own title goes down a level to sit under that title.
+    '''
+    guide = GAME_DIR / "assets" / "guide"
+    chapter = json.loads((guide / "guide.json").read_text(encoding="utf-8"))["chapters"][0]
+    parts = [f"# Cyber-ICS Training Platform: {chapter['title']}",
+             "The full guide is inside the app: press F1, or click the info symbol in the top-right corner."]
+    for section in sorted((guide / chapter["folder"]).glob("*.md")):
+        lines, fenced = [], False
+        for line in section.read_text(encoding="utf-8").splitlines():
+            if line.startswith("```"):
+                fenced = not fenced
+            lines.append("#" + line if not fenced and line.startswith("# ") else line)
+        parts.append("\n".join(lines).strip())
+    path.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+
+
 def main():
     name = build_name()
 
@@ -101,6 +123,8 @@ def main():
     print("Copying assets...")
     shutil.copytree(GAME_DIR / "assets", DIST_DIR / "assets")
     write_build_info(DIST_DIR / "assets" / "build.json")
+    print("Writing README.md...")
+    write_readme(DIST_DIR / "README.md")
 
     print(f"Done. Built {name} in {DIST_DIR}")
 

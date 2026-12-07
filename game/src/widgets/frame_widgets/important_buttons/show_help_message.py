@@ -1,9 +1,8 @@
-from ...modal import message
 from ._base_button import ImportantButton
 
 
 class ShowHelpMessage(ImportantButton):
-    '''Shows a help modal for the current page.'''
+    '''Opens the guide (see GuideModal) - where the player left it, or at the part about this page.'''
     LABEL = "menu_bar_buttons_help_button"
     TOOLTIP = "menu_bar_tooltips_help_button"
     ICON = "info-circle"
@@ -14,10 +13,6 @@ class ShowHelpMessage(ImportantButton):
 
     @classmethod
     def show_help(cls, context, parent):
-        '''The help modal over parent - also the Help keybind's (F1 by default, see KeyBinds).'''
-        message(parent, context, cls.help_message(context))
-
-    @staticmethod
-    def help_message(context) -> str:
-        # TODO get help from progress and current page
-        return "You need to do something"
+        '''The guide over the window - also the Help keybind's (F1 by default, see KeyBinds).'''
+        from ...guide import GuideModal  # here - widgets imports important_buttons
+        GuideModal.open(context)

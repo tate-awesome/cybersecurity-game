@@ -10,12 +10,16 @@ name: Build exe
 
 on:
   push:
-    paths-ignore:
-      - "**.md"
-      - "firmware/**"
-      - "ICS_Attacks/**"
-      - "archive/**"
-      - "graphify-out/**"
+    # Later patterns win: markdown is skipped, except the in-app guide
+    # (game/assets/guide), which ships in the build and its README.md
+    paths:
+      - "**"
+      - "!**.md"
+      - "!firmware/**"
+      - "!ICS_Attacks/**"
+      - "!archive/**"
+      - "!graphify-out/**"
+      - "game/assets/guide/**"
   workflow_dispatch:
 
 # A newer push to the same branch makes an older, unfinished build pointless

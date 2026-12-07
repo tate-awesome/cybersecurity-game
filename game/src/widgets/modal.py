@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
 from PySide6.QtCore import QEasingCurve, QEvent, QPoint, Qt, QTimer, QVariantAnimation
-from PySide6.QtGui import QColor, QPainter, QTextBlockFormat, QTextCursor, QTextFrameFormat, QTextTable
+from PySide6.QtGui import QColor, QPainter, QTextBlockFormat, QTextCursor, QTextDocument, QTextFrameFormat, QTextTable
 from PySide6.QtWidgets import QDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QTextBrowser, QVBoxLayout, QWidget
 from ..app_core import Context
 from ..app_core.transitions import PopupEntrance
@@ -277,18 +277,7 @@ class MarkdownModal(ButtonModal):
         browser.setFrameShape(QFrame.Shape.NoFrame)
         style.live_style(browser, lambda: f"QTextBrowser {{ background: transparent; border: none; color: {style.color('text')}; }}")
         browser.setMarkdown(markdown)
-        for frame in browser.document().rootFrame().childFrames():
-            if isinstance(frame, QTextTable):
-                table = frame.format()
-                table.setCellPadding(self.CELL_PADDING)
-                table.setCellSpacing(0)
-                table.setBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_None)
-                frame.setFormat(table)
-                no_wrap = QTextBlockFormat()
-                no_wrap.setNonBreakableLines(True)
-                cells = frame.firstCursorPosition()
-                cells.setPosition(frame.lastPosition(), QTextCursor.MoveMode.KeepAnchor)
-                cells.mergeBlockFormat(no_wrap)
+        style_tables(browser.document(), self.CELL_PADDING, wrap=False)
         document = browser.document()
         document.setTextWidth(self.WIDTH)
         # A table too wide for WIDTH runs past it, growing the document's width
@@ -298,6 +287,35 @@ class MarkdownModal(ButtonModal):
         browser.setFixedSize(width + browser.verticalScrollBar().sizeHint().width(),
                              min(height, int(context.root.height() * self.HEIGHT)))
         self.body.addWidget(browser)
+
+
+def style_tables(document: QTextDocument, padding: int, wrap: bool = True, lines: QColor | None = None):
+    '''
+    Gives a markdown document's tables room around their cells, which Qt's
+    markdown leaves touching. lines: a one-pixel line in that color around
+    every cell - none without it. Not wrap: a cell's text stays on one line
+    - a MAC or IP reads whole - and the table widens instead.
+    '''
+    for frame in document.rootFrame().childFrames():
+        if isinstance(frame, QTextTable):
+            table = frame.format()
+            table.setCellPadding(padding)
+            table.setCellSpacing(0)
+            if lines is None:
+                table.setBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_None)
+            else:
+                table.setBorder(1)
+                table.setBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Solid)
+                table.setBorderBrush(lines)
+                # One line between neighbors, not one round each cell
+                table.setBorderCollapse(True)
+            frame.setFormat(table)
+            if not wrap:
+                no_wrap = QTextBlockFormat()
+                no_wrap.setNonBreakableLines(True)
+                cells = frame.firstCursorPosition()
+                cells.setPosition(frame.lastPosition(), QTextCursor.MoveMode.KeepAnchor)
+                cells.mergeBlockFormat(no_wrap)
 
 
 def message(master: QWidget, context: Context, message: str):

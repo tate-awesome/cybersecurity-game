@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "game/assets/labels/_default.json": {
-    "mtime": 1796460949.5896754,
-    "seen": 1796461186.4192934,
-    "ast_hash": "8c2c4f557912c2b91ac1665ba00353de",
+    "mtime": 1796598093.6036968,
+    "seen": 1796598269.953858,
+    "ast_hash": "5179159cf38c302c118bf5db2a3b6eef",
     "semantic_hash": ""
   },
   "game/assets/pages/404.json": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "game/dist.py": {
-    "mtime": 1793304109.7978542,
-    "seen": 1796422314.0181718,
-    "ast_hash": "d4610cfffa0023e3ef29000b4609d319",
+    "mtime": 1796604107.076477,
+    "seen": 1796604124.4101114,
+    "ast_hash": "701b523c22f9d61748b1d23e0633431d",
     "semantic_hash": ""
   },
   "game/flusher.py": {
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/context/paths.py": {
-    "mtime": 1796453265.3870468,
-    "seen": 1796453337.764488,
-    "ast_hash": "7061683a8639b84264cc12b4b830edd9",
+    "mtime": 1796598092.8657475,
+    "seen": 1796598269.9674842,
+    "ast_hash": "e1c706fbfcd79d574597b0e7107d29e7",
     "semantic_hash": ""
   },
   "game/src/app_core/context/performance.py": {
@@ -1296,9 +1296,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/show_help_message.py": {
-    "mtime": 1796430371.6742792,
-    "seen": 1796430458.7725718,
-    "ast_hash": "33176bb9a34abcb49eb6b1045c6ea8fd",
+    "mtime": 1796598093.2614696,
+    "seen": 1796598270.0026827,
+    "ast_hash": "512cdd15c8b249dc5d1aa90bf0685b62",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/stream_incoming_packets_to_mcap.py": {
@@ -1764,9 +1764,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/modal.py": {
-    "mtime": 1796454584.4331133,
-    "seen": 1796461186.4584389,
-    "ast_hash": "238db64b1042ec54ab851488d3e3a58d",
+    "mtime": 1796602748.6767588,
+    "seen": 1796604124.4582784,
+    "ast_hash": "ca334cb0db1a45aac697c580dd5fa2cb",
     "semantic_hash": ""
   },
   "game/assets/themes/hacker.json": {
@@ -1956,9 +1956,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/build-exe.yml": {
-    "mtime": 1794591730.0675175,
-    "seen": 1796422314.0184646,
-    "ast_hash": "68b1162bae16af828490f776c2145eba",
+    "mtime": 1796604107.2028837,
+    "seen": 1796604124.4684806,
+    "ast_hash": "62605fa82eb1ae566c8ec4b16d1187b4",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/connect_to_home_network.py": {
@@ -1989,6 +1989,198 @@
     "mtime": 1796461238.5809758,
     "seen": 1796461249.809575,
     "ast_hash": "21a9e0aeffcf58244c92129311306a5f",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/guide.json": {
+    "mtime": 1796598034.3759923,
+    "seen": 1796598269.9536796,
+    "ast_hash": "6e49952d724fe61a5700679d291dee73",
+    "semantic_hash": ""
+  },
+  "game/src/widgets/guide.py": {
+    "mtime": 1796602748.9016707,
+    "seen": 1796604124.4582727,
+    "ast_hash": "55d22004ded5cc4dbb02a4f6668bbf73",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/1_setup/01_introduction.md": {
+    "mtime": 1796598027.6073213,
+    "seen": 1796598270.0225801,
+    "ast_hash": "940db38cff7a071316ca970041b1255b",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/1_setup/02_quick_setup.md": {
+    "mtime": 1796598027.6083276,
+    "seen": 1796598270.0225835,
+    "ast_hash": "394364f6d7cf013387850c94efb267f0",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/1_setup/03_developer_setup.md": {
+    "mtime": 1796598027.6083276,
+    "seen": 1796598270.022586,
+    "ast_hash": "5356cac8024cb0bb6978b06161474114",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/1_setup/04_troubleshooting.md": {
+    "mtime": 1796598027.6093302,
+    "seen": 1796598270.0225885,
+    "ast_hash": "77617ae6724b4783e3906e7a208daf4a",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/01_navigating_the_app.md": {
+    "mtime": 1796598027.6118348,
+    "seen": 1796598270.0225909,
+    "ast_hash": "a40f68b99e5f45be3f0b955c416718fc",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/02_title_page.md": {
+    "mtime": 1796598027.6118348,
+    "seen": 1796598270.0225935,
+    "ast_hash": "babca155ebc99d83c335d318ae3fbc2c",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/03_workspace_select_page.md": {
+    "mtime": 1796598027.6128445,
+    "seen": 1796598270.022596,
+    "ast_hash": "4d3f6681381d096f3d4283a2d1ffb63c",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/04_window_bar.md": {
+    "mtime": 1796598027.6138394,
+    "seen": 1796598270.0225978,
+    "ast_hash": "70414c4eca91fa3bec83cf5c3cfc4970",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/05_quick_settings.md": {
+    "mtime": 1796598027.6138394,
+    "seen": 1796598270.0226223,
+    "ast_hash": "f77a67afa818982171c4f092bad33301",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/06_settings_page.md": {
+    "mtime": 1796598027.614843,
+    "seen": 1796598270.0226252,
+    "ast_hash": "54695da34f76fff25368291c45919d73",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/07_keybinds.md": {
+    "mtime": 1796598027.614843,
+    "seen": 1796598270.022628,
+    "ast_hash": "827ef7969ff1f97c4e932a8da3edd90b",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/08_footer.md": {
+    "mtime": 1796598027.6158419,
+    "seen": 1796598270.0226305,
+    "ast_hash": "f4d54f4a166cd886d0d712531e6f6d59",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/09_workspace.md": {
+    "mtime": 1796598027.6158419,
+    "seen": 1796598270.0226326,
+    "ast_hash": "a7b46db1921581ac5bcdf8cb67e57fa4",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/2_navigation/10_index.md": {
+    "mtime": 1796598027.6168437,
+    "seen": 1796598270.022635,
+    "ast_hash": "cc92b82bb86d5a91b15b088c7eaf7ef6",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/01_overview.md": {
+    "mtime": 1796598034.298345,
+    "seen": 1796598270.022637,
+    "ast_hash": "136c4546259aa87a4c26baeed6d6bcff",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/01_skill_tracking.md": {
+    "mtime": 1796598027.6188445,
+    "seen": 1796598270.0226393,
+    "ast_hash": "bb1b47cc4170aacc026194bc00d36ee7",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/02_licensing.md": {
+    "mtime": 1796598027.6203513,
+    "seen": 1796598270.022642,
+    "ast_hash": "22cc4a3819f4b31b08ab6493785ae5db",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/03_workspace_state.md": {
+    "mtime": 1796598027.6203513,
+    "seen": 1796598270.0226445,
+    "ast_hash": "69dfe0a683e29c9a3857a14765ebb22f",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/04_packet_kernel_tracking.md": {
+    "mtime": 1796598027.6203513,
+    "seen": 1796598270.0226467,
+    "ast_hash": "08c3519b5aeded79d5949d70c8d6a54d",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/05_packet_observation.md": {
+    "mtime": 1796598027.6218722,
+    "seen": 1796598270.0226493,
+    "ast_hash": "7b62c2ef057ae88e719821a0bdbe60d6",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/06_data_replay.md": {
+    "mtime": 1796598027.6218722,
+    "seen": 1796598270.0226514,
+    "ast_hash": "e49a54185b4b15512bc25b78803a1658",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/07_tutorial_system.md": {
+    "mtime": 1796598027.6218722,
+    "seen": 1796598270.022654,
+    "ast_hash": "ce2086bc1eea44523b6041053bf643dd",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/08_localization_and_resolved_labels.md": {
+    "mtime": 1796598027.6228805,
+    "seen": 1796598270.0226557,
+    "ast_hash": "3d3bae358489ae522648224bd54fadc3",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/09_packet_crafter.md": {
+    "mtime": 1796598027.6228805,
+    "seen": 1796598270.0226574,
+    "ast_hash": "67a7959fdbeb383958bf5de951fd7a9f",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/10_simulated_network.md": {
+    "mtime": 1796598027.6238794,
+    "seen": 1796598270.0226593,
+    "ast_hash": "97bc2b30d686a1d5a0edb368a05abe3d",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/11_virtual_network.md": {
+    "mtime": 1796598027.6238794,
+    "seen": 1796598270.0226617,
+    "ast_hash": "f963a4713007c564f5bcebe70b9f2a63",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/12_private_ap_network.md": {
+    "mtime": 1796598027.6248806,
+    "seen": 1796598270.0226638,
+    "ast_hash": "6de09897bda3c7850f25c08a4adeabfb",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/13_action_record_replay.md": {
+    "mtime": 1796598027.6248806,
+    "seen": 1796598270.0226662,
+    "ast_hash": "6197dca3b373c50512b73b33145086d5",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/14_helper_process.md": {
+    "mtime": 1796598027.6258779,
+    "seen": 1796598270.0226686,
+    "ast_hash": "02fff80b695c6fc06fc0180061a056b6",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/x_future_features/15_removed_could_return.md": {
+    "mtime": 1796598027.6268797,
+    "seen": 1796598270.0226705,
+    "ast_hash": "e96d12fb563c9f3629a8dbe5fa3f6cac",
     "semantic_hash": ""
   }
 }
