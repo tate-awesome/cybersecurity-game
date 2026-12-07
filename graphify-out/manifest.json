@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "game/assets/labels/_default.json": {
-    "mtime": 1796598093.6036968,
-    "seen": 1796598269.953858,
-    "ast_hash": "5179159cf38c302c118bf5db2a3b6eef",
+    "mtime": 1796604876.5188713,
+    "seen": 1796604937.9058108,
+    "ast_hash": "024325a1231d87bd265948faa8b1e2f8",
     "semantic_hash": ""
   },
   "game/assets/pages/404.json": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "game/assets/pages/start.json": {
-    "mtime": 1793761004.401043,
-    "seen": 1796422314.0181177,
-    "ast_hash": "eddf4dd239b30a44f04cda71c4aad527",
+    "mtime": 1796604876.4247136,
+    "seen": 1796604937.9064553,
+    "ast_hash": "a1c5dfcb25c5ed66f7ecb34cabd586ab",
     "semantic_hash": ""
   },
   "game/assets/pages/title/select_workspace/config.json": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "game/src/app_core/context/keybinds.py": {
-    "mtime": 1796453579.1897213,
-    "seen": 1796461186.4284434,
-    "ast_hash": "0e07295227ae5eea274be27b850acc6d",
+    "mtime": 1796615392.5928376,
+    "seen": 1796615434.536522,
+    "ast_hash": "1b166a3bd06461a62094591e06b0b54e",
     "semantic_hash": ""
   },
   "game/src/app_core/context/localization_manager.py": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/__init__.py": {
-    "mtime": 1796453265.3890536,
-    "seen": 1796453337.7869437,
-    "ast_hash": "679fff80f0fd0f39ffcc168a2baa2737",
+    "mtime": 1796604876.243667,
+    "seen": 1796604937.9378958,
+    "ast_hash": "b32264beb00c99c218bb40b2dbc54247",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/_base_button.py": {
@@ -1296,9 +1296,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/show_help_message.py": {
-    "mtime": 1796598093.2614696,
-    "seen": 1796598270.0026827,
-    "ast_hash": "512cdd15c8b249dc5d1aa90bf0685b62",
+    "mtime": 1796604875.9331174,
+    "seen": 1796604937.9494796,
+    "ast_hash": "ac87b0fd95d8f2a9fa2225fa325aff1c",
     "semantic_hash": ""
   },
   "game/src/widgets/frame_widgets/important_buttons/stream_incoming_packets_to_mcap.py": {
@@ -1764,9 +1764,9 @@
     "semantic_hash": ""
   },
   "game/src/widgets/modal.py": {
-    "mtime": 1796602748.6767588,
-    "seen": 1796604124.4582784,
-    "ast_hash": "ca334cb0db1a45aac697c580dd5fa2cb",
+    "mtime": 1796615392.673148,
+    "seen": 1796615434.5658746,
+    "ast_hash": "b708a4369f39af2db25e462675107366",
     "semantic_hash": ""
   },
   "game/assets/themes/hacker.json": {
@@ -1992,15 +1992,15 @@
     "semantic_hash": ""
   },
   "game/assets/guide/guide.json": {
-    "mtime": 1796598034.3759923,
-    "seen": 1796598269.9536796,
-    "ast_hash": "6e49952d724fe61a5700679d291dee73",
+    "mtime": 1796604876.7525272,
+    "seen": 1796604937.9055626,
+    "ast_hash": "7beeef84de70cfe529fb20355690c927",
     "semantic_hash": ""
   },
   "game/src/widgets/guide.py": {
-    "mtime": 1796602748.9016707,
-    "seen": 1796604124.4582727,
-    "ast_hash": "55d22004ded5cc4dbb02a4f6668bbf73",
+    "mtime": 1796615392.888756,
+    "seen": 1796615434.5658724,
+    "ast_hash": "b2bf7e41b8d9a38d03f885fa323d1baa",
     "semantic_hash": ""
   },
   "game/assets/guide/1_setup/01_introduction.md": {
@@ -2034,9 +2034,9 @@
     "semantic_hash": ""
   },
   "game/assets/guide/2_navigation/02_title_page.md": {
-    "mtime": 1796598027.6118348,
-    "seen": 1796598270.0225935,
-    "ast_hash": "babca155ebc99d83c335d318ae3fbc2c",
+    "mtime": 1796604900.432126,
+    "seen": 1796604937.972871,
+    "ast_hash": "c0521c699a23baa322cdec73eb2b4a06",
     "semantic_hash": ""
   },
   "game/assets/guide/2_navigation/03_workspace_select_page.md": {

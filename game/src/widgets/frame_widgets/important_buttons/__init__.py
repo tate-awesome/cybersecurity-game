@@ -8,7 +8,7 @@ from ._base_button import (DEVELOPER_MARK, FILE_MARK, MODAL_MARK, PAGE_MARK, POP
 from .button_group import ButtonGroup
 
 # Help
-from .show_help_message import ShowHelpMessage
+from .show_help_message import OpenGuideIntro, ShowHelpMessage
 
 # Navigation
 from .set_current_page_as_favorite import SetCurrentPageAsFavorite, ToggleBookmark
@@ -137,4 +137,5 @@ TITLE_ACTIONS: dict[str, type[ImportantButton]] = {
     "open_ap_config": OpenAccessPointConfigInBrowser,
     "delete_user_data": DeleteAllUserData,
     "settings": OpenSettingsPage,
+    "help": OpenGuideIntro,
 }

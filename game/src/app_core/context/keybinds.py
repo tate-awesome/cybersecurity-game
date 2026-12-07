@@ -1,4 +1,7 @@
+from collections.abc import Callable
+
 from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtWidgets import QWidget
 
 
 from typing import TYPE_CHECKING
@@ -24,6 +27,12 @@ DEFAULT_KEYBINDS = {
 # Keybinds only developers are shown (on the Keybinds tab, and in the
 # footer's list) - for tools a student never needs. They still work for anyone
 DEVELOPER_KEYBINDS = ("find", "developer_mode")
+
+# The keybinds that still work while a popup or modal window is in front
+# (see KeyBinds.attach) - not the pause menu (Esc closes the window
+# instead), find or refresh, which act on the page behind it
+WINDOW_KEYBINDS = ("help", "screenshot", "performance_overlay", "fullscreen", "zoom_in", "zoom_out", "zoom_reset",
+                   "developer_mode")
 
 # Extra sequences bound alongside one - Ctrl + is Shift = on most keyboards,
 # so Ctrl = (no Shift) works too
@@ -77,6 +86,19 @@ class KeyBinds:
         shortcut = QShortcut(QKeySequence(sequence), self.root)
         shortcut.activated.connect(handler)
         return shortcut
+
+    def attach(self, window: QWidget, overrides: dict[str, Callable[[], object]] | None = None):
+        '''
+        Gives a popup or modal window the WINDOW_KEYBINDS, on their keys as
+        they're bound now. The main window's shortcuts only work while it's
+        the active window, and a modal one blocks them besides. overrides:
+        an action's handler in this window instead of its usual one (the
+        guide's Help closes it). Deleted along with the window.
+        '''
+        handlers = {**self.handlers, **(overrides or {})}
+        for action in WINDOW_KEYBINDS:
+            for shortcut in self.shortcuts[action]:
+                QShortcut(shortcut.key(), window).activated.connect(handlers[action])
 
     # Rebinding
     def sequence(self, action: str) -> str:

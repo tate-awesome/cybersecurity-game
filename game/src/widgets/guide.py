@@ -70,6 +70,8 @@ class GuideBook:
                 self.chapters.append(Chapter(entry.get("title", entry["folder"]), sections))
         self.sections = {section.path: section for chapter in self.chapters for section in chapter.sections}
         self.pages = index.get("pages", {})
+        intro = index.get("intro")
+        self.intro: Place | None = (intro, 0) if intro in self.sections else self.first()
 
     @staticmethod
     def read(path: str, markdown: str) -> Section:
@@ -123,12 +125,17 @@ class GuideModal(ButtonModal):
     forward: ClassVar[list[Place]] = []
 
     @classmethod
-    def open(cls, context: Context) -> "GuideModal":
-        modal = cls(context)
+    def open(cls, context: Context, intro: bool = False) -> "GuideModal":
+        '''
+        Opens the guide where it was left or at this page's section (see
+        the class) - or, intro, at the start of its tour of the app, as
+        if the player had gone there themselves.
+        '''
+        modal = cls(context, intro)
         modal.show()
         return modal
 
-    def __init__(self, context: Context):
+    def __init__(self, context: Context, intro: bool = False):
         labels = context.labels
         super().__init__(context, labels.get("guide_title"))
         style = context.style
@@ -178,13 +185,25 @@ class GuideModal(ButtonModal):
             self.update_buttons()
             return
         self.fill_tree()
-        page_place = self.book.for_page(context.router.current_page)
-        start = type(self).place if type(self).chosen and self.book.has(type(self).place) else page_place
-        assert start is not None
-        type(self).chosen = type(self).chosen and start == type(self).place
+        cls = type(self)
+        if intro and self.book.intro is not None:
+            start = self.book.intro
+            if cls.place is not None and cls.place != start:
+                cls.back.append(cls.place)
+                cls.forward.clear()
+            cls.chosen = True
+        else:
+            page_place = self.book.for_page(context.router.current_page)
+            start = cls.place if cls.chosen and self.book.has(cls.place) else page_place
+            assert start is not None
+            cls.chosen = cls.chosen and start == cls.place
         # Shown once it's on screen and laid out at its size - scrolling to a heading needs that
         self.display(start)
         QTimer.singleShot(0, self, lambda: self.scroll_to(start[1]))
+
+    def keybind_overrides(self):
+        '''The Help keybind (F1 by default) closes it again, rather than opening another.'''
+        return {"help": self.accept}
 
     def bar_button(self, text: str, tooltip: str, clicked) -> QPushButton:
         button = QPushButton(text)

@@ -2,7 +2,7 @@
 
 The visual hierarchy of each page is established by the texture and brightness of the widgets. The background is the lowest layer. It's usually frozen and blurred, but on the Title page, it's sharp and playing at full speed.
 
-In the center of the page you'll see the app's title: "Cyber-ICS Training Platform". Under the title are some buttons. "Start" is linked to the workspace select page. "Settings" is linked to the settings page. "Quit" will close the app, after you click the confirm button.
+In the center of the page you'll see the app's title: "Cyber-ICS Training Platform". Under the title are some buttons. "Start" is linked to the workspace select page. "Help" opens this guide, at the start of this tour. "Settings" is linked to the settings page. "Quit" will close the app, after you click the confirm button.
 
 ## Do
 

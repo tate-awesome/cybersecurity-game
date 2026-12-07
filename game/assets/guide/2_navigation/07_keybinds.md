@@ -15,6 +15,7 @@ Switch to the keybinds tab on the settings page. Read all the keybinds and try t
 ## Notice
 
 - Every shortcut can be rebound, including **Esc** (pause menu) and **F3** (performance overlay).
+- Shortcuts still work while a window is open over the page, such as this guide or a footer window. **F1** closes the guide again. Three are different there: **Esc** closes the window instead of opening the pause menu, and **Refresh** and **Find** do nothing, because they act on the page behind it.
 - **Ctrl =** zooms in too, so you don't need to hold Shift to type **+**.
 - Reset zoom has no key by default. You can bind one here.
 - Zooming rebuilds the page at the new size, and the footer shows the new zoom level.

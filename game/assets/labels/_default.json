@@ -362,6 +362,7 @@
     "menu_bar_tooltips_save_toast_position_button": "Show the status toasts where they are on this page on every page. Drag a toast to move them.",
     "menu_bar_tooltips_status_button": "Every status, error and report so far. The number counts new errors and reports.",
     "menu_bar_tooltips_help_button": "Open the guide - where you left it, or at the part about this page.",
+    "menu_bar_tooltips_guide_intro_button": "Open the guide at the start of its tour of the app.",
     "menu_bar_tooltips_back_button": "Return to the previous page.",
     "menu_bar_tooltips_reset_button": "Reset this workspace's saved inputs and layout to its defaults.",
     "menu_bar_tooltips_refresh_button": "Rebuild the page, with a workspace's panels back where they started at their default sizes - keeps attack threads, entries and settings.",

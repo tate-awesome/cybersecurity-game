@@ -1,11 +1,12 @@
 {
-    "_note": "The in-app guide (see widgets/guide.py). Each chapter is a folder of sections, one markdown file each, listed in file name order and titled by their first heading. chapters: in order; developer ones only show in developer mode. pages: the section Help with this page opens on each page - a page key, or a prefix ending in '/' - as a path under assets/guide; any other page opens the first section.",
+    "_note": "The in-app guide (see widgets/guide.py). Each chapter is a folder of sections, one markdown file each, listed in file name order and titled by their first heading. chapters: in order; developer ones only show in developer mode. pages: the section Help with this page opens on each page - a page key, or a prefix ending in '/' - as a path under assets/guide; any other page opens the first section. intro: the section the title menu's Help opens.",
     "chapters": [
         {"folder": "1_setup", "title": "Setup"},
         {"folder": "2_navigation", "title": "Navigation"},
         {"folder": "3_attacker_systems", "title": "Attacker Systems"},
         {"folder": "x_future_features", "title": "Future Features", "developer": true}
     ],
+    "intro": "2_navigation/01_navigating_the_app.md",
     "pages": {
         "start": "2_navigation/02_title_page.md",
         "title/select_workspace": "2_navigation/03_workspace_select_page.md",

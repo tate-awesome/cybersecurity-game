@@ -94,6 +94,15 @@ class PopupWindow(QDialog):
         self.fit()
         style.signals.changed.connect(self.fit)
 
+        # The app's keybinds work over it too - zoom, screenshots, help... (see KeyBinds.attach)
+        keybinds = getattr(context, "keybinds", None)
+        if keybinds is not None:
+            keybinds.attach(self, self.keybind_overrides())
+
+    def keybind_overrides(self) -> dict[str, Callable[[], object]]:
+        '''Keybinds that do something else in this window than on the page (see KeyBinds.attach).'''
+        return {}
+
     def fit(self):
         '''After a theme change: room for its shadow (see Style.popup_shadows), then its frame (see Panel.fit_frame), and the title's padding.'''
         style = self.style
