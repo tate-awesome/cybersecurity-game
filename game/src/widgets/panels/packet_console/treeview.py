@@ -67,9 +67,9 @@ class PacketTreeview:
             self._tree.scrollToItem(item)
 
     def select_last(self):
-        row_ids = self.get_ids()
-        if row_ids:
-            self.select(row_ids[-1])
+        count = self._tree.topLevelItemCount()
+        if count:
+            self.select(self._tree.topLevelItem(count - 1).data(0, Qt.ItemDataRole.UserRole))
 
     # ------------------------------------------------------------------
     # Columns
@@ -103,35 +103,19 @@ class PacketTreeview:
             self._tree.insertTopLevelItem(index, item)
         self._items[row_id] = item
 
-    def submit(self, row_id, values, sort_column_index=0):
+    def append_rows(self, rows):
         """
-        Insert a row, keeping rows sorted (descending) by the given column,
-        assuming rows are usually appended in order already.
+        Appends (row_id, values) rows at the bottom in one batch. The buffer
+        hands packets over oldest first, numbered past the last read, so
+        they're already in order - no sorted insert needed.
         """
-        try:
-            new_val = float(values[sort_column_index])
-        except (ValueError, TypeError):
-            new_val = values[sort_column_index]
-
-        insert_index = "end"
-
-        # Search from the bottom up (since packets usually arrive sequentially)
-        ids = self.get_ids()
-        for position in range(len(ids) - 1, -1, -1):
-            current_val_str = self._items[ids[position]].text(sort_column_index)
-
-            try:
-                current_val = float(current_val_str)
-            except (ValueError, TypeError):
-                current_val = current_val_str
-
-            # If the existing row is smaller than or equal to our new row,
-            # it means our row belongs right AFTER this row.
-            if current_val <= new_val:
-                insert_index = position + 1
-                break
-
-        self.create(row_id, values, index=insert_index)
+        items = []
+        for row_id, values in rows:
+            item = QTreeWidgetItem([str(v) for v in values])
+            item.setData(0, Qt.ItemDataRole.UserRole, row_id)
+            self._items[row_id] = item
+            items.append(item)
+        self._tree.addTopLevelItems(items)
 
     def edit(self, row_id, values):
         item = self._items[row_id]
@@ -152,12 +136,15 @@ class PacketTreeview:
         return self._tree.topLevelItemCount()
 
     def trim_oldest(self, overflow_count):
-        row_ids = self.get_ids()
-        for i in range(overflow_count):
-            self.delete(row_ids[i])
+        for _ in range(overflow_count):
+            item = self._tree.takeTopLevelItem(0)
+            self._items.pop(item.data(0, Qt.ItemDataRole.UserRole), None)
 
     # ------------------------------------------------------------------
     # Scrolling
     # ------------------------------------------------------------------
+    def set_updates_enabled(self, enabled: bool):
+        self._tree.setUpdatesEnabled(enabled)
+
     def scroll_to_bottom(self):
         self._tree.scrollToBottom()

@@ -81,19 +81,25 @@ class Builder(Panel):
         if not packets:
             return
 
-        # Submit to treeview
-        for packet in packets:
-            self.submit_packet(packet)
-
+        # Rows that would be trimmed straight away aren't worth building
         max_rows = 1000
-        overflow_count = self.treeview.count() - max_rows
+        packets = packets[-max_rows:]
 
-        if overflow_count > 0:
-            self.treeview.trim_oldest(overflow_count)
-
-        # Auto scroll
-        if self.jump_to_bottom and self.frozen_at is None:
-            self.treeview.scroll_to_bottom()
+        # One repaint for the whole batch, not one per row
+        self.treeview.set_updates_enabled(False)
+        try:
+            overflow_count = self.treeview.count() + len(packets) - max_rows
+            if overflow_count > 0:
+                self.treeview.trim_oldest(min(overflow_count, self.treeview.count()))
+            self.treeview.append_rows(
+                (str(packet.get("number")), [self.column_value(packet, col, self.context) for col in self.treeview.columns])
+                for packet in packets
+            )
+            # Auto scroll
+            if self.jump_to_bottom and self.frozen_at is None:
+                self.treeview.scroll_to_bottom()
+        finally:
+            self.treeview.set_updates_enabled(True)
 
     def refresh_filter(self):
         '''
@@ -126,10 +132,6 @@ class Builder(Panel):
             self.treeview.select(str(self.buffer.selected_number))
 
     # Treeview
-    def submit_packet(self, packet: MetaPacket):
-        values = [self.column_value(packet, col, self.context) for col in self.treeview.columns]
-        self.treeview.submit(str(packet.get("number")), values)
-
     @staticmethod
     def column_value(packet: MetaPacket, column: str, context: Context):
         '''

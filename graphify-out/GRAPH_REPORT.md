@@ -1,24 +1,24 @@
 # Graph Report - cybersecurity-game  (2026-12-10)
 
 ## Corpus Check
-- 363 files · ~294,498 words
+- 363 files · ~294,479 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .ino 8, .pcap 5, .pcapng 4)
 
 ## Summary
-- 5272 nodes · 10421 edges · 308 communities (109 shown, 199 thin omitted)
+- 5272 nodes · 10414 edges · 310 communities (109 shown, 201 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 520 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bb26250e`
+- Built from commit: `0f444655`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - .__init__
 - .card
-- Process
+- Sniffer
 - MetaPacket
 - DockArea
 - confirm_dialog
@@ -65,7 +65,7 @@
 - _DressedWidgets
 - Preferences
 - Router
-- workspace_select.py
+- Page
 - HostModal
 - Performance
 - style.py
@@ -81,7 +81,7 @@
 - Meter
 - SlidersForm
 - WrapLayout
-- PacketBuffer
+- table.py
 - CycleBox
 - Camera
 - DefenderModbusBuffer
@@ -122,7 +122,7 @@
 - .columnconfigure
 - _Grip
 - ToggleButton
-- time
+- Process
 - .collect
 - MainWindow
 - SmoothWheel
@@ -175,7 +175,7 @@
 - IP Forwarding
 - SettingsSection
 - Troubleshooting
-- screenshot.py
+- grab_window
 - PopupEntrance
 - Install NMap
 - RecordFilter
@@ -223,7 +223,7 @@
 - guide.py
 - InterfaceManager
 - 1. Title Page
-- pyside6_qtcore
+- context_manager.py
 - FlagsForm
 - NMapper
 - fade_in
@@ -283,6 +283,7 @@
 - GoForwardToNextPage
 - LinkToPage
 - panel
+- core/transforms.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `ContextManager` - 143 edges
@@ -291,8 +292,8 @@
 4. `Overlay` - 75 edges
 5. `ConfigEditor` - 62 edges
 6. `BaseForm` - 62 edges
-7. `MetaPacket` - 59 edges
-8. `Footer` - 59 edges
+7. `Footer` - 59 edges
+8. `MetaPacket` - 58 edges
 9. `MenuBar` - 56 edges
 10. `DockArea` - 54 edges
 
@@ -325,19 +326,15 @@
 - 5-file cycle: `game/src/network/buffer/__init__.py -> game/src/network/buffer/buffer_manager.py -> game/src/network/buffer/channels/__init__.py -> game/src/network/buffer/channels/submarine_model.py -> game/src/network/buffer/meta_packet.py -> game/src/network/buffer/__init__.py`
 - 5-file cycle: `game/src/network/buffer/__init__.py -> game/src/network/buffer/buffer_manager.py -> game/src/network/saved/__init__.py -> game/src/network/saved/file_stream.py -> game/src/network/buffer/meta_packet.py -> game/src/network/buffer/__init__.py`
 
-## Communities (308 total, 199 thin omitted)
+## Communities (310 total, 201 thin omitted)
 
 ### Community 0 - ".__init__"
 Cohesion: 0.33
 Nodes (3): frame_callback(), sprite(), sprite_enabled()
 
-### Community 2 - "Process"
-Cohesion: 0.06
-Nodes (4): NetFilterQueueBaseClass, Sniffer, ProcessManager, Process
-
 ### Community 3 - "MetaPacket"
-Cohesion: 0.06
-Nodes (6): Channel, Transaction, TransactionManager, MetaPacket, FileStream, Builder
+Cohesion: 0.04
+Nodes (8): Channel, _default_gateway_ip(), _is_global(), NetworkGraph, PacketBuffer, Transaction, TransactionManager, MetaPacket
 
 ### Community 7 - "confirm_dialog"
 Cohesion: 0.09
@@ -435,7 +432,7 @@ Nodes (8): bar_inset(), _LentPlaceholder, minimized_thickness(), paint_mark(), P
 Cohesion: 0.09
 Nodes (4): _Peek, blurred_shape(), paint_panel(), surface_shadow()
 
-### Community 54 - "workspace_select.py"
+### Community 54 - "Page"
 Cohesion: 0.12
 Nodes (3): WorkspacePage, NotFound, Page
 
@@ -467,13 +464,13 @@ Nodes (5): CornerControls, draw_window_bar_line(), _Strip, window_bar_height(), 
 Cohesion: 0.14
 Nodes (3): ShiftWheelSlider, SlidersForm, slider_callback()
 
-### Community 71 - "PacketBuffer"
-Cohesion: 0.08
-Nodes (3): _default_gateway_ip(), NetworkGraph, PacketBuffer
+### Community 71 - "table.py"
+Cohesion: 0.33
+Nodes (3): align_decimals(), format_number(), fraction_width()
 
 ### Community 80 - "ContextManager"
-Cohesion: 0.06
-Nodes (20): ContextManager, shorten_line(), zoom_and_pan(), DefenderWorldMap, House, NetworkDiagramCanvas, StripChart, WorldMap (+12 more)
+Cohesion: 0.08
+Nodes (10): ContextManager, StripChart, PanelButton, Scrollable, HVACFlagsForm, HVACSlidersForm, SubmarineSlidersForm, Builder (+2 more)
 
 ### Community 88 - "record_schema.py"
 Cohesion: 0.14
@@ -484,7 +481,7 @@ Cohesion: 0.14
 Nodes (3): DesktopFade, FadeIn, FadeOut
 
 ### Community 93 - "BaseForm"
-Cohesion: 0.04
+Cohesion: 0.03
 Nodes (11): BaseForm, ModeForm, APConnectForm, APTunnelForm, ArpForm, DosForm, EncryptionForm, KalmanForm (+3 more)
 
 ### Community 94 - "frame_callback"
@@ -523,9 +520,9 @@ Nodes (3): _Grip, _SashGrip, _ShadowWatch
 Cohesion: 0.05
 Nodes (7): ToggleButton, PausePacketConsole, StreamIncomingPacketsToMcap, ToggleDebugLabels, ToggleFullscreen, ToggleNetworkGraphRingView, ToggleStripChartAutoFit
 
-### Community 114 - "time"
-Cohesion: 0.04
-Nodes (7): Buffer, DefenderMapBuffer, ModbusBuffer, _is_global(), StatusBuffer, _resolve_local_mac(), Notice
+### Community 114 - "Process"
+Cohesion: 0.03
+Nodes (10): Buffer, DefenderMapBuffer, ModbusBuffer, StatusBuffer, _resolve_local_mac(), Notice, NetFilterQueueBaseClass, Process (+2 more)
 
 ### Community 122 - ".fill"
 Cohesion: 0.23
@@ -538,6 +535,10 @@ Nodes (4): HideEffect, Layer, PageTransition, TransitionOverlay
 ### Community 127 - "save_layout_as_default.py"
 Cohesion: 0.17
 Nodes (4): _SaveLayoutAsDefault, SaveLayoutShapeAsDefault, SaveLayoutWeightsAsDefault, message()
+
+### Community 131 - "Canvas"
+Cohesion: 0.09
+Nodes (6): Canvas, DefenderWorldMap, House, NetworkDiagramCanvas, WorldMap, Builder
 
 ### Community 140 - "VariableModal"
 Cohesion: 0.24
@@ -595,8 +596,8 @@ Nodes (4): IP Forwarding, Linux, macOS / other systems, Windows
 Cohesion: 0.20
 Nodes (9): Developer setup problems, "Install NMap" error, Linux packages fail to install, No administrator prompt, or you clicked No, Saved work disappears, or a "permission denied" error appears on launch, Scans or the sniffer fail on Windows even as administrator, The app won't start, The IP forwarding check doesn't print 1 (+1 more)
 
-### Community 172 - "screenshot.py"
-Cohesion: 0.29
+### Community 172 - "grab_window"
+Cohesion: 0.32
 Nodes (3): copy_screenshot(), grab_window(), save_screenshot()
 
 ### Community 176 - "Install NMap"
@@ -663,10 +664,6 @@ Nodes (27): AbortAllNetworkActions, ImportantButton, open_in_browser(), ClearAll
 Cohesion: 0.40
 Nodes (4): 1. Title Page, Do, Notice, Why
 
-### Community 233 - "pyside6_qtcore"
-Cohesion: 0.08
-Nodes (5): PreferencesData, local_ip(), align_decimals(), format_number(), fraction_width()
-
 ### Community 238 - "2. Workspace Select Page"
 Cohesion: 0.40
 Nodes (4): 2. Workspace Select Page, Do, Notice, Why
@@ -696,8 +693,8 @@ Cohesion: 0.08
 Nodes (4): TitlePage, TitleFooter, GrowingButton, TitleMenu
 
 ### Community 251 - "CheckboxOverlay"
-Cohesion: 0.10
-Nodes (6): PanelButton, CheckboxOverlay, ChooseShownDefenderFlagForms, ChooseShownDefenderModbusForms, ChooseShownModbusTableForms, ChooseShownNetworkActionForms
+Cohesion: 0.09
+Nodes (6): CheckboxOverlay, form_order(), ChooseShownDefenderFlagForms, ChooseShownDefenderModbusForms, ChooseShownModbusTableForms, ChooseShownNetworkActionForms
 
 ### Community 254 - "Overview"
 Cohesion: 0.29
@@ -759,29 +756,33 @@ Nodes (7): How it works, How to read it, How to use the buttons, Panel: System M
 Cohesion: 0.29
 Nodes (4): Table, fill_order(), key(), spread_order()
 
+### Community 295 - "KalmanToggleForm"
+Cohesion: 0.23
+Nodes (3): HVACKalmanToggleForm, KalmanToggleForm, SubmarineKalmanToggleForm
+
 ### Community 296 - "endpoints"
 Cohesion: 0.29
 Nodes (3): endpoints(), dissect(), hardware_addresses()
 
 ## Knowledge Gaps
 - **201 isolated node(s):** `DOT11_SSID`, `WLAN_INTERFACE_INFO`, `WLAN_INTERFACE_INFO_LIST`, `WLAN_AVAILABLE_NETWORK`, `WLAN_AVAILABLE_NETWORK_LIST` (+196 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2298 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **199 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2301 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **201 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ContextManager` connect `ContextManager` to `Process`, `ClickManager`, `confirm_dialog`, `VisualPalette`, `.reload_preferences`, `DefenderStatusBuffer`, `Wifi`, `Style`, `columns_overlay.py`, `filter_overlay.py`, `modal.py`, `window_chrome.py`, `LocalizationManager`, `config_editor.py`, `configure_this_workspace.py`, `GoForwardToNextPage`, `LinkToPage`, `screenshot.py`, `Preferences`, `Router`, `workspace_select.py`, `PageManager`, `Performance`, `style.py`, `Toasts`, `menu_bar.py`, `KeyBinds`, `.discover`, `open_favorite_page.py`, `ShiftWheel`, `.start_session`, `docking.py`, `important_buttons/__init__.py`, `RefreshCurrentPage`, `guide.py`, `pyside6_qtcore`, `Json`, `time`, `SmoothWheel`, `AnimationManager`, `CheckboxOverlay`, `save_layout_as_default.py`?**
-  _High betweenness centrality (0.230) - this node is a cross-community bridge._
+- **Why does `ContextManager` connect `ContextManager` to `ClickManager`, `confirm_dialog`, `VisualPalette`, `.reload_preferences`, `DefenderStatusBuffer`, `Wifi`, `Style`, `columns_overlay.py`, `filter_overlay.py`, `modal.py`, `window_chrome.py`, `LocalizationManager`, `config_editor.py`, `configure_this_workspace.py`, `GoForwardToNextPage`, `LinkToPage`, `Preferences`, `Router`, `Page`, `PageManager`, `Performance`, `style.py`, `Toasts`, `menu_bar.py`, `KeyBinds`, `table.py`, `.discover`, `open_favorite_page.py`, `ShiftWheel`, `.start_session`, `docking.py`, `important_buttons/__init__.py`, `RefreshCurrentPage`, `guide.py`, `context_manager.py`, `Json`, `Process`, `SmoothWheel`, `AnimationManager`, `save_layout_as_default.py`?**
+  _High betweenness centrality (0.233) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `ContextManager` (e.g. with `AnimationManager` and `ClickManager`) actually correct?**
   _`ContextManager` has 16 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `DOT11_SSID`, `WLAN_INTERFACE_INFO`, `WLAN_INTERFACE_INFO_LIST` to the rest of the system?**
   _201 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `.card` be split into smaller, more focused modules?**
   _Cohesion score 0.10317460317460317 - nodes in this community are weakly interconnected._
-- **Why does `Style` connect `Style` to `.start_session`, `.lift_button`, `important_buttons/__init__.py`, `.theme_family`, `modal.py`, `Overlay`, `pyside6_qtcore`, `.save_theme`, `open_favorite_page.py`, `ContextManager`, `._build_stylesheet`, `.preset_name`, `_DressedWidgets`, `.setting`, `style.py`, `SettingsSection`, `menu_bar.py`, `.material`?**
+- **Why does `Style` connect `Style` to `.start_session`, `.lift_button`, `important_buttons/__init__.py`, `.theme_family`, `modal.py`, `Overlay`, `context_manager.py`, `.save_theme`, `open_favorite_page.py`, `ContextManager`, `._build_stylesheet`, `.preset_name`, `_DressedWidgets`, `.setting`, `style.py`, `SettingsSection`, `menu_bar.py`, `.material`?**
   _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Style` (e.g. with `ContextManager` and `SettingsSection`) actually correct?**
   _`Style` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Process` be split into smaller, more focused modules?**
-  _Cohesion score 0.06116642958748222 - nodes in this community are weakly interconnected._
+- **Should `MetaPacket` be split into smaller, more focused modules?**
+  _Cohesion score 0.040336134453781515 - nodes in this community are weakly interconnected._
