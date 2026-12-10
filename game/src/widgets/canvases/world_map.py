@@ -62,6 +62,13 @@ class WorldMap(Canvas):
                              self.draw.coordinates(position) if show_position else ""))
             self.draw.map_crosshairs(self.hover_pos, rows, color("grid_numbers"), color("ocean"))
 
-        
+        def frame_key():
+            # The paths only grow by the latest position, so it stands in for them
+            buffer = self.buffer
+            return (buffer.get_position("in"), buffer.get_position("out"),
+                    buffer.get_bearing("in"), buffer.get_bearing("out"),
+                    repr(context.states.get("model_colors")), repr(context.states.get("model_sprites")))
+
         self.set_frame_callback(frame_callback)
+        self.frame_key = frame_key
         self.start_animation()

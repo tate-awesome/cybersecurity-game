@@ -35,5 +35,10 @@ class DefenderWorldMap(Canvas):
 
             self.draw.map_crosshairs(self.hover_pos, rows, color("text"), color("widget"))
 
+        def frame_key():
+            # The path only grows by its latest point, so it stands in for it
+            return self.map_buffer.get_latest("client_clean"), self.modbus.get_single("theta", "client_clean")
+
         self.set_frame_callback(frame_callback)
+        self.frame_key = frame_key
         self.start_animation()

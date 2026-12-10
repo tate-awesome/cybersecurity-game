@@ -457,3 +457,8 @@ class NetworkDiagramCanvas(Canvas):
 
         self.set_frame_callback(frame_callback)
         self.start_animation()
+
+    def paused_tick(self):
+        # Behind a modal: drop the arrows that arrived meanwhile, or they'd
+        # pile up and all draw at once in the frame after it closes
+        self.network.get_arrows_this_tick()

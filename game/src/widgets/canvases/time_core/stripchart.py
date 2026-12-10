@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QWidget
 from ....app_core import Context
 from .draw import Draw
 from .camera import Camera
+from ..core.canvas import behind_modal
 from collections.abc import Callable
 
 class StripChartBase(QWidget):
@@ -100,7 +101,12 @@ class StripChartBase(QWidget):
         # is only unique within one panel, and different panels (e.g. the variable
         # monitor and the network diagram) both start numbering their charts at row 0,
         # which previously made their callbacks silently overwrite each other.
-        self.context.animation_manager.add_callback(f"{self.__class__.__name__}_{id(self)}", self.update)
+        self.context.animation_manager.add_callback(f"{self.__class__.__name__}_{id(self)}", self.tick)
+
+    def tick(self):
+        '''Each animation frame: a repaint, but none while a modal is open over it (see behind_modal).'''
+        if not behind_modal(self):
+            self.update()
 
 
 

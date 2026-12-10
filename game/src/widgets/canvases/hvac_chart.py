@@ -7,6 +7,7 @@ from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
 
 from .figure_theme import follow_theme
+from .core.canvas import behind_modal
 
 
 class HVACChart(QWidget):
@@ -72,6 +73,9 @@ class HVACChart(QWidget):
         follow_theme(context.style, self._figure_canvas, [ax, heater_ax],
                      {self._room_line: "chart_1", self._second_line: "chart_2", self._heater_line: "hot"}, legend)
         self._figure_canvas.draw()
+        # The newest sample of each history as of the last redraw - matplotlib's
+        # draw is costly, so it's skipped while nothing new has arrived
+        self._last_key = None
 
     def histories(self) -> tuple[list, list, list]:
         '''The room, dashed-line and heater histories, each a list of (time, value).'''
@@ -84,9 +88,16 @@ class HVACChart(QWidget):
         self.context.animation_manager.remove_callback(f"{type(self).__name__}_{id(self)}")
 
     def redraw(self):
+        if behind_modal(self):
+            return
         room_history, second_history, heater_history = (
             history[-self.MAX_POINTS:] for history in self.histories()
         )
+        key = tuple((len(history), history[-1] if history else None)
+                    for history in (room_history, second_history, heater_history))
+        if key == self._last_key:
+            return
+        self._last_key = key
 
         if not room_history and not second_history and not heater_history:
             return

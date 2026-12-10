@@ -100,5 +100,12 @@ class House(Canvas):
             if sprite_enabled("indicator"):
                 self.draw.hvac_indicator(indicator_center, heater_commanded_by_controller, hotness, coldness, text)
 
+        def frame_key():
+            states = self.context.states
+            return (self.buffer.get_temperature("in"), self.buffer.get_temperature("out"),
+                    self.buffer.get_heater("in"), self.buffer.get_heater("out"),
+                    repr(states.get("model_colors")), repr(states.get("model_sprites")))
+
         self.set_frame_callback(frame_callback)
+        self.frame_key = frame_key
         self.start_animation()

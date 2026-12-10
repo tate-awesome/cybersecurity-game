@@ -2,12 +2,22 @@ import time
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPainter
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QApplication, QWidget
 
 from ....app_core import Context
 from .draw import Draw
 from .camera import Camera
 from collections.abc import Callable
+
+def behind_modal(widget: QWidget) -> bool:
+    '''
+    Whether a modal window (see ModalWindow) is open over this widget's -
+    it's dimmed and blocked behind it then, so its animation needn't repaint.
+    A widget inside the modal itself keeps going.
+    '''
+    modal = QApplication.activeModalWidget()
+    return modal is not None and widget.window() is not modal
+
 
 class Canvas(QWidget):
     '''
@@ -60,6 +70,15 @@ class Canvas(QWidget):
         self.hover_pos = None
         self.setMouseTracking(True)
 
+        # Optional: a cheap snapshot of everything frame_callback draws from
+        # (latest values, settings...). Given one, a tick repaints only when
+        # it (or the hover position) differs from the last - see tick.
+        # Camera moves, resizes and theme changes repaint on their own.
+        self.frame_key: Callable[[], object] | None = None
+        self._last_key: object = None
+        context.style.signals.changed.connect(self.update)
+        context.style.signals.edited.connect(self.update)
+
 
 # --------------------------------------------------------------------------------------------------------------------------
 #                                                       Animation Controls
@@ -94,7 +113,25 @@ class Canvas(QWidget):
     def start_animation(self, framerate_ms: float = 50):
         self.framerate_ms = framerate_ms
         self.do_animation_loop = True
-        self.context.animation_manager.add_callback(f"{self.__class__.__name__}_{id(self)}", self.update)
+        self.context.animation_manager.add_callback(f"{self.__class__.__name__}_{id(self)}", self.tick)
+
+    def tick(self):
+        '''
+        Each animation frame: schedules a repaint - unless a modal is open
+        over it (see paused_tick), or it has a frame_key that hasn't changed.
+        '''
+        if behind_modal(self):
+            self.paused_tick()
+            return
+        if self.frame_key is not None:
+            key = (self.frame_key(), self.hover_pos)
+            if key == self._last_key:
+                return
+            self._last_key = key
+        self.update()
+
+    def paused_tick(self):
+        '''Each frame skipped behind a modal - for a canvas whose frames consume something that would otherwise pile up.'''
 
 
     def stop_animation(self):
