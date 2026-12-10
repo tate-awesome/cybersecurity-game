@@ -1,29 +1,29 @@
 # Graph Report - cybersecurity-game  (2026-12-10)
 
 ## Corpus Check
-- 350 files · ~285,599 words
+- 350 files · ~285,854 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .ino 8, .pcap 5, .pcapng 4)
 
 ## Summary
-- 5149 nodes · 10307 edges · 280 communities (94 shown, 186 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 519 edges (avg confidence: 0.88)
+- 5152 nodes · 10314 edges · 283 communities (90 shown, 193 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 520 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f06c6894`
+- Built from commit: `ab145fe4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - .__init__
 - .card
-- buffer_manager.py
-- MetaPacket
-- .material
+- Process
+- .get
+- DockArea
 - confirm_dialog
 - describe.py
-- math
+- geometry.py
 - Report
 - _ZoomButton
 - Footer
@@ -31,53 +31,52 @@
 - Panes
 - ap_commands.py
 - ._build_stylesheet
-- .fill_base
+- VisualPalette
 - NetworkMesh
-- Visual
+- ConfigEditor
 - VisualBackground
-- WrapLayout
+- FlowLayout
 - SessionRecorder
 - WorkspaceSorter
 - Toast
 - SettingsSection
 - DefenderStatusBuffer
-- .apply_theme
 - PacketColumnsModal
 - AttackHMI_relay_ramp_attack.py
 - FindBar
-- DragPayload
+- filter_overlay.py
 - Style
-- Buffer
+- .__init__
 - GuideModal
 - Draw
-- ConfigEditor
+- ButtonModal
+- overlay.py
 - _DrawerLayout
 - LocalizationManager
-- .save_theme
 - config_editor.py
 - WifiForm
-- filter_overlay.py
+- compile_filter
 - WifiBaseClass
 - HVACChart
 - QWidget
-- leaf_of
+- paint_panel
 - LayoutEditor
 - CombinedTable
 - _DressedWidgets
 - Preferences
-- Packet
-- frame_callback
+- .field_options
+- PanelButton
 - HostModal
 - Performance
-- themes.py
+- style.py
 - wifi_windows.py
-- TabStrip
+- ButtonGroup
 - Modify
 - KeyBinds
-- Router
+- .add_setting_row
 - Builder
-- App
-- Rows
+- app.py
+- .restyle
 - .leaf
 - Meter
 - SlidersForm
@@ -93,19 +92,18 @@
 - ContextManager
 - SettingsPage
 - DragHandle
-- link_info
+- ListZone
 - ElidingLabel
-- FlowLayout
-- VisualPalette
-- _Indicator
-- record_schema.py
+- DropZone
+- .color
+- ShiftWheel
+- time
 - Draw
-- FadeIn
+- FadeOut
 - MapBuffer
 - PauseMenu
-- BaseForm
-- WindowControls
-- NewWorkspaceDialog
+- .show_toast
+- .build_tabs
 - Camera
 - NoteBrowser
 - VectorField
@@ -113,34 +111,33 @@
 - .build_summary
 - MaterialEditorPopup
 - FilterError
-- QWidget
+- Rows
+- blurred_shape
 - FooterModal
 - SummaryDrawer
-- .collect
 - Json
 - ._draw_text
 - ComboColumn
 - .columnconfigure
 - _Grip
 - ToggleButton
-- ModbusBuffer
-- _Chip
+- MetaPacket
+- .collect
 - MainWindow
-- ShiftWheel
+- SmoothWheel
 - Scanlines
 - StripChartBase
-- KalmanToggleForm
+- TabStrip
 - .fill
-- QWidget
-- pause_menu.py
-- .slider
+- Router
+- .build_graphics_tab
 - FileStream
-- _SaveLayoutAsDefault
-- menu_bar.py
+- save_layout_as_default.py
+- MenuBar
 - Denier
 - QRect
 - Canvas
-- ClickManager
+- AnimationManager
 - PacketTreeview
 - Builder
 - NoteCache
@@ -152,25 +149,24 @@
 - NetFilterQueue
 - PopupWindow
 - MaterialEditor
-- .build_tabs
+- .new_tab
 - Builder
 - .add_deadspace
-- WorkspaceChip
-- .show_window
+- SectionCard
 - MitmTable
 - kind_color
-- AnimationManager
+- TextArea
 - APPoller
-- CallbackRegistry
+- .build_menu_bar_section
 - Wifi
 - time_core/transforms.py
+- columns_overlay.py
 - QuickChoice
 - widgets/__init__.py
-- file_dialog
 - Attack
 - Master
 - Slave
-- toasts.py
+- menu_bar.py
 - ToggleLightDarkMode
 - Overlay
 - NetFilterQueue
@@ -178,10 +174,8 @@
 - SettingsSection
 - Troubleshooting
 - screenshot.py
-- _Swallowed
-- _Gaps
+- bare_icon
 - Install NMap
-- Process
 - Developer Setup
 - NMap Scan Failed
 - Wi-Fi Control Unavailable
@@ -189,7 +183,7 @@
 - .save_current_page
 - .prepare_page_config
 - Toasts
-- Table
+- _RightZoneRoom
 - MetaStatus
 - Scrim
 - .authored_weights
@@ -203,16 +197,16 @@
 - Capture File Error
 - APConnectForm
 - DoS Attack Didn't Start
+- .build_description_tab
 - NFQ Error
-- Builder
+- _FollowResize
 - No Network Connection
-- DockArea
+- walk
 - Quick Setup
-- endpoints
 - No Wi-Fi Adapter
 - Sniffer Didn't Start
 - ModalWindow
-- hardware/nmap.py
+- sys
 - Wi-Fi Connection Failed
 - Network Not Found
 - No Saved Connection
@@ -220,7 +214,6 @@
 - .__init__
 - Wi-Fi Is Off
 - WinDivert Couldn't Open
-- save_layout_as_default.py
 - ChoiceList
 - 8. Workspace
 - docking.py
@@ -228,8 +221,8 @@
 - style_tables
 - InterfaceManager
 - 1. Title Page
-- style.py
-- FlagsForm
+- pyside6_qtcore
+- defender_flag_panel/_builder.py
 - NMapper
 - fade_in
 - .run_tool
@@ -241,7 +234,6 @@
 - 7. Footer
 - .__init__
 - GrowingButton
-- SavePacketColumnsAsDefault
 - CheckboxOverlay
 - 01_introduction.md
 - 01_navigating_the_app.md
@@ -261,11 +253,10 @@
 - 13_action_record_replay.md
 - 14_helper_process.md
 - 15_removed_could_return.md
-- .build_description_tab
-- .play
-- HideEffect
-- shorten_line
-- zoom_and_pan
+- ModeForm
+- SelectRegisterPreset
+- .button
+- DenseMesh
 
 ## God Nodes (most connected - your core abstractions)
 1. `ContextManager` - 143 edges
@@ -274,8 +265,8 @@
 4. `Overlay` - 75 edges
 5. `ConfigEditor` - 62 edges
 6. `BaseForm` - 62 edges
-7. `Footer` - 59 edges
-8. `MetaPacket` - 57 edges
+7. `MetaPacket` - 59 edges
+8. `Footer` - 59 edges
 9. `MenuBar` - 56 edges
 10. `DockArea` - 54 edges
 
@@ -308,39 +299,31 @@
 - 5-file cycle: `game/src/network/buffer/__init__.py -> game/src/network/buffer/buffer_manager.py -> game/src/network/buffer/channels/__init__.py -> game/src/network/buffer/channels/submarine_model.py -> game/src/network/buffer/meta_packet.py -> game/src/network/buffer/__init__.py`
 - 5-file cycle: `game/src/network/buffer/__init__.py -> game/src/network/buffer/buffer_manager.py -> game/src/network/saved/__init__.py -> game/src/network/saved/file_stream.py -> game/src/network/buffer/meta_packet.py -> game/src/network/buffer/__init__.py`
 
-## Communities (280 total, 186 thin omitted)
+## Communities (283 total, 193 thin omitted)
 
 ### Community 0 - ".__init__"
 Cohesion: 0.33
 Nodes (3): frame_callback(), sprite(), sprite_enabled()
 
-### Community 2 - "buffer_manager.py"
-Cohesion: 0.06
-Nodes (3): StatusBuffer, _resolve_local_mac(), NetFilterQueueBaseClass
-
-### Community 3 - "MetaPacket"
-Cohesion: 0.07
-Nodes (4): Channel, Transaction, TransactionManager, MetaPacket
+### Community 2 - "Process"
+Cohesion: 0.05
+Nodes (7): flush(), flush_all(), run(), Buffer, Sniffer, ProcessManager, Process
 
 ### Community 7 - "confirm_dialog"
-Cohesion: 0.06
-Nodes (10): ClearSavedWorkspaceInputs, DeleteAllUserData, DeleteAllWorkspaceSavedData, ask_to_quit(), QuitApplication, RefreshCurrentPage, ResetCurrentPageToDefaults, ResetSavedWorkspaceLayout (+2 more)
+Cohesion: 0.05
+Nodes (11): ClearSavedWorkspaceInputs, DeleteAllUserData, DeleteAllWorkspaceSavedData, SavePacketColumnsAsDefault, ask_to_quit(), QuitApplication, RefreshCurrentPage, ResetCurrentPageToDefaults (+3 more)
 
 ### Community 8 - "describe.py"
-Cohesion: 0.13
-Nodes (6): modbus_function(), modbus_info(), modbus_summary(), name(), register_values(), tags()
+Cohesion: 0.07
+Nodes (30): dhcp_type(), dns_answers(), dns_question(), endpoints(), frame_kind(), handshake_message(), info(), is_dot11_control() (+22 more)
 
-### Community 9 - "math"
+### Community 9 - "geometry.py"
 Cohesion: 0.09
-Nodes (11): draw_vessel(), gradient_points(), affine(), apply_scale_about(), get_arc_points(), get_bearing(), rotate(), scale() (+3 more)
+Nodes (11): affine(), apply_scale_about(), get_arc_points(), get_bearing(), rotate(), scale(), translate(), padded_fit_uniform() (+3 more)
 
 ### Community 11 - "_ZoomButton"
 Cohesion: 0.17
 Nodes (4): ResetZoom, _ZoomButton, ZoomIn, ZoomOut
-
-### Community 13 - "FilterModal"
-Cohesion: 0.08
-Nodes (3): FilterModal, label_key(), value_key()
 
 ### Community 14 - "Panes"
 Cohesion: 0.10
@@ -350,137 +333,145 @@ Nodes (3): _SashCorners, _SashLight, Panes
 Cohesion: 0.07
 Nodes (33): api_data(), dashboard(), _parse_packet(), receive_data(), send_command(), set_encryption(), set_target(), status() (+25 more)
 
-### Community 18 - ".fill_base"
-Cohesion: 0.13
-Nodes (5): paint_abyss(), paint_noise_gradient(), paint_plasma(), _paint_through(), value_noise()
-
-### Community 20 - "Visual"
+### Community 18 - "VisualPalette"
 Cohesion: 0.08
-Nodes (3): Visual, DenseMesh, Proximity
+Nodes (9): draw_vessel(), paint_abyss(), paint_noise_gradient(), paint_plasma(), _paint_through(), value_noise(), Visual, VisualPalette (+1 more)
+
+### Community 22 - "FlowLayout"
+Cohesion: 0.05
+Nodes (4): FlowLayout, WrapLayout, _Gaps, Builder
+
+### Community 23 - "SessionRecorder"
+Cohesion: 0.07
+Nodes (3): RecordFilter, RetentionPolicy, SessionRecorder
 
 ### Community 24 - "WorkspaceSorter"
-Cohesion: 0.09
-Nodes (6): SectionCard, WorkspaceSorter, delete(), create(), rename(), ListZone
+Cohesion: 0.10
+Nodes (4): WorkspaceSorter, delete(), create(), rename()
 
 ### Community 26 - "SettingsSection"
-Cohesion: 0.08
-Nodes (7): copy(), checked_value(), is_checked(), SettingsSection, save(), save(), on_change()
+Cohesion: 0.10
+Nodes (6): checked_value(), is_checked(), SettingsSection, save(), save(), on_change()
 
 ### Community 27 - "DefenderStatusBuffer"
-Cohesion: 0.07
-Nodes (4): DefenderMapBuffer, APCommand, DefenderStatusBuffer, _PollUnpacker
+Cohesion: 0.09
+Nodes (3): APCommand, DefenderStatusBuffer, _PollUnpacker
 
 ### Community 29 - "PacketColumnsModal"
-Cohesion: 0.09
-Nodes (8): RowZone, column_category(), column_position(), is_column_available(), PacketColumnsModal, autosave(), shown_columns(), tray_columns()
+Cohesion: 0.13
+Nodes (4): RowZone, column_category(), PacketColumnsModal, autosave()
 
 ### Community 31 - "FindBar"
 Cohesion: 0.09
 Nodes (3): FindBar, walk(), FindField
 
-### Community 32 - "DragPayload"
-Cohesion: 0.08
-Nodes (3): BinZone, DragPayload, DropZone
+### Community 32 - "filter_overlay.py"
+Cohesion: 0.18
+Nodes (10): conjugate(), empty_state(), Field, join_pair(), normal_value(), quote(), split_outside_quotes(), split_pair() (+2 more)
 
-### Community 34 - "Buffer"
+### Community 34 - ".__init__"
 Cohesion: 0.08
-Nodes (7): flush(), flush_all(), run(), Buffer, Notice, RetentionPolicy, read()
+Nodes (3): DefenderMapBuffer, HouseBuffer, StatusBuffer
 
 ### Community 35 - "GuideModal"
 Cohesion: 0.07
 Nodes (4): Chapter, GuideBook, GuideModal, heading_blocks()
 
+### Community 37 - "ButtonModal"
+Cohesion: 0.11
+Nodes (6): EditModelStyle, EditStripChartStyle, EditWorkspaceAvailability, RefreshAndCloseOverlay, SettingsOverlayButton, ButtonModal
+
+### Community 38 - "overlay.py"
+Cohesion: 0.29
+Nodes (4): _reopen_key(), reopen_overlays(), _shown_triggers(), take_open_overlays()
+
 ### Community 42 - "config_editor.py"
-Cohesion: 0.09
-Nodes (12): delete_workspace(), drop_unused_labels(), make_workspace(), relist_workspace(), rename_workspace(), workspace_folder(), workspace_labels(), workspace_name_problems() (+4 more)
+Cohesion: 0.05
+Nodes (17): delete_workspace(), DeleteWorkspaceDialog, drop_unused_labels(), make_workspace(), NewWorkspaceDialog, relist_workspace(), rename_workspace(), RenameWorkspaceDialog (+9 more)
 
 ### Community 43 - "WifiForm"
 Cohesion: 0.11
 Nodes (4): set_enabled(), set_read_only(), set_text(), WifiForm
 
-### Community 44 - "filter_overlay.py"
-Cohesion: 0.18
-Nodes (8): conjugate(), empty_state(), join_pair(), quote(), split_pair(), to_state(), unquote(), tooltip()
+### Community 44 - "compile_filter"
+Cohesion: 0.16
+Nodes (8): compile_filter(), build(), between(), side(), end(), end_matches(), nickname(), is_broadcast()
 
 ### Community 46 - "HVACChart"
 Cohesion: 0.08
 Nodes (4): DefenderHVACChart, follow_theme(), HVACChart, SniffedHVACChart
 
 ### Community 47 - "QWidget"
-Cohesion: 0.07
-Nodes (6): _LentPlaceholder, paint_mark(), PeekArrow, _SideStrip, _SideTitle, TabbedPane
+Cohesion: 0.06
+Nodes (8): bar_inset(), _LentPlaceholder, minimized_thickness(), paint_mark(), PeekArrow, _SideStrip, _SideTitle, TabbedPane
 
-### Community 53 - "Packet"
-Cohesion: 0.23
-Nodes (12): dhcp_type(), dns_answers(), dns_question(), frame_kind(), info(), payload_length(), ports(), service() (+4 more)
+### Community 48 - "paint_panel"
+Cohesion: 0.10
+Nodes (3): _Peek, paint_panel(), surface_shadow()
 
-### Community 54 - "frame_callback"
-Cohesion: 0.15
-Nodes (9): _edge_distance(), display_name(), draw_arrow(), draw_chip(), draw_label(), frame_callback(), label_size(), place() (+1 more)
+### Community 50 - "CombinedTable"
+Cohesion: 0.05
+Nodes (15): _edge_distance(), display_name(), draw_arrow(), draw_chip(), draw_label(), frame_callback(), label_size(), place() (+7 more)
+
+### Community 54 - "PanelButton"
+Cohesion: 0.12
+Nodes (6): PanelButton, ChooseShownDefenderFlagForms, ChooseShownDefenderModbusForms, ChooseShownModbusTableForms, ChooseShownNetworkActionForms, ChooseShownPacketConsoleColumns
 
 ### Community 55 - "HostModal"
 Cohesion: 0.15
 Nodes (5): HostModal, autosave(), autosave(), reset_all(), shown()
 
-### Community 57 - "themes.py"
+### Community 57 - "style.py"
 Cohesion: 0.11
-Nodes (9): button_radius(), is_hex(), _old_palette(), read_gradient(), read_theme(), resolve_materials(), shade(), style_setting() (+1 more)
+Nodes (12): button_radius(), gradient_points(), is_hex(), mode_info(), _old_palette(), read_gradient(), read_theme(), resolve_materials() (+4 more)
 
 ### Community 58 - "wifi_windows.py"
 Cohesion: 0.06
 Nodes (22): DOT11_SSID, GUID, _guid_bytes(), _list_item(), Wifi, finish(), on_notification(), on_notification() (+14 more)
 
-### Community 67 - ".leaf"
+### Community 59 - "ButtonGroup"
+Cohesion: 0.05
+Nodes (4): ButtonGroup, offered_sections(), align_labels(), Section
+
+### Community 65 - "app.py"
+Cohesion: 0.08
+Nodes (8): App, FadeIn, covered(), settle(), uncovered(), PopupEntrance, WindowReveal, __getattr__()
+
+### Community 66 - ".restyle"
 Cohesion: 0.13
-Nodes (3): add(), click(), sync()
+Nodes (3): _ComboLists, _StyledComboItems, StyleSignals
 
 ### Community 69 - "SlidersForm"
 Cohesion: 0.14
 Nodes (3): ShiftWheelSlider, SlidersForm, slider_callback()
 
 ### Community 71 - "PacketBuffer"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (4): _default_gateway_ip(), _is_global(), NetworkGraph, PacketBuffer
 
 ### Community 80 - "ContextManager"
-Cohesion: 0.09
-Nodes (6): ContextManager, DefenderWorldMap, House, align_decimals(), format_number(), fraction_width()
+Cohesion: 0.08
+Nodes (19): ContextManager, DefenderWorldMap, House, WorldMap, form_order(), BaseForm, HVACSlidersForm, SubmarineSlidersForm (+11 more)
 
-### Community 83 - "link_info"
-Cohesion: 0.16
-Nodes (9): handshake_message(), is_dot11_control(), is_filler(), is_lldp(), link_info(), link_summary(), meaningful_layer(), protocol() (+1 more)
+### Community 88 - "time"
+Cohesion: 0.12
+Nodes (14): link_of(), action(), decode(), dumps(), header(), mark(), packet(), packet_from_meta() (+6 more)
 
-### Community 88 - "record_schema.py"
-Cohesion: 0.16
-Nodes (10): link_of(), action(), decode(), dumps(), header(), mark(), packet(), packet_from_meta() (+2 more)
-
-### Community 90 - "FadeIn"
-Cohesion: 0.14
-Nodes (3): DesktopFade, FadeIn, FadeOut
-
-### Community 93 - "BaseForm"
-Cohesion: 0.04
-Nodes (10): BaseForm, ModeForm, APTunnelForm, ArpForm, DosForm, EncryptionForm, KalmanForm, NFQForm (+2 more)
-
-### Community 94 - "WindowControls"
-Cohesion: 0.07
-Nodes (6): CornerControls, SquareButtons, _Strip, toggle_maximized(), WindowControls, WindowDrag
-
-### Community 95 - "NewWorkspaceDialog"
-Cohesion: 0.15
-Nodes (3): DeleteWorkspaceDialog, NewWorkspaceDialog, RenameWorkspaceDialog
+### Community 92 - "PauseMenu"
+Cohesion: 0.05
+Nodes (5): _Dim, _Drawer, _FollowResize, _OnHide, PauseMenu
 
 ### Community 99 - "palette_generator.py"
 Cohesion: 0.24
 Nodes (9): _at_lightness(), borders(), contrast(), generate(), _hex(), _hls(), inset(), lightness() (+1 more)
 
 ### Community 102 - "FilterError"
-Cohesion: 0.18
-Nodes (7): Field, FilterError, normal_value(), parse(), Parser, split_outside_quotes(), tokenize()
+Cohesion: 0.25
+Nodes (4): FilterError, parse(), Parser, tokenize()
 
-### Community 103 - "QWidget"
-Cohesion: 0.11
-Nodes (3): is_switch(), SettingCell, TopLayout
+### Community 108 - "Json"
+Cohesion: 0.08
+Nodes (4): Json, _dialog_parent(), file_dialog(), Paths
 
 ### Community 112 - "_Grip"
 Cohesion: 0.15
@@ -490,73 +481,77 @@ Nodes (3): _Grip, _SashGrip, _ShadowWatch
 Cohesion: 0.05
 Nodes (7): ToggleButton, PausePacketConsole, StreamIncomingPacketsToMcap, ToggleDebugLabels, ToggleFullscreen, ToggleNetworkGraphRingView, ToggleStripChartAutoFit
 
+### Community 114 - "MetaPacket"
+Cohesion: 0.06
+Nodes (6): Channel, ModbusBuffer, MetaPacket, _resolve_local_mac(), NetFilterQueueBaseClass, NetworkDiagramCanvas
+
 ### Community 116 - "MainWindow"
 Cohesion: 0.07
 Nodes (3): MainWindow, NativeFrame, WindowEdges
-
-### Community 121 - "KalmanToggleForm"
-Cohesion: 0.23
-Nodes (3): HVACKalmanToggleForm, KalmanToggleForm, SubmarineKalmanToggleForm
 
 ### Community 122 - ".fill"
 Cohesion: 0.23
 Nodes (9): page_tokens(), build_nav(), go(), on_filter(), refresh(), render(), shown(), start() (+1 more)
 
-### Community 123 - "QWidget"
+### Community 123 - "Router"
+Cohesion: 0.07
+Nodes (5): Router, HideEffect, Layer, PageTransition, TransitionOverlay
+
+### Community 127 - "save_layout_as_default.py"
 Cohesion: 0.17
-Nodes (3): Layer, PageTransition, TransitionOverlay
+Nodes (4): _SaveLayoutAsDefault, SaveLayoutShapeAsDefault, SaveLayoutWeightsAsDefault, message()
 
-### Community 124 - "pause_menu.py"
+### Community 130 - "QRect"
 Cohesion: 0.08
-Nodes (6): OpenPauseMenu, ToggleBookmark, _Dim, _Drawer, _FollowResize, _OnHide
+Nodes (3): _Chip, _DropPreview, DropTarget
 
-### Community 128 - "menu_bar.py"
-Cohesion: 0.04
-Nodes (13): ShowHelpMessage, bare_icon(), _FollowResize, global_buttons(), icon_button(), MenuBar, _RightZoneRoom, bar_button_height() (+5 more)
+### Community 132 - "AnimationManager"
+Cohesion: 0.06
+Nodes (4): AnimationManager, CallbackRegistry, ClickManager, _GlobalClickFilter
 
-### Community 133 - "PacketTreeview"
-Cohesion: 0.05
-Nodes (9): compile_filter(), build(), between(), side(), end(), end_matches(), nickname(), is_broadcast() (+1 more)
+### Community 136 - "Replay"
+Cohesion: 0.07
+Nodes (3): Notice, Replay, read()
 
 ### Community 140 - "VariableModal"
 Cohesion: 0.20
 Nodes (3): VariableModal, autosave(), reset_all()
 
-### Community 148 - "WorkspaceChip"
-Cohesion: 0.16
-Nodes (3): CategoryChip, checkbox(), WorkspaceChip
+### Community 148 - "SectionCard"
+Cohesion: 0.11
+Nodes (4): CategoryChip, checkbox(), SectionCard, WorkspaceChip
 
 ### Community 151 - "kind_color"
-Cohesion: 0.13
-Nodes (5): status(), kind_color(), clicked(), sheet(), session_stamp()
+Cohesion: 0.22
+Nodes (3): kind_color(), sheet(), session_stamp()
 
 ### Community 155 - "Wifi"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (11): _in_nm_context(), Wifi, finish(), on_activated(), on_state_changed(), on_timeout(), cached(), finish() (+3 more)
 
 ### Community 156 - "time_core/transforms.py"
 Cohesion: 0.17
 Nodes (6): choose_time_step(), decimals_for_step(), format_max_decimals(), format_tick(), nice_number(), nice_ticks()
 
+### Community 157 - "columns_overlay.py"
+Cohesion: 0.29
+Nodes (4): column_position(), is_column_available(), shown_columns(), tray_columns()
+
 ### Community 158 - "QuickChoice"
-Cohesion: 0.06
-Nodes (8): ButtonGroup, offered_sections(), align_labels(), QuickChoice, SelectBackground, SelectColorTheme, Section, background_choices()
+Cohesion: 0.08
+Nodes (4): QuickChoice, SelectBackground, SelectColorTheme, background_choices()
 
 ### Community 159 - "widgets/__init__.py"
-Cohesion: 0.05
-Nodes (20): NetworkDiagramCanvas, StripChart, bar_inset(), minimized_thickness(), form_order(), Scrollable, TextArea, panel() (+12 more)
+Cohesion: 0.08
+Nodes (8): StripChart, Scrollable, panel(), Builder, Builder, Builder, Panel, Builder
 
 ### Community 161 - "Attack"
 Cohesion: 0.18
 Nodes (3): Attack, PreAttack, toggle_IP_Forward
 
-### Community 165 - "toasts.py"
-Cohesion: 0.10
-Nodes (8): PopupEntrance, NotFound, _reopen_key(), reopen_overlays(), _shown_triggers(), take_open_overlays(), open_notice(), MarkdownModal
-
-### Community 167 - "Overlay"
-Cohesion: 0.04
-Nodes (8): EditModelStyle, EditStripChartStyle, EditWorkspaceAvailability, RefreshAndCloseOverlay, SelectRegisterPreset, SettingsOverlayButton, Overlay, ButtonModal
+### Community 165 - "menu_bar.py"
+Cohesion: 0.05
+Nodes (15): ToggleBookmark, global_buttons(), icon_button(), bar_button_height(), CornerControls, draw_window_bar_line(), SquareButtons, _Strip (+7 more)
 
 ### Community 169 - "IP Forwarding"
 Cohesion: 0.40
@@ -574,10 +569,6 @@ Nodes (3): copy_screenshot(), grab_window(), save_screenshot()
 Cohesion: 0.50
 Nodes (3): Fix, Install NMap, Still not found?
 
-### Community 177 - "Process"
-Cohesion: 0.06
-Nodes (3): Sniffer, ProcessManager, Process
-
 ### Community 178 - "Developer Setup"
 Cohesion: 0.25
 Nodes (7): 1. Install the tools, 2. Clone the repository, 3. Create the virtual environment, 4. Install the requirements, 5. Run the app, Check your setup, Developer Setup
@@ -594,10 +585,6 @@ Nodes (3): Linux, Wi-Fi Control Unavailable, Windows
 Cohesion: 0.25
 Nodes (7): Footer Items, GUI Terms, Index, Quick Settings, Testbed processor roles, Window Bar buttons - left to right, Window Bar buttons - right to left
 
-### Community 188 - "Table"
-Cohesion: 0.29
-Nodes (4): Table, fill_order(), key(), spread_order()
-
 ### Community 190 - "MetaStatus"
 Cohesion: 0.16
 Nodes (3): MetaStatus, NoticeContent, ToastCard
@@ -610,20 +597,16 @@ Nodes (3): valid(), walk(), walk()
 Cohesion: 0.22
 Nodes (6): graphify, Cyber-ICS Training Platform, Intended use, Prebuilt Windows exe, Repository layout, The game lives in [`game/`](game/)
 
-### Community 208 - "DockArea"
-Cohesion: 0.08
-Nodes (3): DockArea, visit(), drain_evenly()
+### Community 208 - "walk"
+Cohesion: 0.11
+Nodes (6): visit(), drain_evenly(), is_split(), tidy(), panel_ids(), walk()
 
 ### Community 209 - "Quick Setup"
 Cohesion: 0.29
 Nodes (6): 1. Get the app, 2. Device Setup, 3a. Linux, 3b. Windows, 4. Launch it, Quick Setup
 
-### Community 210 - "endpoints"
-Cohesion: 0.29
-Nodes (3): endpoints(), dissect(), hardware_addresses()
-
-### Community 214 - "hardware/nmap.py"
-Cohesion: 0.07
+### Community 214 - "sys"
+Cohesion: 0.05
 Nodes (7): build_name(), main(), write_build_info(), write_readme(), BuildInfo, git(), local_ip()
 
 ### Community 219 - ".__init__"
@@ -635,20 +618,20 @@ Cohesion: 0.33
 Nodes (5): 8. Workspace, Do, Notice, Panels, Why
 
 ### Community 228 - "docking.py"
-Cohesion: 0.14
-Nodes (16): add_tab(), find(), from_tree(), split(), is_split(), leaf(), move_panel(), new_id() (+8 more)
+Cohesion: 0.16
+Nodes (12): add_tab(), find(), from_tree(), split(), leaf(), move_panel(), new_id(), normalize() (+4 more)
 
 ### Community 229 - "important_buttons/__init__.py"
 Cohesion: 0.03
-Nodes (34): AbortAllNetworkActions, developer_text(), ImportantButton, open_in_browser(), ClearAllCapturedBufferData, ClearModbusAndModelData, ClearNetworkHosts, ClearPacketConsole (+26 more)
+Nodes (35): AbortAllNetworkActions, ImportantButton, open_in_browser(), ClearAllCapturedBufferData, ClearModbusAndModelData, ClearNetworkHosts, ClearPacketConsole, ConfigureThisWorkspace (+27 more)
 
 ### Community 232 - "1. Title Page"
 Cohesion: 0.40
 Nodes (4): 1. Title Page, Do, Notice, Why
 
-### Community 234 - "FlagsForm"
-Cohesion: 0.24
-Nodes (3): FlagsForm, HVACFlagsForm, SubmarineFlagsForm
+### Community 234 - "defender_flag_panel/_builder.py"
+Cohesion: 0.13
+Nodes (6): FlagsForm, HVACFlagsForm, SubmarineFlagsForm, HVACKalmanToggleForm, KalmanToggleForm, SubmarineKalmanToggleForm
 
 ### Community 238 - "2. Workspace Select Page"
 Cohesion: 0.40
@@ -678,33 +661,25 @@ Nodes (4): 7. Footer, Do, Notice, Why
 Cohesion: 0.09
 Nodes (3): TitleFooter, GrowingButton, TitleMenu
 
-### Community 251 - "CheckboxOverlay"
-Cohesion: 0.09
-Nodes (7): PanelButton, CheckboxOverlay, ChooseShownDefenderFlagForms, ChooseShownDefenderModbusForms, ChooseShownModbusTableForms, ChooseShownNetworkActionForms, ChooseShownPacketConsoleColumns
-
-### Community 273 - ".play"
-Cohesion: 0.60
-Nodes (3): covered(), settle(), uncovered()
-
 ## Knowledge Gaps
 - **108 isolated node(s):** `DOT11_SSID`, `WLAN_INTERFACE_INFO`, `WLAN_INTERFACE_INFO_LIST`, `WLAN_AVAILABLE_NETWORK`, `WLAN_AVAILABLE_NETWORK_LIST` (+103 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2190 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **186 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2192 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **193 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ContextManager` connect `ContextManager` to `menu_bar.py`, `buffer_manager.py`, `ClickManager`, `confirm_dialog`, `.reset_page`, `.reload_preferences`, `AnimationManager`, `QuickChoice`, `widgets/__init__.py`, `Style`, `Buffer`, `toasts.py`, `Overlay`, `LocalizationManager`, `config_editor.py`, `filter_overlay.py`, `screenshot.py`, `Process`, `Preferences`, `Performance`, `Toasts`, `KeyBinds`, `Router`, `InputManager`, `PacketBuffer`, `PageManager`, `open_favorite_page.py`, `save_layout_as_default.py`, `docking.py`, `important_buttons/__init__.py`, `style.py`, `Json`, `ShiftWheel`, `CheckboxOverlay`, `pause_menu.py`?**
-  _High betweenness centrality (0.246) - this node is a cross-community bridge._
+- **Why does `ContextManager` connect `ContextManager` to `Process`, `AnimationManager`, `confirm_dialog`, `geometry.py`, `VisualPalette`, `.reload_preferences`, `Wifi`, `.start_session`, `columns_overlay.py`, `widgets/__init__.py`, `filter_overlay.py`, `Style`, `ButtonModal`, `menu_bar.py`, `overlay.py`, `LocalizationManager`, `config_editor.py`, `screenshot.py`, `Preferences`, `PanelButton`, `Performance`, `style.py`, `Toasts`, `ButtonGroup`, `KeyBinds`, `InputManager`, `PageManager`, `open_favorite_page.py`, `ShiftWheel`, `docking.py`, `important_buttons/__init__.py`, `pyside6_qtcore`, `defender_flag_panel/_builder.py`, `.apply`, `Json`, `MetaPacket`, `SmoothWheel`, `Router`, `save_layout_as_default.py`?**
+  _High betweenness centrality (0.242) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `ContextManager` (e.g. with `AnimationManager` and `ClickManager`) actually correct?**
   _`ContextManager` has 16 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `DOT11_SSID`, `WLAN_INTERFACE_INFO`, `WLAN_INTERFACE_INFO_LIST` to the rest of the system?**
   _108 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `.card` be split into smaller, more focused modules?**
   _Cohesion score 0.10317460317460317 - nodes in this community are weakly interconnected._
-- **Why does `Style` connect `Style` to `menu_bar.py`, `.material`, `.lift_button`, `.theme_family`, `important_buttons/__init__.py`, `Overlay`, `style.py`, `.save_theme`, `toasts.py`, `open_favorite_page.py`, `ContextManager`, `._build_stylesheet`, `_DressedWidgets`, `ShiftWheel`, `.setting`, `themes.py`, `SettingsSection`, `.apply_theme`?**
+- **Why does `Style` connect `Style` to `.restyle`, `important_buttons/__init__.py`, `.theme_family`, `ButtonModal`, `menu_bar.py`, `pyside6_qtcore`, `Path`, `overlay.py`, `Overlay`, `open_favorite_page.py`, `ContextManager`, `._build_stylesheet`, `_DressedWidgets`, `.brush`, `style.py`, `SettingsSection`, `.start_session`?**
   _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Style` (e.g. with `ContextManager` and `SettingsSection`) actually correct?**
   _`Style` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **Should `buffer_manager.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06265664160401002 - nodes in this community are weakly interconnected._
+- **Should `Process` be split into smaller, more focused modules?**
+  _Cohesion score 0.048131080389144903 - nodes in this community are weakly interconnected._
