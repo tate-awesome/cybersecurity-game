@@ -2088,9 +2088,9 @@
     "semantic_hash": ""
   },
   "game/assets/guide/3_attacker_systems/01_overview.md": {
-    "mtime": 1796926775.0049067,
-    "seen": 1796927662.4207578,
-    "ast_hash": "136c4546259aa87a4c26baeed6d6bcff",
+    "mtime": 1796936421.205942,
+    "seen": 1796936705.0300791,
+    "ast_hash": "3690379496ec659a088e88b60119cc03",
     "semantic_hash": ""
   },
   "game/assets/guide/x_future_features/01_skill_tracking.md": {
@@ -2181,6 +2181,84 @@
     "mtime": 1796926775.0089068,
     "seen": 1796927662.420772,
     "ast_hash": "097eeb54d22591588dc18cda8caf2442",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/02_actions_panel.md": {
+    "mtime": 1796936445.3562195,
+    "seen": 1796936705.0300825,
+    "ast_hash": "6582f9b413d15b9e36dd97d81f3c9794",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/03_action_wifi.md": {
+    "mtime": 1796936467.114724,
+    "seen": 1796936705.0300846,
+    "ast_hash": "384c01591da668b58836bba172f18883",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/04_action_nmap.md": {
+    "mtime": 1796936486.005467,
+    "seen": 1796936705.0300858,
+    "ast_hash": "0506850c08385652cd5e72bd072aa1e8",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/05_action_arp.md": {
+    "mtime": 1796936506.2561605,
+    "seen": 1796936705.0300872,
+    "ast_hash": "24adad5e7f5e6d9a2574a0ddfa86050a",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/06_action_dos.md": {
+    "mtime": 1796936523.2550957,
+    "seen": 1796936705.0300882,
+    "ast_hash": "829e94b376a2394337fb897fd9f8f95f",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/07_action_sniff.md": {
+    "mtime": 1796936543.5538602,
+    "seen": 1796936705.0300894,
+    "ast_hash": "8c835ec93ea1bbffb3fc32591bf5a65c",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/08_action_nfq.md": {
+    "mtime": 1796936564.5726213,
+    "seen": 1796936705.0300906,
+    "ast_hash": "f0df3f386b771dc43bf7586fa40bce56",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/09_panel_packets.md": {
+    "mtime": 1796936588.7952423,
+    "seen": 1796936705.0300915,
+    "ast_hash": "10cdda661b616975d3fa5ea0eca044cb",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/10_panel_activity.md": {
+    "mtime": 1796936604.278387,
+    "seen": 1796936705.0300925,
+    "ast_hash": "c636d954aa2b848de8422c7d72a535c7",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/11_panel_hosts.md": {
+    "mtime": 1796936622.9413822,
+    "seen": 1796936705.0300937,
+    "ast_hash": "4f9efdc054dd8d5ef2b616afff6cf93b",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/12_panel_register_table.md": {
+    "mtime": 1796936645.7721906,
+    "seen": 1796936705.0300946,
+    "ast_hash": "b3ac196150f9ed44639df0eb1717d30a",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/13_panel_register_graphs.md": {
+    "mtime": 1796936663.15131,
+    "seen": 1796936705.030095,
+    "ast_hash": "891e1c03f0aa484bfb0291b78e33a37b",
+    "semantic_hash": ""
+  },
+  "game/assets/guide/3_attacker_systems/14_panel_system_model.md": {
+    "mtime": 1796936683.5743036,
+    "seen": 1796936705.030096,
+    "ast_hash": "af7c8dbaa71b04d075b75492cbc64aeb",
     "semantic_hash": ""
   }
 }
