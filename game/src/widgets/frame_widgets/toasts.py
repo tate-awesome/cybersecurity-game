@@ -1,6 +1,7 @@
 '''
 Status toasts: every status the network actions put (see
-network/buffer/notice.py) pops up at the top right, under the menu bar's
+network/buffer/notice.py) that the bell's filter lets through (see
+Toasts.filter - errors and reports, to start with) pops up at the top right, under the menu bar's
 bell - a plain status as written, an error as written with a link to its
 fix, a report as its one-line summary with a link to the report itself.
 
@@ -106,7 +107,8 @@ RETREAT_GAP_MS = SLIDE_DELAY_MS + MOVE_MS
 DROPDOWN_HEIGHT = 0.6
 # Statuses shown per page in the dropdown (see StatusBell.fill)
 DROPDOWN_PAGE_SIZE = 25
-# The dropdown's filter menu, in order: (label key, the kinds it shows)
+# The filter menu, in order: (label key, the kinds it shows) - it picks both
+# what pops up as a toast and what the bell's dropdown lists (see Toasts.filter)
 DROPDOWN_FILTERS: list[tuple[str, frozenset[str]]] = [
     ("status_toasts_filter_all", frozenset({"status", "error", "report"})),
     ("status_toasts_filter_errors", frozenset({"error"})),
@@ -114,6 +116,8 @@ DROPDOWN_FILTERS: list[tuple[str, frozenset[str]]] = [
     ("status_toasts_filter_errors_reports", frozenset({"error", "report"})),
     ("status_toasts_filter_statuses", frozenset({"status"})),
 ]
+# Errors and reports
+DEFAULT_FILTER = 3
 # Where the stack can sit - (vertical, horizontal) - and where it starts:
 # at the top right, under the bell beside Quick Settings. Dragged somewhere (see Toast.mouseReleaseEvent),
 # it's saved for that page in preferences' PAGE_ANCHORS_PREFERENCE
@@ -454,6 +458,9 @@ class Toasts(QObject):
         self.history: deque[MetaStatus] = deque(maxlen=HISTORY_SIZE)
         # Errors and reports since the bell's dropdown was last opened
         self.unseen = 0
+        # The filter (an index into DROPDOWN_FILTERS): which kinds are toasted,
+        # and listed in the dropdown - set from the dropdown, kept for the session
+        self.filter = DEFAULT_FILTER
         # Oldest first - top to bottom
         self.shown: list[Toast] = []
         # Toasts whose time is up, waiting their turn into the bell (see retire)
@@ -499,14 +506,20 @@ class Toasts(QObject):
             self.history.append(status)
             if watching:
                 continue
-            # One the stack has no room for goes straight to the bell, unseen
-            toasted = self.show_toast(status)
-            if status.kind != "status" or not toasted:
+            # One filtered out isn't toasted; one the stack has no room for
+            # goes straight to the bell, unseen
+            wanted = status.kind in self.kinds()
+            toasted = wanted and self.show_toast(status)
+            if status.kind != "status" or (wanted and not toasted):
                 self.unseen += 1
         if bell is not None:
             bell.update()
         if watching:
             bell.refresh_dropdown()
+
+    def kinds(self) -> frozenset[str]:
+        '''The status kinds the filter lets through.'''
+        return DROPDOWN_FILTERS[self.filter][1]
 
     def show_toast(self, status: MetaStatus) -> bool:
         '''Toasts status, if it fits in the stack (see STACK_HEIGHT) - whether it did.'''
@@ -722,9 +735,8 @@ class StatusBell(ImportantButton):
         self._pop: QVariantAnimation | None = None
         # The page menu bar it's on - set by it, which moves it (see MenuBar.place_bell)
         self.menu_bar = None
-        # The dropdown's current filter (an index into DROPDOWN_FILTERS) and
-        # page - the filter is kept between opens, the page resets on each open.
-        self._filter = 0
+        # The dropdown's current page - reset on each open (the filter is
+        # the session's - see Toasts.filter)
         self._page = 0
         self.dropdown = Overlay(context.root, context, self, self.fill, trigger_texts=False)
         # Rebuilds the open dropdown's page with the statuses since (set by fill)
@@ -803,8 +815,8 @@ class StatusBell(ImportantButton):
         '''
         The dropdown: a filter menu, then a page of DROPDOWN_PAGE_SIZE
         statuses (newest first, each on the card its toast had - see
-        ToastCard), then a page navigator. The filter and page are kept on
-        the bell (see __init__), so changing either rebuilds the page in
+        ToastCard), then a page navigator. The filter is kept on Toasts and
+        the page on the bell (see __init__), so changing either rebuilds the page in
         place (see render) rather than reopening - as does a status coming
         in while it's open (see refresh_dropdown), on top, at the page it's on.
         '''
@@ -825,7 +837,7 @@ class StatusBell(ImportantButton):
         combo.setFont(style.get_font())
         for key, _ in DROPDOWN_FILTERS:
             combo.addItem(labels.get(key))
-        combo.setCurrentIndex(min(self._filter, len(DROPDOWN_FILTERS) - 1))
+        combo.setCurrentIndex(min(self.context.toasts.filter, len(DROPDOWN_FILTERS) - 1))
         filter_layout.addWidget(combo, 1)
         filter_row.setFixedWidth(TOAST_WIDTH)
         overlay.layout().addWidget(filter_row)
@@ -851,7 +863,7 @@ class StatusBell(ImportantButton):
         width = {"px": TOAST_WIDTH}
 
         def shown() -> list[MetaStatus]:
-            kinds = DROPDOWN_FILTERS[self._filter][1]
+            kinds = self.context.toasts.kinds()
             return [status for status in statuses if status.kind in kinds]
 
         def go(page: int):
@@ -925,7 +937,7 @@ class StatusBell(ImportantButton):
             nav_row.addStretch()
 
         def on_filter(index: int):
-            self._filter = index
+            self.context.toasts.filter = index
             self._page = 0
             render()
 
