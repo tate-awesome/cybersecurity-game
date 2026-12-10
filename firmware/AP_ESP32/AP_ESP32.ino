@@ -633,28 +633,29 @@ String buildConfigPage() {
     <body>
       <div class="page-wrap">
 
+        <!-- Operation Mode banner — the one shared control that decides
+             which model is live. Kept above the tabs so it stays visible on
+             both the Submarine and HVAC tabs. Only one model runs at a time. -->
+        <div class="card mode-banner" style="margin-bottom:16px;">
+          <div class="mode-banner-text">
+            <strong>Operation Mode</strong> — <span id="stat-mode">—</span>.
+            The AP runs <strong>one model at a time</strong>; switching modes
+            hands control to the other model and its tab.
+          </div>
+          <button class="btn-mode" id="mode-toggle-btn" onclick="toggleMode()">Switch</button>
+        </div>
+
         <div class="tab-bar">
-          <button class="tab-btn active" id="tab-btn-system" onclick="showTab('system')">System Parameters</button>
+          <button class="tab-btn active" id="tab-btn-submarine" onclick="showTab('submarine')">Submarine</button>
+          <button class="tab-btn" id="tab-btn-hvac" onclick="showTab('hvac')">HVAC</button>
           <button class="tab-btn" id="tab-btn-network" onclick="showTab('network')">Network Details</button>
         </div>
 
-        <!-- ══════════════════ TAB: System Parameters ══════════════════ -->
-        <div class="tab-panel active" id="tab-system">
-
-          <!-- Operation Mode banner — the one shared control that decides
-               which model below is live. Only one model runs at a time. -->
-          <div class="card mode-banner" style="margin-bottom:16px;">
-            <div class="mode-banner-text">
-              <strong>Operation Mode</strong> — <span id="stat-mode">—</span>.
-              The AP runs <strong>one model at a time</strong>; switching modes
-              hands control to the other model and its targeting parameters below.
-            </div>
-            <button class="btn-mode" id="mode-toggle-btn" onclick="toggleMode()">Switch</button>
-          </div>
-
+        <!-- ══════════════════ TAB: Submarine ══════════════════ -->
+        <div class="tab-panel active" id="tab-submarine">
           <div class="layout">
 
-            <!-- Left column: Submarine Model -->
+            <!-- Submarine Model -->
             <div class="column">
               <div class="card model-card" id="model-submarine">
                 <div class="header">
@@ -735,8 +736,14 @@ String buildConfigPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Right column: HVAC Model -->
+        <!-- ══════════════════ TAB: HVAC ══════════════════ -->
+        <div class="tab-panel" id="tab-hvac">
+          <div class="layout">
+
+            <!-- HVAC Model -->
             <div class="column">
               <!-- ── HVAC Targeting (TEMPORARY test tool) ──
                    This card exists only to verify HVAC_Client/HVAC_Server
@@ -926,10 +933,10 @@ String buildConfigPage() {
 
         // ── Tab switching ──────────────────────────────────────────
         function showTab(name) {
-          document.getElementById('tab-system').classList.toggle('active', name === 'system');
-          document.getElementById('tab-network').classList.toggle('active', name === 'network');
-          document.getElementById('tab-btn-system').classList.toggle('active', name === 'system');
-          document.getElementById('tab-btn-network').classList.toggle('active', name === 'network');
+          ['submarine', 'hvac', 'network'].forEach(function (n) {
+            document.getElementById('tab-' + n).classList.toggle('active', name === n);
+            document.getElementById('tab-btn-' + n).classList.toggle('active', name === n);
+          });
         }
 
         // ── Toast helper ──────────────────────────────────────────
