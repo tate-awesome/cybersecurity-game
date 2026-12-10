@@ -221,7 +221,7 @@ String buildConfigPage() {
           display: flex;
           gap: 16px;
           width: 100%;
-          max-width: 960px;
+          max-width: 1200px;
           flex-wrap: wrap;
         }
 
@@ -254,7 +254,7 @@ String buildConfigPage() {
 
         h1 {
           font-size: 1.1rem;
-          color: #e94560;
+          color: #1d4ed8;
           letter-spacing: 0.5px;
         }
 
@@ -270,7 +270,7 @@ String buildConfigPage() {
           font-size: 0.70rem;
           text-transform: uppercase;
           letter-spacing: 1.5px;
-          color: #e94560;
+          color: #1d4ed8;
           margin-bottom: 12px;
           margin-top: 20px;
         }
@@ -299,7 +299,7 @@ String buildConfigPage() {
           transition: border-color 0.2s;
         }
 
-        input:focus { border-color: #e94560; }
+        input:focus { border-color: #1d4ed8; }
         input::placeholder { color: #444; }
 
         .btn {
@@ -316,10 +316,10 @@ String buildConfigPage() {
 
         .btn-mode {
           padding: 3px 10px;
-          border: 1px solid #e94560;
+          border: 1px solid #1d4ed8;
           border-radius: 6px;
           background: transparent;
-          color: #e94560;
+          color: #1d4ed8;
           font-size: 0.72rem;
           font-weight: 600;
           cursor: pointer;
@@ -327,12 +327,12 @@ String buildConfigPage() {
           transition: background 0.2s, color 0.2s;
         }
         .btn-mode:hover {
-          background: #e94560;
+          background: #1d4ed8;
           color: #fff;
         }
 
         .btn:active { transform: scale(0.98); }
-        .btn-primary { background: #e94560; color: #fff; margin-top: 20px; }
+        .btn-primary { background: #1d4ed8; color: #fff; margin-top: 20px; }
         .btn-primary:hover { opacity: 0.9; }
         .btn-secondary { background: #0f3460; color: #e0e0e0; margin-top: 8px; }
         .btn-secondary:hover { opacity: 0.85; }
@@ -340,7 +340,7 @@ String buildConfigPage() {
         .toast {
           display: none;
           background: #0f3460;
-          border-left: 3px solid #e94560;
+          border-left: 3px solid #1d4ed8;
           border-radius: 6px;
           padding: 9px 12px;
           font-size: 0.82rem;
@@ -366,7 +366,7 @@ String buildConfigPage() {
         .stat-value {
           font-size: 1.4rem;
           font-weight: 700;
-          color: #e94560;
+          color: #1d4ed8;
           line-height: 1.2;
         }
 
@@ -391,7 +391,7 @@ String buildConfigPage() {
         .status-key { color: #888; }
         .status-val { color: #e0e0e0; font-weight: 500; }
         .status-val.green { color: #4caf50; }
-        .status-val.red   { color: #e94560; }
+        .status-val.red   { color: #1d4ed8; }
 
         /* ── Device Table ── */
         .device-table {
@@ -430,7 +430,7 @@ String buildConfigPage() {
 
         .dot-green { background: #4caf50; }
         .dot-yellow { background: #ff9800; }
-        .dot-red { background: #e94560; }
+        .dot-red { background: #1d4ed8; }
 
         .no-devices {
           text-align: center;
@@ -450,7 +450,7 @@ String buildConfigPage() {
         .tab-bar {
           display: flex;
           gap: 8px;
-          max-width: 960px;
+          max-width: 1200px;
           width: 100%;
           margin: 0 auto 16px;
         }
@@ -473,8 +473,8 @@ String buildConfigPage() {
 
         .tab-btn.active {
           color: #fff;
-          background: #e94560;
-          border-color: #e94560;
+          background: #1d4ed8;
+          border-color: #1d4ed8;
         }
 
         .tab-panel { display: none; }
@@ -482,7 +482,7 @@ String buildConfigPage() {
 
         .page-wrap {
           width: 100%;
-          max-width: 960px;
+          max-width: 1200px;
           margin: 0 auto;
         }
 
@@ -535,7 +535,7 @@ String buildConfigPage() {
         }
 
         .model-card.model-active {
-          border-color: #e94560;
+          border-color: #1d4ed8;
         }
 
         .model-card.model-inactive {
@@ -561,7 +561,7 @@ String buildConfigPage() {
 
         .minimap-svg {
           width: 100%;
-          height: 160px;
+          height: 300px;
           background: #0a0a1a;
           border: 1px solid #0f3460;
           border-radius: 8px;
@@ -622,7 +622,7 @@ String buildConfigPage() {
 
         .chart-svg {
           width: 100%;
-          height: 160px;
+          height: 300px;
           background: #0a0a1a;
           border: 1px solid #0f3460;
           border-radius: 8px;
@@ -659,7 +659,7 @@ String buildConfigPage() {
             <div class="column">
               <div class="card model-card" id="model-submarine">
                 <div class="header">
-                  <div class="header-icon">&#128993;</div>
+                  <div class="header-icon">&#x2693;</div>
                   <h1>Submarine Model
                     <span class="model-badge" id="badge-submarine">—</span>
                     <span style="display:block; font-size:0.72rem; color:#888; font-weight:normal; margin-top:2px;">
@@ -696,13 +696,13 @@ String buildConfigPage() {
                     <!-- border -->
                     <rect x="10" y="10" width="200" height="200" fill="none" stroke="#0f3460" stroke-width="1.5" />
                     <!-- crosshair -->
-                    <line id="target-cross-h" x1="10" y1="110" x2="210" y2="110" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
-                    <line id="target-cross-v" x1="110" y1="10" x2="110" y2="210" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
+                    <line id="target-cross-h" x1="10" y1="110" x2="210" y2="110" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
+                    <line id="target-cross-v" x1="110" y1="10" x2="110" y2="210" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
                     <!-- live telemetry positions -->
                     <circle id="live-server-dot" cx="110" cy="110" r="4.5" fill="#ffb84f" stroke="#0a0a1a" stroke-width="1" opacity="0" />
                     <circle id="live-client-dot" cx="110" cy="110" r="4.5" fill="#4fd1ff" stroke="#0a0a1a" stroke-width="1" opacity="0" />
                     <!-- target -->
-                    <circle id="target-dot" cx="110" cy="110" r="5" fill="#e94560" stroke="#fff" stroke-width="1.5" />
+                    <circle id="target-dot" cx="110" cy="110" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5" />
                     <!-- click preview: ghost crosshair that follows the pointer -->
                     <g id="minimap-hover" opacity="0" pointer-events="none">
                       <line id="minimap-hover-h" x1="10" y1="110" x2="210" y2="110" stroke="#e0e0e0" stroke-width="0.8" stroke-dasharray="2,4" opacity="0.5" />
@@ -711,7 +711,7 @@ String buildConfigPage() {
                     </g>
                   </svg>
                   <div class="legend-row">
-                    <span class="legend-item"><span class="legend-dot" style="background:#e94560;"></span>Target</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#1d4ed8;"></span>Target</span>
                     <span class="legend-item"><span class="legend-dot" style="background:#4fd1ff;"></span>Client Live</span>
                     <span class="legend-item"><span class="legend-dot" style="background:#ffb84f;"></span>Server Live</span>
                   </div>
@@ -778,7 +778,7 @@ String buildConfigPage() {
                     <text x="200" y="85" text-anchor="middle" font-size="12" fill="#555">Collecting data&#8230;</text>
                   </svg>
                   <div class="legend-row">
-                    <span class="legend-item"><span class="legend-line" style="border-color:#e94560;"></span>Live Temp</span>
+                    <span class="legend-item"><span class="legend-line" style="border-color:#1d4ed8;"></span>Live Temp</span>
                     <span class="legend-item"><span class="legend-line dashed" style="border-color:#4fd1ff;"></span>Target Setpoint</span>
                   </div>
                   <div class="minimap-caption">Click the chart to set a temperature</div>
@@ -1130,7 +1130,7 @@ String buildConfigPage() {
             <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#0f3460" stroke-width="1.5" />
             <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#0f3460" stroke-width="1.5" />
             <polyline points="${targetPts}" fill="none" stroke="#4fd1ff" stroke-width="2" stroke-dasharray="4,3" />
-            <polyline points="${roomPts}" fill="none" stroke="#e94560" stroke-width="2" />
+            <polyline points="${roomPts}" fill="none" stroke="#1d4ed8" stroke-width="2" />
             <text x="${padL - 4}" y="${(padT + 4).toFixed(1)}" text-anchor="end" font-size="9" fill="#666">${maxV.toFixed(1)}&#176;</text>
             <text x="${padL - 4}" y="${H - padB}" text-anchor="end" font-size="9" fill="#666">${minV.toFixed(1)}&#176;</text>
             <text x="${padL}" y="${H - 4}" text-anchor="start" font-size="9" fill="#555">-${formatElapsed(span)}</text>
@@ -1404,8 +1404,10 @@ String buildConfigPage() {
             showToast(`Target sent: (${x}, ${y})`);
             // Only clear on success — a failed send leaves the values in
             // place so they can be retried without retyping.
-            document.getElementById('sub_target_x').value = '';
-            document.getElementById('sub_target_y').value = '';
+            if (resp.ok) {
+              showToast(`Target sent: (${x}, ${y})`);
+              refreshStatus();
+            }
             refreshStatus();
           } else {
             showToast('Failed to set target.');
@@ -1414,29 +1416,30 @@ String buildConfigPage() {
 
         // ── HVAC setpoint (test tool) ──────────────────────────────
         async function setHvacTarget() {
-          const raw = document.getElementById('hvac_target').value;
-          const val = parseFloat(raw);
-          if (raw === '' || isNaN(val)) {
-            showToast('Enter a valid temperature.');
-            return;
-          }
+        const raw = document.getElementById('hvac_target').value;
+        const val = parseFloat(raw);
 
-          const resp = await fetch('/set_hvac_target', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ target_temp: val })
-          });
-
-          if (resp.ok) {
-            showToast('Setpoint sent: ' + val.toFixed(1) + '°F');
-            // Only clear on success — a failed send leaves the values in
-            // place so they can be retried without retyping.
-            document.getElementById('hvac_target').value = '';
-            refreshStatus();
-          } else {
-            showToast('Failed to set HVAC target.');
-          }
+        if (raw === '' || isNaN(val)) {
+          showToast('Enter a valid temperature.');
+          return;
         }
+
+        const resp = await fetch('/set_hvac_target', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target_temp: val })
+        });
+
+        if (resp.ok) {
+          // Keep the selected value visible in the text-entry field.
+          document.getElementById('hvac_target').value = val.toFixed(1);
+
+          showToast('Setpoint sent: ' + val.toFixed(1) + '°F');
+          refreshStatus();
+        } else {
+          showToast('Failed to set HVAC target.');
+        }
+      }
 
         // ── Reboot ────────────────────────────────────────────────
         async function rebootDevice() {
