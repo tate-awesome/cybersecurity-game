@@ -4,6 +4,7 @@
         {"folder": "1_setup", "title": "Setup"},
         {"folder": "2_navigation", "title": "Navigation"},
         {"folder": "3_attacker_systems", "title": "Attacker Systems"},
+        {"folder": "4_defender_systems", "title": "Defender Systems"},
         {"folder": "x_future_features", "title": "Future Features", "developer": true}
     ],
     "intro": "2_navigation/01_navigating_the_app.md",
