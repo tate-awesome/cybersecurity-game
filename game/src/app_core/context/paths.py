@@ -56,6 +56,8 @@ class Paths:
         self.fixes: Path = self.assets / "fixes"
         # The in-app guide's chapters and sections (see widgets/guide.py)
         self.guide: Path = self.assets / "guide"
+        # The lab handouts, read like the guide (see widgets/guide.py's LabsModal)
+        self.labs: Path = self.assets / "labs"
 
         # Dynamically generated, read & write. _user_dirs is the single
         # source of truth for the user_data tree so DeleteAllUserData's

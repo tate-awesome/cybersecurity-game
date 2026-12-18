@@ -1,15 +1,16 @@
 '''
 The in-app guide: the design documents in assets/guide, read in a modal
-that works like a small web browser (see GuideModal).
+that works like a small web browser (see GuideModal). The lab guides -
+the lab handouts in assets/labs - are read the same way (see LabsModal).
 
 Each chapter is a folder of sections, one markdown file each, listed in
 file name order and titled by their first heading. guide.json names the
 chapters (developer ones only show in developer mode) and the section
-each page's "Help with this page" opens.
+each page's "Help with this page" opens; labs.json just the chapters.
 '''
 import json
 from dataclasses import dataclass, field
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import ClassVar
 
 from PySide6.QtCore import Qt, QTimer, QUrl
@@ -49,14 +50,16 @@ def heading_blocks(document: QTextDocument) -> list[QTextBlock]:
 
 
 class GuideBook:
-    '''Every chapter and section the player may read now, read from assets/guide.'''
+    '''Every chapter and section the player may read now, read from assets/guide - or another folder laid out like it, with its own index.'''
 
-    def __init__(self, context: Context):
+    def __init__(self, context: Context, root: Path | None = None, index_name: str = "guide.json"):
         self.chapters: list[Chapter] = []
+        self.sections: dict[str, Section] = {}
         self.pages: dict[str, str] = {}
-        root = context.paths.guide
+        self.intro: Place | None = None
+        root = context.paths.guide if root is None else root
         try:
-            index = json.loads((root / "guide.json").read_text(encoding="utf-8"))
+            index = json.loads((root / index_name).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return
         developer = context.preferences.is_developer()
@@ -118,6 +121,11 @@ class GuideModal(ButtonModal):
     LINE_ALPHA = 70
     # px a heading may sit below the top and still count as the one being read
     HEADING_SLACK = 8
+    # Its title, and what it says when its files are missing (labels keys)
+    TITLE = "guide_title"
+    MISSING = "guide_missing"
+    # Whether it has Help with this page (and opens at the page's section until the player goes somewhere)
+    FOLLOWS_PAGE = True
 
     place: ClassVar[Place | None] = None
     chosen: ClassVar[bool] = False
@@ -137,9 +145,9 @@ class GuideModal(ButtonModal):
 
     def __init__(self, context: Context, intro: bool = False):
         labels = context.labels
-        super().__init__(context, labels.get("guide_title"))
+        super().__init__(context, labels.get(self.TITLE))
         style = context.style
-        self.book = GuideBook(context)
+        self.book = self.make_book(context)
         self.shown: str | None = None  # the section path in the browser
         self.scrolling = False  # while it scrolls itself (see scroll_to)
         self.items: dict[Place, QTreeWidgetItem] = {}
@@ -157,7 +165,8 @@ class GuideModal(ButtonModal):
         bar.addWidget(self.back_button)
         bar.addWidget(self.forward_button)
         bar.addStretch(1)
-        bar.addWidget(self.bar_button(labels.get("guide_this_page"), labels.get("guide_tooltips_this_page"), self.this_page))
+        if self.FOLLOWS_PAGE:
+            bar.addWidget(self.bar_button(labels.get("guide_this_page"), labels.get("guide_tooltips_this_page"), self.this_page))
         column.addLayout(bar)
 
         split = QHBoxLayout()
@@ -181,7 +190,7 @@ class GuideModal(ButtonModal):
         self.body.addWidget(content)
 
         if not self.book.chapters:
-            self.browser.setMarkdown(labels.get("guide_missing"))
+            self.browser.setMarkdown(labels.get(self.MISSING))
             self.update_buttons()
             return
         self.fill_tree()
@@ -193,13 +202,16 @@ class GuideModal(ButtonModal):
                 cls.forward.clear()
             cls.chosen = True
         else:
-            page_place = self.book.for_page(context.router.current_page)
+            page_place = self.book.for_page(context.router.current_page) if self.FOLLOWS_PAGE else self.book.first()
             start = cls.place if cls.chosen and self.book.has(cls.place) else page_place
             assert start is not None
             cls.chosen = cls.chosen and start == cls.place
         # Shown once it's on screen and laid out at its size - scrolling to a heading needs that
         self.display(start)
         QTimer.singleShot(0, self, lambda: self.scroll_to(start[1]))
+
+    def make_book(self, context: Context) -> GuideBook:
+        return GuideBook(context)
 
     def keybind_overrides(self):
         '''The Help keybind (F1 by default) closes it again, rather than opening another.'''
@@ -358,3 +370,29 @@ class GuideModal(ButtonModal):
     def update_buttons(self):
         self.back_button.setEnabled(any(self.book.has(place) for place in type(self).back))
         self.forward_button.setEnabled(any(self.book.has(place) for place in type(self).forward))
+
+
+class LabsModal(GuideModal):
+    '''
+    The lab guides - the handout for each Attacker and Defender lab, from
+    assets/labs - read like the guide: the labs along the left, the open
+    one on the right, Back and Forward along the top. Not tied to a page,
+    so it has no Help with this page; it opens where it was left, or at
+    the first lab. Keeps its own place and history, apart from the guide's.
+    '''
+
+    TITLE = "labs_title"
+    MISSING = "labs_missing"
+    FOLLOWS_PAGE = False
+
+    place: ClassVar[Place | None] = None
+    chosen: ClassVar[bool] = False
+    back: ClassVar[list[Place]] = []
+    forward: ClassVar[list[Place]] = []
+
+    def make_book(self, context: Context) -> GuideBook:
+        return GuideBook(context, context.paths.labs, "labs.json")
+
+    def keybind_overrides(self):
+        '''The Help keybind opens the guide over it as usual.'''
+        return {}

@@ -114,10 +114,10 @@ def bare_icon(context: Context, button: QPushButton) -> QPushButton:
 def global_buttons(context: Context) -> QWidget:
     '''
     The buttons at the top right of every page, left of the window
-    controls: Quick Settings, then Help - a page's menu bar has them (see MenuBar.build_right_zone), and so
+    controls: Quick Settings, then the lab guides and Help - a page's menu bar has them (see MenuBar.build_right_zone), and so
     do the title pages, which have none (see CornerControls).
     '''
-    from .important_buttons import ShowHelpMessage
+    from .important_buttons import OpenLabGuides, ShowHelpMessage
     holder = QWidget()
     row = QHBoxLayout(holder)
     row.setContentsMargins(0, 0, 0, 0)
@@ -126,6 +126,7 @@ def global_buttons(context: Context) -> QWidget:
     for group_key, group_sections in RIGHT_ZONE_GROUPS.items():
         group = ButtonGroup(context, group_key, offered_sections(context, group_sections))
         row.addWidget(icon_button(context, group, RIGHT_ZONE_ICONS[group_key]))
+    row.addWidget(icon_button(context, OpenLabGuides(context)))
     row.addWidget(icon_button(context, ShowHelpMessage(context)))
     # As tall as what holds them - the window bar's whole height but its line (see window_bar_room) - and as wide
     for button in holder.findChildren(QPushButton):

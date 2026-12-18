@@ -101,6 +101,7 @@ ICONS: dict[str, int] = {
     "reload": 0xf3ae,
     "bell": 0xea35,
     "info-circle": 0xeac5,
+    "book": 0xea39,
     "minus": 0xeaf2,
     "square": 0xeb2c,
     "copy": 0xea7a,

@@ -9,6 +9,7 @@ from .button_group import ButtonGroup
 
 # Help
 from .show_help_message import OpenGuideIntro, ShowHelpMessage
+from .open_lab_guides import OpenLabGuides
 
 # Navigation
 from .set_current_page_as_favorite import SetCurrentPageAsFavorite, ToggleBookmark

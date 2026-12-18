@@ -1,0 +1,7 @@
+{
+    "_note": "The lab guides (see widgets/guide.py's LabsModal) - the lab handouts, read like the guide. Each chapter is a folder of labs, one markdown file each, listed in file name order and titled by their first heading.",
+    "chapters": [
+        {"folder": "attacker", "title": "Attacker Labs"},
+        {"folder": "defender", "title": "Defender Labs"}
+    ]
+}
