@@ -2,7 +2,7 @@ from ._base_button import ImportantButton
 
 
 class OpenLabGuides(ImportantButton):
-    '''Opens the lab guides (see LabsModal) - where the player left them, or at the first lab.'''
+    '''Opens the lab guides (see LabsModal) - at the lab for the workspace it's on, or at their title page.'''
     LABEL = "menu_bar_buttons_labs_button"
     TOOLTIP = "menu_bar_tooltips_labs_button"
     ICON = "book"

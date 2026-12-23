@@ -10,15 +10,18 @@ chapters (developer ones only show in developer mode) and the section
 each page's "Help with this page" opens; labs.json just the chapters.
 '''
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import ClassVar
 
 from PySide6.QtCore import Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QFont, QImage, QPainter, QTextBlock, QTextDocument
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton, QTextBrowser, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtGui import QColor, QDesktopServices, QFont, QFontMetrics, QImage, QPainter, QTextBlock, QTextDocument
+from PySide6.QtWidgets import (QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QStackedWidget, QTextBrowser, QTreeWidget,
+                               QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from ..app_core import Context
+from ..app_core.context.style import NO_BACKGROUND
 from .modal import ButtonModal, style_tables
 
 # A place in the guide: (section path under assets/guide, which heading in it - 0 is its title)
@@ -227,7 +230,7 @@ class GuideModal(ButtonModal):
         self.browser.setFrameShape(QFrame.Shape.NoFrame)
         style.live_style(self.browser, lambda: f"QTextBrowser {{ background: transparent; border: none; color: {style.color('text')}; }}")
         self.browser.verticalScrollBar().valueChanged.connect(self.scrolled)
-        split.addWidget(self.browser, 1)
+        split.addWidget(self.reader(), 1)
         column.addLayout(split, 1)
         self.body.addWidget(content)
 
@@ -244,16 +247,26 @@ class GuideModal(ButtonModal):
                 cls.forward.clear()
             cls.chosen = True
         else:
-            page_place = self.book.for_page(context.router.current_page) if self.FOLLOWS_PAGE else self.book.first()
-            start = cls.place if cls.chosen and self.book.has(cls.place) else page_place
-            assert start is not None
-            cls.chosen = cls.chosen and start == cls.place
+            start = self.start_place(context)
         # Shown once it's on screen and laid out at its size - scrolling to a heading needs that
         self.display(start)
         QTimer.singleShot(0, self, lambda: self.scroll_to(start[1]))
 
+    def start_place(self, context: Context) -> Place:
+        '''Where it opens (but for the intro): where the player left it, or else the section about this page.'''
+        cls = type(self)
+        page_place = self.book.for_page(context.router.current_page) if self.FOLLOWS_PAGE else self.book.first()
+        start = cls.place if cls.chosen and self.book.has(cls.place) else page_place
+        assert start is not None
+        cls.chosen = cls.chosen and start == cls.place
+        return start
+
     def make_book(self, context: Context) -> GuideBook:
         return GuideBook(context)
+
+    def reader(self) -> QWidget:
+        '''What sits right of the list: the browser.'''
+        return self.browser
 
     def keybind_overrides(self):
         '''The Help keybind (F1 by default) closes it again, rather than opening another.'''
@@ -419,13 +432,91 @@ class GuideModal(ButtonModal):
         self.forward_button.setEnabled(any(self.book.has(place) for place in type(self).forward))
 
 
+# The lab guides' title page, as a place in them - before every lab
+LABS_TITLE: Place = ("", 0)
+
+
+class LabsBook(GuideBook):
+    '''
+    The lab guides, read from assets/labs: like the guide's, but with a
+    title page (LABS_TITLE) before the first lab. labs.json's "pages" names
+    the lab each lesson workspace is for; any other page has the title.
+    '''
+
+    def __init__(self, context: Context):
+        super().__init__(context, context.paths.labs, "labs.json")
+
+    def first(self) -> Place:
+        return LABS_TITLE
+
+    def has(self, place: Place | None) -> bool:
+        return place == LABS_TITLE or super().has(place)
+
+
+class LabsTitle(QWidget):
+    '''
+    The lab guides' title page: the title menu's look - its title over the
+    background visual (the user's pick, as on the title page), and a
+    button for each chapter, opening its first lab.
+    '''
+
+    # As the title menu: its left margin, a fraction of the width, and that margin's floor in px
+    LEFT_MARGIN = 0.08
+    MIN_LEFT_MARGIN = 40
+    # The most of the width (past the margins) the title can take - it shrinks from the title font's size to fit
+    TITLE_ROOM = 0.92
+
+    def __init__(self, context: Context, chapters: list[tuple[str, Callable[[], None]]]):
+        super().__init__()
+        from .visuals import VisualBackground
+        from .frame_widgets.important_buttons import PAGE_MARK
+        style = context.style
+        self.style = style
+        background = VisualBackground(self, context, None if style.background_visual == NO_BACKGROUND else style.background_visual,
+                                      in_layout=False)
+        background.follow_preferences(menu=True)
+
+        self.grid = QGridLayout(self)
+        self.title = QLabel(context.labels.get("labs_title_page"))
+        self.title.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom)
+        self.grid.addWidget(self.title, 1, 1)
+        self.grid.setRowMinimumHeight(1, style.gap2[1])
+        row = 2
+        for text, clicked in chapters:
+            button = QPushButton(f"{text} {PAGE_MARK}")
+            button.setFont(style.get_font("title_btn"))
+            style.mark_menu_button(button)
+            button.clicked.connect(clicked)
+            self.grid.addWidget(button, row, 1, Qt.AlignmentFlag.AlignLeft)
+            row += 1
+        self.grid.setRowStretch(0, 1)
+        self.grid.setRowStretch(row, 1)
+        self.grid.setColumnStretch(2, 1)
+
+    def resizeEvent(self, event):
+        margin = max(self.MIN_LEFT_MARGIN, round(self.width() * self.LEFT_MARGIN))
+        self.grid.setColumnMinimumWidth(0, margin)
+        # The title font, as big as fits on one line
+        font = QFont(self.style.get_font("title"))
+        room = (self.width() - 2 * margin) * self.TITLE_ROOM
+        width = QFontMetrics(font).horizontalAdvance(self.title.text())
+        if width > room > 0:
+            font.setPointSizeF(max(8.0, font.pointSizeF() * room / width))
+        self.title.setFont(font)
+        super().resizeEvent(event)
+
+
 class LabsModal(GuideModal):
     '''
     The lab guides - the handout for each Attacker and Defender lab, from
     assets/labs - read like the guide: the labs along the left, the open
-    one on the right, Back and Forward along the top. Not tied to a page,
-    so it has no Help with this page; it opens where it was left, or at
-    the first lab. Keeps its own place and history, apart from the guide's.
+    one on the right, Back and Forward along the top, and a title page
+    before the first lab (see LabsTitle).
+
+    It opens at the lab for the workspace it's opened on (labs.json's
+    "pages") - where the player left it in that lab, if they were last
+    reading it - and on any other page at its title page. Keeps its own
+    place and history, apart from the guide's.
     '''
 
     TITLE = "labs_title"
@@ -438,7 +529,47 @@ class LabsModal(GuideModal):
     forward: ClassVar[list[Place]] = []
 
     def make_book(self, context: Context) -> GuideBook:
-        return GuideBook(context, context.paths.labs, "labs.json")
+        return LabsBook(context)
+
+    def reader(self) -> QWidget:
+        '''The browser, with the title page in front of it while that's open.'''
+        self.stack = QStackedWidget()
+        self.stack.addWidget(self.browser)
+        chapters = [(chapter.title, lambda path=chapter.sections[0].path: self.go((path, 0), chosen=True))
+                    for chapter in self.book.chapters]
+        self.title_page = LabsTitle(self.context, chapters)
+        self.stack.addWidget(self.title_page)
+        return self.stack
+
+    def start_place(self, context: Context) -> Place:
+        '''This workspace's lab (where the player was in it, if they were last reading it), or else the title page.'''
+        cls = type(self)
+        start = self.book.for_page(context.router.current_page)
+        assert start is not None
+        if cls.place is not None and cls.place[0] == start[0] and self.book.has(cls.place):
+            start = cls.place
+        # Back returns to where it was left
+        if cls.place is not None and cls.place != start and self.book.has(cls.place):
+            cls.back.append(cls.place)
+            cls.forward.clear()
+        return start
+
+    def fill_tree(self):
+        '''The title page first, then the labs.'''
+        title = QTreeWidgetItem(self.tree, [self.context.labels.get("labs_title_page")])
+        title.setFont(0, self.tree.font())
+        self.remember_item(title, LABS_TITLE)
+        super().fill_tree()
+
+    def display(self, place: Place):
+        if place == LABS_TITLE:
+            type(self).place = place
+            self.stack.setCurrentWidget(self.title_page)
+            self.mark(place)
+            self.update_buttons()
+            return
+        self.stack.setCurrentWidget(self.browser)
+        super().display(place)
 
     def keybind_overrides(self):
         '''The Help keybind opens the guide over it as usual.'''

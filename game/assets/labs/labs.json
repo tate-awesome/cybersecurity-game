@@ -1,7 +1,22 @@
 {
-    "_note": "The lab guides (see widgets/guide.py's LabsModal) - the lab handouts, read like the guide. Each chapter is a folder of labs, one markdown file each, listed in file name order and titled by their first heading.",
+    "_note": "The lab guides (see widgets/guide.py's LabsModal) - the lab handouts, read like the guide. Each chapter is a folder of labs, one markdown file each, listed in file name order and titled by their first heading. pages: the lab each lesson workspace is for - a page key, as a path under assets/labs; the lab guides open at it there, and at their title page on any other page.",
     "chapters": [
         {"folder": "attacker", "title": "Attacker Labs"},
         {"folder": "defender", "title": "Defender Labs"}
-    ]
+    ],
+    "pages": {
+        "workspaces/internet_traffic": "attacker/01_internet_traffic.md",
+        "workspaces/network_recon": "attacker/02_network_recon.md",
+        "workspaces/arp_spoofing": "attacker/03_arp_spoofing.md",
+        "workspaces/modbus_recon": "attacker/04_modbus_recon.md",
+        "workspaces/modbus_models": "attacker/05_modbus_models.md",
+        "workspaces/defender_hvac_system": "defender/01_hvac_system.md",
+        "workspaces/defender_submarine_system": "defender/02_submarine_system.md",
+        "workspaces/defender_hvac_encryption": "defender/03_hvac_encryption.md",
+        "workspaces/defender_submarine_encryption": "defender/04_submarine_encryption.md",
+        "workspaces/defender_hvac_passive_filtering": "defender/05_hvac_passive_filtering.md",
+        "workspaces/defender_submarine_passive_filtering": "defender/06_submarine_passive_filtering.md",
+        "workspaces/defender_hvac_communication_channels": "defender/07_hvac_communication_channels.md",
+        "workspaces/defender_submarine_communication_channels": "defender/08_submarine_communication_channels.md"
+    }
 }
