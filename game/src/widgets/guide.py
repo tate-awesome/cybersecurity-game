@@ -2,6 +2,7 @@
 The in-app guide: the design documents in assets/guide, read in a modal
 that works like a small web browser (see GuideModal). The lab guides -
 the lab handouts in assets/labs - are read the same way (see LabsModal).
+A section's images are files beside it (see GuideBrowser).
 
 Each chapter is a folder of sections, one markdown file each, listed in
 file name order and titled by their first heading. guide.json names the
@@ -14,7 +15,7 @@ from pathlib import Path, PurePosixPath
 from typing import ClassVar
 
 from PySide6.QtCore import Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QFont, QTextBlock, QTextDocument
+from PySide6.QtGui import QColor, QDesktopServices, QFont, QImage, QPainter, QTextBlock, QTextDocument
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton, QTextBrowser, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 
 from ..app_core import Context
@@ -58,6 +59,7 @@ class GuideBook:
         self.pages: dict[str, str] = {}
         self.intro: Place | None = None
         root = context.paths.guide if root is None else root
+        self.root = root
         try:
             index = json.loads((root / index_name).read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -100,6 +102,43 @@ class GuideBook:
         return place is not None and place[0] in self.sections
 
 
+class GuideBrowser(QTextBrowser):
+    '''
+    A text browser that finds a section's images beside its markdown
+    (folder), and shows each at the size its DPI gives it, no wider than
+    max_width. One drawn in grays on nothing - an equation - is redrawn in
+    ink, the theme's text color: black ink wouldn't show on a dark theme.
+    '''
+
+    INCH = 0.0254  # meters
+    SCREEN_DPI = 96
+
+    def __init__(self, max_width: int):
+        super().__init__()
+        self.max_width = max_width
+        self.folder = Path()
+        self.ink = QColor()
+
+    def loadResource(self, kind: int, name: QUrl):
+        if kind != QTextDocument.ResourceType.ImageResource.value or name.scheme():
+            return super().loadResource(kind, name)
+        image = QImage(str(self.folder / name.path()))
+        if image.isNull():
+            return super().loadResource(kind, name)
+        if image.hasAlphaChannel() and image.allGray():
+            image = image.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied)
+            painter = QPainter(image)
+            painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceIn)
+            painter.fillRect(image.rect(), self.ink)
+            painter.end()
+        # Scaled here, smoothly, to the screen's own pixels - Qt's text layout scales roughly
+        width = min(image.width() * self.SCREEN_DPI / (image.dotsPerMeterX() * self.INCH), self.max_width)
+        ratio = self.devicePixelRatioF()
+        image = image.scaledToWidth(max(1, round(width * ratio)), Qt.TransformationMode.SmoothTransformation)
+        image.setDevicePixelRatio(ratio)
+        return image
+
+
 class GuideModal(ButtonModal):
     '''
     The guide, in a modal over the page: the sections along the left (each
@@ -117,6 +156,8 @@ class GuideModal(ButtonModal):
     HEIGHT = 0.8
     LIST_WIDTH = 0.28
     CELL_PADDING = 6
+    # px of the open section's width an image can't have
+    IMAGE_ROOM = 60
     # How solid the lines round table cells are, out of 255
     LINE_ALPHA = 70
     # px a heading may sit below the top and still count as the one being read
@@ -178,7 +219,8 @@ class GuideModal(ButtonModal):
         self.tree.itemClicked.connect(self.picked)
         split.addWidget(self.tree)
 
-        self.browser = QTextBrowser()
+        # An image leaves room for the gap between, the scrollbar and the text's margins
+        self.browser = GuideBrowser(int(content.width() * (1 - self.LIST_WIDTH)) - self.IMAGE_ROOM)
         self.browser.setOpenLinks(False)
         self.browser.anchorClicked.connect(self.follow)
         self.browser.setFont(style.get_font())
@@ -334,6 +376,8 @@ class GuideModal(ButtonModal):
         if place[0] != self.shown:
             self.shown = place[0]
             self.scrolling = True
+            self.browser.folder = (self.book.root / place[0]).parent
+            self.browser.ink = QColor(self.style.color("text"))
             self.browser.setMarkdown(self.book.sections[place[0]].markdown)
             # Lines round the cells: the text color, mostly see-through (like the footer's between items)
             lines = QColor(self.style.color("text"))
@@ -350,7 +394,10 @@ class GuideModal(ButtonModal):
         if 0 < number < len(blocks):
             top = int(self.browser.document().documentLayout().blockBoundingRect(blocks[number]).top())
         self.scrolling = True
-        self.browser.verticalScrollBar().setValue(top)
+        # Qt only gets round to the scrollbar's range later - until then it'd stop short, more so with images below
+        bar = self.browser.verticalScrollBar()
+        bar.setMaximum(max(0, int(self.browser.document().size().height()) - self.browser.viewport().height()))
+        bar.setValue(top)
         self.scrolling = False
 
     def scrolled(self, value: int):

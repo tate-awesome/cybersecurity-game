@@ -60,4 +60,4 @@ We have discussed that the room tracks the live temperature and updates it based
 
 ### Visual Graphic of Model
 
-*The model diagram is an image in the original lab document - open the Google Doc to see it.*
+![HVAC model: the client sends the actual room temperature to the server, which sends back a heater command](images/01_1_hvac_model.png)

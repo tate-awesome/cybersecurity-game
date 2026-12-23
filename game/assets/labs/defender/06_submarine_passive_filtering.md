@@ -66,29 +66,49 @@ The Extended Kalman Filter iterates off of itself. For the sake of this explanat
 
 First, use the nonlinear state transition function to predict the new state.
 
+![Predicted state: x̂ₖ⁻ = f(x̂ₖ₋₁, uₖ)](images/06_1_predicted_state.png)
+
+OR
+
 ***Predicted State = f (Previous State Estimate, Control Input)***
 
 Next, calculate the State Transition Jacobian at the previous estimate.
 
+![State Transition Jacobian: Fₖ = ∂f/∂x at x̂ₖ₋₁](images/06_2_state_transition_jacobian.png)
+
 Use the State Transition Jacobian to predict the new Estimate Error Covariance.
 
+![Predicted covariance: Pₖ⁻ = Fₖ Pₖ₋₁ Fₖᵀ + Qₖ](images/06_3_predicted_covariance.png)
+
 Then, use the predicted state to calculate what the sensor is expected to measure. The difference between the real measurement and this predicted measurement is called the measurement residual.
+
+![Measurement residual: yₖ = zₖ − h(x̂ₖ⁻)](images/06_4_measurement_residual.png)
+
+OR
 
 ***Measurement Residual = Current Measurement - Predicted Measurement***
 
 Calculate the Measurement Jacobian at the predicted state.
 
+![Measurement Jacobian: Hₖ = ∂h/∂x at x̂ₖ⁻](images/06_5_measurement_jacobian.png)
+
 The Jacobian is then used with the covariance values to calculate the Kalman Gain.
 
+![Kalman Gain: Kₖ = Pₖ⁻ Hₖᵀ (Hₖ Pₖ⁻ Hₖᵀ + Rₖ)⁻¹](images/06_6_kalman_gain.png)
+
 Use the Kalman Gain and the measurement residual to correct the State Estimate.
+
+![Updated state estimate: x̂ₖ = x̂ₖ⁻ + Kₖ yₖ](images/06_7_updated_state.png)
+
+OR
 
 ***Updated State Estimate = Predicted State + Kalman Gain \* Measurement Residual***
 
 Finally, retrain the Estimate Error Covariance so that it reflects the information gained from the new measurement.
 
-Notice that the filter requires a good starting guess for both the State Estimate and the Estimate Error Covariance. Another point to analyze is the fact that after finding the State Estimate, which is ultimately the value we want, we still need to retrain our Estimate Error Covariance. The State Transition and Measurement Jacobians must also be recalculated at each iteration because the slope of a nonlinear function changes as the system moves. This process adds to itself each iteration to track its progress.
+![Updated covariance: Pₖ = (I − Kₖ Hₖ) Pₖ⁻](images/06_8_updated_covariance.png)
 
-*The original lab document shows each step above as an equation image as well - open the Google Doc to see them.*
+Notice that the filter requires a good starting guess for both the State Estimate and the Estimate Error Covariance. Another point to analyze is the fact that after finding the State Estimate, which is ultimately the value we want, we still need to retrain our Estimate Error Covariance. The State Transition and Measurement Jacobians must also be recalculated at each iteration because the slope of a nonlinear function changes as the system moves. This process adds to itself each iteration to track its progress.
 
 - **REQUIRED QUESTION: What does an extended Kalman filter do?**
 - **REQUIRED QUESTION: What is the difference between a one-dimensional Kalman filter and an extended Kalman filter?**

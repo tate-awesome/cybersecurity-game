@@ -144,7 +144,7 @@ Notice that this is a simplified overview of the process that doesn't address th
 
 The first communication channel directly links the client and the server using the MODBUS communication protocol. For the HVAC system, the room houses a heater with a thermometer. The thermometer is used to determine the current temperature, and that temperature is sent to the server. The server uses the temperature to determine whether the heater should be turned on (damper status). The server stores the damper status, and the room reads it from the server and turns the heater on or off based on the status. This is visualized in the graphic below.
 
-*The graphic is an image in the original lab document - open the Google Doc to see it.*
+![MODBUS channel: the room sends temperature to the server, which sends back damper status](images/07_1_modbus_channel.png)
 
 18. View how the system responds to an attack
 
@@ -161,7 +161,7 @@ The first communication channel directly links the client and the server using t
 
 The second communication channel links the client and the server through an access point using HTTP as its communication protocol. The information required for the execution of the system remains unchanged. However, the transmission route and communication protocol is completely switched. The power of varied communication channels lies in the unique requirements each channel possesses for proper communication. An attack built for one communication channel does not automatically work on the others. In this lab, the attack only changes MODBUS values, so moving to HTTP defeats it. However, the HTTP channel is not encrypted, so it could still be attacked in a different way. This is visualized in the graphic below.
 
-*The graphic is an image in the original lab document - open the Google Doc to see it.*
+![HTTP channel: temperature and damper status pass between the room and the server through the access point](images/07_2_http_channel.png)
 
 20. Now that you are using the HTTP communication channel answer the following:
 

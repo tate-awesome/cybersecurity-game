@@ -1,0 +1,355 @@
+{
+    "_note": "Every image in the lab guides and where it came from - written by game/lab_images.py, not read by the game.",
+    "images": [
+        {
+            "file": "defender/images/01_1_hvac_model.png",
+            "lab": "Defender Lab 1: HVAC System",
+            "section": "defender/01_hvac_system.md",
+            "order": 1,
+            "alt": "HVAC model: the client sends the actual room temperature to the server, which sends back a heater command",
+            "after_text": "Visual Graphic of Model",
+            "before_text": "",
+            "document_px": [
+                504,
+                294
+            ],
+            "shown_px": [
+                504,
+                294
+            ],
+            "image_px": [
+                1476,
+                860
+            ],
+            "sha256": "1944ce64b98a59797381020c0fa32c386ebf2ea205cb0205f11a2d7be822a2b3",
+            "line": 63,
+            "heading": "Visual Graphic of Model",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/02_1_submarine_model.png",
+            "lab": "Defender Lab 2: Submarine System",
+            "section": "defender/02_submarine_system.md",
+            "order": 1,
+            "alt": "Submarine model: the client sends X, Y and heading angle to the server, which sends back speed and rudder angle",
+            "after_text": "Visual Graphic of Model",
+            "before_text": "",
+            "document_px": [
+                467,
+                262
+            ],
+            "shown_px": [
+                467,
+                261
+            ],
+            "image_px": [
+                1558,
+                872
+            ],
+            "sha256": "57e5a1d9030826da8403216cabf71f9c5df2ad9495dd8038e9743351110c741f",
+            "line": 72,
+            "heading": "Visual Graphic of Model",
+            "heading_number": 7
+        },
+        {
+            "file": "defender/images/06_1_predicted_state.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 1,
+            "alt": "Predicted state: x̂ₖ⁻ = f(x̂ₖ₋₁, uₖ)",
+            "after_text": "First, use the nonlinear state transition function to predict the new state.",
+            "before_text": "OR",
+            "document_px": [
+                393,
+                29
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "de68d66714d64d691141aa452741854385aa584fbdd84371c1b7562cbe25c70f",
+            "line": 69,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_2_state_transition_jacobian.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 2,
+            "alt": "State Transition Jacobian: Fₖ = ∂f/∂x at x̂ₖ₋₁",
+            "after_text": "Next, calculate the State Transition Jacobian at the previous estimate.",
+            "before_text": "Use the State Transition Jacobian to predict the new Estimate Error Covariance.",
+            "document_px": [
+                371,
+                28
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "f2da6c5fd6ecd5f826dc0b6d5f7d57e6d15656a145961691757ff7b85fb398eb",
+            "line": 77,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_3_predicted_covariance.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 3,
+            "alt": "Predicted covariance: Pₖ⁻ = Fₖ Pₖ₋₁ Fₖᵀ + Qₖ",
+            "after_text": "Use the State Transition Jacobian to predict the new Estimate Error Covariance.",
+            "before_text": "Then, use the predicted state to calculate what the sensor is expected to measure. The difference between the real measurement and this predicted measurement is called the measurement residual.",
+            "document_px": [
+                427,
+                30
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "e622b12713fdb35d70d030a1160a5bc44e1ddb4bad360d7b0e53f3955aac1d39",
+            "line": 81,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_4_measurement_residual.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 4,
+            "alt": "Measurement residual: yₖ = zₖ − h(x̂ₖ⁻)",
+            "after_text": "Then, use the predicted state to calculate what the sensor is expected to measure. The difference between the real measurement and this predicted measurement is called the measurement residual.",
+            "before_text": "OR",
+            "document_px": [
+                379,
+                27
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "ce66fa19be7e631bb3123b9f374914a3a1becbe4aeea5ef9cf63c1620fe034d7",
+            "line": 85,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_5_measurement_jacobian.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 5,
+            "alt": "Measurement Jacobian: Hₖ = ∂h/∂x at x̂ₖ⁻",
+            "after_text": "Calculate the Measurement Jacobian at the predicted state.",
+            "before_text": "The Jacobian is then used with the covariance values to calculate the Kalman Gain.",
+            "document_px": [
+                600,
+                44
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "be7d4b38b043f757342c238921e45e4e194b834e8c995a985a235506a2c4122f",
+            "line": 93,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_6_kalman_gain.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 6,
+            "alt": "Kalman Gain: Kₖ = Pₖ⁻ Hₖᵀ (Hₖ Pₖ⁻ Hₖᵀ + Rₖ)⁻¹",
+            "after_text": "The Jacobian is then used with the covariance values to calculate the Kalman Gain.",
+            "before_text": "Use the Kalman Gain and the measurement residual to correct the State Estimate.",
+            "document_px": [
+                465,
+                33
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "03159962a7f721aa2d7560c95036685c126f9922255213043cf96b5c077e8cb7",
+            "line": 97,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_7_updated_state.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 7,
+            "alt": "Updated state estimate: x̂ₖ = x̂ₖ⁻ + Kₖ yₖ",
+            "after_text": "Use the Kalman Gain and the measurement residual to correct the State Estimate.",
+            "before_text": "OR",
+            "document_px": [
+                307,
+                21
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "935bc7e539c4ffb3bb9d9ebfc74eb1b6b837f1380ebcc32b2595770d1a83de53",
+            "line": 101,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/06_8_updated_covariance.png",
+            "lab": "Defender Lab 6: Submarine Passive Filtering",
+            "section": "defender/06_submarine_passive_filtering.md",
+            "order": 8,
+            "alt": "Updated covariance: Pₖ = (I − Kₖ Hₖ) Pₖ⁻",
+            "after_text": "Finally, retrain the Estimate Error Covariance so that it reflects the information gained from the new measurement.",
+            "before_text": "Notice that the filter requires a good starting guess for both the State Estimate and the Estimate Error Covariance. Another point to analyze is the fact that after finding the State Estimate, which is ultimately the value we want, we still need to retrain our Estimate Error Covariance. The State Transition and Measurement Jacobians must also be recalculated at each iteration because the slope of a nonlinear function changes as the system moves. This process adds to itself each iteration to track its progress.",
+            "document_px": [
+                447,
+                32
+            ],
+            "shown_px": [
+                760,
+                54
+            ],
+            "image_px": [
+                2048,
+                146
+            ],
+            "sha256": "9a8d5a3b2e1744641f6c1b77ceb9bdd04ccebf16a73c968701d65ceb976294e2",
+            "line": 109,
+            "heading": "Mathematics of the Extended Kalman Filter",
+            "heading_number": 6
+        },
+        {
+            "file": "defender/images/07_1_modbus_channel.png",
+            "lab": "Defender Lab 7: HVAC Communication Channels",
+            "section": "defender/07_hvac_communication_channels.md",
+            "order": 1,
+            "alt": "MODBUS channel: the room sends temperature to the server, which sends back damper status",
+            "after_text": "The first communication channel directly links the client and the server using the MODBUS communication protocol. For the HVAC system, the room houses a heater with a thermometer. The thermometer is used to determine the current temperature, and that temperature is sent to the server. The server uses the temperature to determine whether the heater should be turned on (damper status). The server stores the damper status, and the room reads it from the server and turns the heater on or off based on the status. This is visualized in the graphic below.",
+            "before_text": "View how the system responds to an attack",
+            "document_px": [
+                455,
+                93
+            ],
+            "shown_px": [
+                455,
+                93
+            ],
+            "image_px": [
+                1206,
+                246
+            ],
+            "sha256": "ab3a0956da2c050e5c44ea2f34ab79da9f22cb47c6708ecf42ab2814869308cb",
+            "line": 147,
+            "heading": "Communication Channel 1 (Over the Air Through MODBUS)",
+            "heading_number": 8
+        },
+        {
+            "file": "defender/images/07_2_http_channel.png",
+            "lab": "Defender Lab 7: HVAC Communication Channels",
+            "section": "defender/07_hvac_communication_channels.md",
+            "order": 2,
+            "alt": "HTTP channel: temperature and damper status pass between the room and the server through the access point",
+            "after_text": "The second communication channel links the client and the server through an access point using HTTP as its communication protocol. The information required for the execution of the system remains unchanged. However, the transmission route and communication protocol is completely switched. The power of varied communication channels lies in the unique requirements each channel possesses for proper communication. An attack built for one communication channel does not automatically work on the others. In this lab, the attack only changes MODBUS values, so moving to HTTP defeats it. However, the HTTP channel is not encrypted, so it could still be attacked in a different way. This is visualized in the graphic below.",
+            "before_text": "Now that you are using the HTTP communication channel answer the following:",
+            "document_px": [
+                449,
+                225
+            ],
+            "shown_px": [
+                449,
+                225
+            ],
+            "image_px": [
+                1029,
+                515
+            ],
+            "sha256": "69e18fd31c5be4001dcba4f912c888af5733697fd7fa3c3887fb87e9c0366261",
+            "line": 164,
+            "heading": "Communication Channel 2 (Access Point Through HTTP)",
+            "heading_number": 9
+        },
+        {
+            "file": "defender/images/08_1_modbus_channel.png",
+            "lab": "Defender Lab 8: Submarine Communication Channels",
+            "section": "defender/08_submarine_communication_channels.md",
+            "order": 1,
+            "alt": "MODBUS channel: the submarine sends X, Y and heading to the server, which sends back velocity and rudder angle",
+            "after_text": "The first communication channel directly links the client and the server using the MODBUS protocol. The submarine knows where it is and where it is moving in terms of an X and Y position as well as its current heading. The position information is sent to the server where it is used to compute a velocity and rudder angle for the submarine to reach its target. The server then stores the computed velocity and rudder angle, and the submarine reads them from the server. This is visualized in the graphic below.",
+            "before_text": "View how the system responds to an attack",
+            "document_px": [
+                470,
+                96
+            ],
+            "shown_px": [
+                470,
+                96
+            ],
+            "image_px": [
+                1206,
+                246
+            ],
+            "sha256": "4394305f7b5f6dd48964f648b0321d1bfdbfc1ba1adf6290fa3c44c7f13ffbc1",
+            "line": 151,
+            "heading": "Communication Channel 1 (Over the Air Through MODBUS)",
+            "heading_number": 8
+        },
+        {
+            "file": "defender/images/08_2_http_channel.png",
+            "lab": "Defender Lab 8: Submarine Communication Channels",
+            "section": "defender/08_submarine_communication_channels.md",
+            "order": 2,
+            "alt": "HTTP channel: position, heading, velocity and rudder angle pass between the submarine and the server through the access point",
+            "after_text": "The second communication channel links the client and the server through an access point using HTTP as its communication protocol. As before, the exact same information is exchanged, however, a middle man is required. An added layer of security for this communication channel exists in the fact that it utilizes a separate communication protocol (HTTP) to the MODBUS channel. This defeats an attack that only changes MODBUS values. However, the HTTP channel is not encrypted, so it could still be attacked in a different way. This is visualized in the graphic below.",
+            "before_text": "Now that you are using the HTTP communication channel answer the following:",
+            "document_px": [
+                459,
+                233
+            ],
+            "shown_px": [
+                459,
+                233
+            ],
+            "image_px": [
+                964,
+                489
+            ],
+            "sha256": "4aab8aea690895f7cb6652eaa30aa1506c18d498ed8f0c3389d5d2c13bc5d49d",
+            "line": 168,
+            "heading": "Communication Channel 2 (Access Point Through HTTP)",
+            "heading_number": 9
+        }
+    ]
+}

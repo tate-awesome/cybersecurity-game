@@ -148,7 +148,7 @@ Notice that this is a simplified overview of the process that doesn't address th
 
 The first communication channel directly links the client and the server using the MODBUS protocol. The submarine knows where it is and where it is moving in terms of an X and Y position as well as its current heading. The position information is sent to the server where it is used to compute a velocity and rudder angle for the submarine to reach its target. The server then stores the computed velocity and rudder angle, and the submarine reads them from the server. This is visualized in the graphic below.
 
-*The graphic is an image in the original lab document - open the Google Doc to see it.*
+![MODBUS channel: the submarine sends X, Y and heading to the server, which sends back velocity and rudder angle](images/08_1_modbus_channel.png)
 
 19. View how the system responds to an attack
 
@@ -165,7 +165,7 @@ The first communication channel directly links the client and the server using t
 
 The second communication channel links the client and the server through an access point using HTTP as its communication protocol. As before, the exact same information is exchanged, however, a middle man is required. An added layer of security for this communication channel exists in the fact that it utilizes a separate communication protocol (HTTP) to the MODBUS channel. This defeats an attack that only changes MODBUS values. However, the HTTP channel is not encrypted, so it could still be attacked in a different way. This is visualized in the graphic below.
 
-*The graphic is an image in the original lab document - open the Google Doc to see it.*
+![HTTP channel: position, heading, velocity and rudder angle pass between the submarine and the server through the access point](images/08_2_http_channel.png)
 
 21. Now that you are using the HTTP communication channel answer the following:
 

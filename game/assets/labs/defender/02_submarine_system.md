@@ -69,4 +69,4 @@ We have discussed that the submarine calculates its own changing position and he
 
 ### Visual Graphic of Model
 
-*The model diagram is an image in the original lab document - open the Google Doc to see it.*
+![Submarine model: the client sends X, Y and heading angle to the server, which sends back speed and rudder angle](images/02_1_submarine_model.png)
